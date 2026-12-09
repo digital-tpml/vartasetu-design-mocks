@@ -46,18 +46,20 @@ Every screen links, in order: `tokens.css` → `base.css` → `<screen>.css` →
 
 ## Screen catalogue
 
-| Screen | Status | Maps back to |
-|---|---|---|
-| flipbook-reader | ✅ done | `emagazine` App/Viewer/PageGate + `styles.css` |
-| guest-home | planned | `web-edition` home (guest) |
-| subscriber-home | planned | `web-edition` home (subscribed) |
-| article-paywall | planned | `web-edition` article + Paywall |
-| **subscribe-sumy** | planned | combined `/magazine/sumy` — House shell + Sudha + Mayura + bundle cards |
-| section-landing | planned | `web-edition` section |
-| profile | planned | `web-edition` account |
+The full, authoritative list — every screen × its states × what it maps to —
+lives in [`CATALOG.md`](CATALOG.md). **19 screens** (1 built) + 12 cross-cutting
+behaviours + 5 shared components, covering reading + commerce + account +
+static/marketing. Admin is out of scope.
 
-> There is **one** subscription screen (`subscribe-sumy`), not per-title — both
-> brand walls route to `/magazine/sumy`. See DESIGN-STANDARDS § 5.
+Status so far:
+
+| Screen | Status |
+|---|---|
+| F1 flipbook-reader | ✅ built |
+| everything else | ◻ planned — see `CATALOG.md` |
+
+> The subscription page is **one** combined screen (`C1`, `/magazine/sumy`), not
+> per-title — both brand walls route there. See DESIGN-STANDARDS § 5.
 
 ---
 
