@@ -56,7 +56,7 @@ vertical-scroll · HD-zoom · immersive chrome auto-hide · swipe hint.
 
 | ID | Screen | States | Brand | Status | Maps to |
 |----|--------|--------|-------|--------|---------|
-| C1 | **Subscribe (combined)** | neutral · `?from=su` · `?from=my` | **house** + su + my + bundle cards | ◻ | `/magazine/sumy` *(new; replaces `/[pub]/subscribe.astro`)*, `theme.ts` |
+| C1 | **Subscribe (combined)** | neutral · `?from=su` · `?from=my` | **house** + su + my + bundle cards | ✅ | `/magazine/sumy` *(new; replaces `/[pub]/subscribe.astro`)*, `theme.ts` |
 | C2 | **Checkout** | guest · signed-in | su, my, bundle | ◻ | `/[pub]/checkout.astro`, `Checkout.tsx`, `AccountPay.tsx` |
 
 ---

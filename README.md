@@ -56,6 +56,7 @@ Status so far:
 | Screen | Status |
 |---|---|
 | F1 flipbook-reader | ✅ built |
+| C1 subscribe-sumy (combined) | ✅ built |
 | everything else | ◻ planned — see `CATALOG.md` |
 
 > The subscription page is **one** combined screen (`C1`, `/magazine/sumy`), not

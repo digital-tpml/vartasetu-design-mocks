@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="kn" data-pub="sumy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Combined subscribe — /magazine/sumy</title>
+
+  <!-- Kannada typefaces (self-hosted /fonts/*.woff2 in production). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wght@400;500;600;700&family=Baloo+Tamma+2:wght@500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- TOKENS → BASE → SCREEN → MOCK -->
+  <link rel="stylesheet" href="../../tokens.css" />
+  <link rel="stylesheet" href="../../base.css" />
+  <link rel="stylesheet" href="subscribe-sumy.css" />
+  <link rel="stylesheet" href="../../mock.css" />
+</head>
+<body>
+
+  <!-- ===================================================================== -->
+  <!-- MOCK STATE SWITCHER — not production chrome. Delete on port.          -->
+  <!-- ===================================================================== -->
+  <div class="mockbar" role="toolbar" aria-label="Mock state switcher">
+    <strong>Subscribe · /magazine/sumy</strong>
+    <span class="mockbar-tag">mock</span>
+    <span class="mockbar-group">
+      <span class="lbl">Arrived from:</span>
+      <button data-from="neutral" class="on" onclick="setFrom('neutral')">Neutral</button>
+      <button data-from="su" onclick="setFrom('su')">Sudha wall</button>
+      <button data-from="my" onclick="setFrom('my')">Mayura wall</button>
+    </span>
+    <span class="mockbar-group">
+      <span class="lbl">Theme:</span>
+      <button data-theme="system" class="on" onclick="setTheme('system')">System</button>
+      <button data-theme="light" onclick="setTheme('light')">Light</button>
+      <button data-theme="dark" onclick="setTheme('dark')">Dark</button>
+    </span>
+    <span class="spacer"></span>
+    <a href="../../README.md">README / design contract →</a>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- HOUSE header — neutral chrome (data-pub="sumy" on <html>).            -->
+  <!-- ===================================================================== -->
+  <header class="whead">
+    <div class="whead-util">
+      <a href="#">ಸುಧಾ</a>
+      <a href="#">ಮಯೂರ</a>
+      <a href="#">ಗ್ರಂಥಾಲಯ</a>
+      <a href="#">ಸಹಾಯ</a>
+    </div>
+    <div class="whead-brand">
+      <a class="whead-mast" href="#">ವಾರ್ತಾಸೇತು<span class="dot">·</span><small>ಮ್ಯಾಗಜಿನ್</small></a>
+      <a class="whead-signin" href="#">ಪ್ರವೇಶ</a>
+    </div>
+  </header>
+
+  <main class="page">
+    <nav class="crumbs" aria-label="ಮಾರ್ಗ">
+      <a href="#">ಮುಖಪುಟ</a><span>›</span><span aria-current="page">ಚಂದಾ</span>
+    </nav>
+
+    <div class="sc">
+
+      <div class="sc-head">
+        <span class="sc-kicker">ಚಂದಾ</span>
+        <h2 class="sc-h" id="sc-h">ಸುಧಾ ಮತ್ತು ಮಯೂರ — ಒಂದೇ ಕಡೆ ಚಂದಾ, ಮುದ್ರಿತ ಪ್ರತಿಯಂತೆಯೇ</h2>
+        <p class="sc-sub">ವೆಬ್‌ನಲ್ಲಿ ಓದಿ ಅಥವಾ ಇ-ಮ್ಯಾಗಜಿನ್ ಪುಟಗಳನ್ನು ತಿರುಗಿಸಿ. ಒಂದೇ ಬಾರಿ ಪಾವತಿ, ಸ್ವಯಂ ನವೀಕರಣ ಇಲ್ಲ.</p>
+      </div>
+
+      <div class="sc-offers">
+        <div class="sc-tiers">
+
+          <!-- 1 · Sudha only — brand-scoped (maroon accent/CTA). -->
+          <a class="sc-tier sc-tier--single" data-pub="su" id="tier-su" href="#">
+            <span class="sc-tier-badge" id="badge-su" hidden>ಶಿಫಾರಸು</span>
+            <span class="sc-tier-name">ಸುಧಾ</span>
+            <span class="sc-tier-cad">ಸಾಪ್ತಾಹಿಕ · 52 ಸಂಚಿಕೆ</span>
+            <span class="sc-tier-price">₹599</span>
+            <span class="sc-tier-per">ವಾರಕ್ಕೆ ಕೇವಲ ₹11.5</span>
+            <span class="sc-tier-cta">ಆರಿಸಿ</span>
+          </a>
+
+          <!-- 2 · Mayura only — brand-scoped (cyan accent/CTA). -->
+          <a class="sc-tier sc-tier--single" data-pub="my" id="tier-my" href="#">
+            <span class="sc-tier-badge" id="badge-my" hidden>ಶಿಫಾರಸು</span>
+            <span class="sc-tier-name">ಮಯೂರ</span>
+            <span class="sc-tier-cad">ಮಾಸಿಕ · 12 ಸಂಚಿಕೆ</span>
+            <span class="sc-tier-price">₹399</span>
+            <span class="sc-tier-per">ತಿಂಗಳಿಗೆ ಕೇವಲ ₹33.3</span>
+            <span class="sc-tier-cta">ಆರಿಸಿ</span>
+          </a>
+
+          <!-- 3 · both magazines, one term — 20% off separate. House panel. -->
+          <a class="sc-tier sc-tier--bundle" href="#">
+            <span class="sc-tier-name">ಸುಧಾ + ಮಯೂರ</span>
+            <span class="sc-tier-cad">ಎರಡೂ · ಒಂದೇ ಅವಧಿ</span>
+            <span class="sc-tier-price">₹799 <span class="sc-tier-ref">₹998</span></span>
+            <span class="sc-tier-per">20% ಉಳಿತಾಯ</span>
+            <span class="sc-tier-cta">ಬಂಡಲ್ ಆರಿಸಿ</span>
+          </a>
+
+          <!-- 4 · Prajavani Premium — newspaper + both magazines. Dark flagship. -->
+          <a class="sc-tier sc-tier--pv" href="#">
+            <span class="sc-tier-badge">ಪ್ರೀಮಿಯಂ</span>
+            <span class="sc-tier-mark" aria-hidden="true"></span>
+            <span class="sc-tier-name">ಪ್ರಜಾವಾಣಿ ಪ್ರೀಮಿಯಂ</span>
+            <span class="sc-tier-cad">ಇ-ಪೇಪರ್ + ಸುಧಾ + ಮಯೂರ</span>
+            <span class="sc-tier-price">₹999</span>
+            <span class="sc-tier-per">1 ವರ್ಷ · ಇಲ್ಲೇ ಪಾವತಿಸಿ</span>
+            <span class="sc-tier-cta">ಬಂಡಲ್ ಆರಿಸಿ</span>
+          </a>
+
+        </div>
+
+        <p class="sc-single"><a id="single-link" href="#">ಈ ಸಂಚಿಕೆ ಮಾತ್ರ ₹25 ಖರೀದಿಸಿ →</a></p>
+      </div>
+
+      <div class="sc-sample">
+        <span class="sc-label">ಖರೀದಿಗೆ ಮುನ್ನ ನೋಡಿ</span>
+        <div class="sc-sample-grid">
+          <a class="sc-samp" href="#">
+            <div class="sc-samp-h"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4.5" y="10.5" width="15" height="10" rx="2" /><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5" /></svg><span>ಇ-ಮ್ಯಾಗಜಿನ್ ಮಾದರಿ ಪುಟಗಳು</span></div>
+            <p>ಇತ್ತೀಚಿನ ಸಂಚಿಕೆಯ ಮೊದಲ ಪುಟಗಳು ಉಚಿತವಾಗಿ ನೋಡಿ — ಚಂದಾ ಬೇಡ</p>
+            <span class="sc-samp-cta">ಮಾದರಿ ನೋಡಿ →</span>
+          </a>
+          <a class="sc-samp" href="#">
+            <div class="sc-samp-h"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19V5a2 2 0 0 1 2-2h8.5L20 7.5V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" /></svg><span>ಉಚಿತ ಲೇಖನಗಳು — ವೆಬ್</span></div>
+            <p>ಈ ವಾರದ ಸಂಚಿಕೆಯ ಎಲ್ಲಾ ಲೇಖನ ಎಂದಿಗೂ ಉಚಿತ</p>
+            <span class="sc-samp-cta">ಈ ವಾರದ ಸಂಚಿಕೆ ಓದಿ →</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="sc-faq">
+        <span class="sc-label">ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೆಗಳು</span>
+        <details class="sc-q" open>
+          <summary>ಸ್ವಯಂ ನವೀಕರಣ ಇದೆಯೇ?</summary>
+          <p>ಇಲ್ಲ. ಇದು ಒಂದೇ ಬಾರಿಯ ಪಾವತಿ. ಅವಧಿ ಮುಗಿದ ಮೇಲೆ ನೀವೇ ಮತ್ತೆ ನವೀಕರಿಸಬೇಕು — ಯಾವುದೇ ಸ್ವಯಂ ಶುಲ್ಕ ಇಲ್ಲ.</p>
+        </details>
+        <details class="sc-q">
+          <summary>ಹಳೆಯ ಸಂಚಿಕೆಗಳನ್ನು ಓದಬಹುದೇ?</summary>
+          <p>ಹೌದು. ಚಂದಾ ಅವಧಿಯಲ್ಲಿ 1981ರಿಂದ ಇಂದಿನವರೆಗಿನ ಎಲ್ಲಾ ಸಂಚಿಕೆಗಳೂ ಲಭ್ಯ.</p>
+        </details>
+        <details class="sc-q">
+          <summary>ಪ್ರಜಾವಾಣಿ ಪ್ರೀಮಿಯಂ ಸದಸ್ಯರು ಮತ್ತೆ ಪಾವತಿಸಬೇಕೇ?</summary>
+          <p>ಇಲ್ಲ. ಅದೇ ಖಾತೆಯಿಂದ ಪ್ರವೇಶಿಸಿದರೆ ಸುಧಾ ಮತ್ತು ಮಯೂರ ತೆರೆಯುತ್ತವೆ — ಮತ್ತೆ ಪಾವತಿ ಬೇಡ.</p>
+        </details>
+        <p class="sc-signin">ಈಗಾಗಲೇ ಚಂದಾದಾರರೇ? <a href="#">ಪ್ರವೇಶಿಸಿ →</a></p>
+      </div>
+
+      <a class="sc-home" href="#">← ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ</a>
+    </div>
+  </main>
+
+  <script src="mock.js"></script>
+</body>
+</html>
