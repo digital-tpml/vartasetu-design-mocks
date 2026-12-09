@@ -26,7 +26,7 @@ commerce + account core**, plus the static/marketing pages. Admin, `/lab/*`,
 |----|--------|--------|-------|--------|---------|
 | R1 | **Home** | guest · signed-in · subscriber | su, my | ◻ | `/[pub]/index.astro`, `Row.astro`, cover/section rows |
 | R2 | **Issue contents** ("In this issue" / TOC) | guest · subscriber | su, my | ◻ | `/[pub]/[date]/index.astro` |
-| R3 | **Article + paywall** (text reader) | RSM (all 5) + scroll-cadence (below) | su, my | ◻ | `/[pub]/[date]/[slug].astro`, `Paywall.tsx`, `InfiniteReader.tsx`, `ArticleTools.tsx` |
+| R3 | **Article + paywall** (text reader) | RSM (all 5) + scroll-cadence (below) | su (mock) | ✅ | `/[pub]/[date]/[slug].astro`, `Paywall.tsx`, `InfiniteReader.tsx`, `ArticleTools.tsx` → `screens/article-paywall/` |
 | R4 | **Section landing** | guest · subscriber (locked badges) | su, my | ◻ | `/[pub]/section/[key].astro` |
 | R5 | **Author hub** (cross-edition) | — | su, my | ◻ | `/[pub]/author/[slug].astro` |
 | R6 | **Tag hub** | — | su, my | ◻ | `/[pub]/tag/[slug].astro` |

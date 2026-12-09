@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="kn" data-pub="su">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Article + paywall — Sudha reader</title>
+
+  <!-- Kannada typefaces (self-hosted /fonts/*.woff2 in production). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wght@400;500;600;700&family=Baloo+Tamma+2:wght@500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- TOKENS → BASE → SCREEN → MOCK -->
+  <link rel="stylesheet" href="../../tokens.css" />
+  <link rel="stylesheet" href="../../base.css" />
+  <link rel="stylesheet" href="article-paywall.css" />
+  <link rel="stylesheet" href="../../mock.css" />
+
+  <!-- Mock-only chrome: a compact Sudha masthead + a stand-in hero. NOT production;
+       the real header is the per-pub Shell. Kept out of article-paywall.css so that
+       file ports back clean. -->
+  <style>
+    .ahead { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between;
+             gap: 16px; padding: 0 20px; height: 54px; background: var(--bar); color: var(--bar-ink);
+             border-bottom: 2px solid var(--gold); }
+    .ahead-mast { font-family: var(--headline); font-weight: 700; font-size: 22px; color: var(--bar-ink); text-decoration: none; letter-spacing: .01em; }
+    .ahead-mast small { font-family: var(--sans); font-weight: 500; font-size: 12px; opacity: .8; margin-left: 7px; }
+    .ahead-right { display: flex; align-items: center; gap: 14px; }
+    .ahead-right a { color: var(--bar-ink); text-decoration: none; font-family: var(--sans); font-size: 13.5px; opacity: .9; }
+    .ahead-pill { display: inline-flex; align-items: center; height: 34px; padding: 0 16px; border-radius: 6px;
+                  background: var(--gold); color: #24160F; font-weight: 700; font-size: 13.5px; }
+    .pagewrap { padding: 28px 20px 80px; }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================================== -->
+  <!-- MOCK STATE SWITCHER — not production chrome. Delete on port.          -->
+  <!-- ===================================================================== -->
+  <div class="mockbar" role="toolbar" aria-label="Mock state switcher">
+    <strong>Article + paywall · /su</strong>
+    <span class="mockbar-tag">mock</span>
+    <span class="mockbar-group">
+      <span class="lbl">Reader:</span>
+      <button data-state="subscriber" onclick="setState('subscriber')">Subscriber</button>
+      <button data-state="free" class="on" onclick="setState('free')">Free article</button>
+      <button data-state="gated" onclick="setState('gated')">Gated · guest</button>
+      <button data-state="metered" onclick="setState('metered')">Metered · spent</button>
+      <button data-state="lapsed" onclick="setState('lapsed')">Lapsed</button>
+    </span>
+    <span class="mockbar-group">
+      <span class="lbl">Theme:</span>
+      <button data-theme="system" class="on" onclick="setTheme('system')">System</button>
+      <button data-theme="light" onclick="setTheme('light')">Light</button>
+      <button data-theme="dark" onclick="setTheme('dark')">Dark</button>
+    </span>
+    <span class="spacer"></span>
+    <a href="../../CATALOG.md">CATALOG →</a>
+  </div>
+
+  <!-- Compact Sudha masthead (mock stand-in for the per-pub Shell header). -->
+  <header class="ahead">
+    <a class="ahead-mast" href="#">ಸುಧಾ<small>ಸಾಪ್ತಾಹಿಕ</small></a>
+    <nav class="ahead-right">
+      <a href="#">ಗ್ರಂಥಾಲಯ</a>
+      <a href="#">ಇ-ಮ್ಯಾಗಜಿನ್</a>
+      <a class="ahead-pill" href="#">ಚಂದಾ</a>
+    </nav>
+  </header>
+
+  <!-- Reading-progress rail (ArticleTools .rprog) — fixed at viewport top. -->
+  <div class="rprog" style="transform: scaleX(0.34)" aria-hidden="true"></div>
+
+  <div class="pagewrap">
+
+    <nav class="crumbs" aria-label="ಮಾರ್ಗ">
+      <a href="#">ಸುಧಾ</a>
+      <a href="#">ಡಿಸೆಂಬರ್ 10, 2026</a>
+      <a href="#" aria-current="page">ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</a>
+    </nav>
+
+    <article class="art">
+
+      <!-- Cream headline panel: eyebrow + H1 + byline tab (Article Review 7c). -->
+      <header class="art-head">
+        <div class="su-headpanel">
+          <span class="eyebrow-row">
+            <span class="eyebrow">ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</span>
+            <span class="freebadge freebadge--free" id="free-badge">
+              <svg class="freebadge-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              ಉಚಿತ ಓದಿ
+            </span>
+          </span>
+          <h1 class="art-hl">ನಿಮ್ಮ ಮಾತನ್ನು ಆಲಿಸುವ ಟೆಲಿಮನಸ್‌</h1>
+          <span class="art-byline">
+            <a class="art-byline-name art-byline-link" href="#">ವಾಸುದೇವ ಶರ್ಮಾ ಎನ್‌.ವಿ.</a>
+            <span class="art-byline-meta">ಡಿಸೆಂಬರ್ 10, 2026 · 1 ನಿಮಿಷ</span>
+            <span class="art-byline-lock" id="byline-lock" hidden>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>
+              ಚಂದಾದಾರರಿಗೆ
+            </span>
+          </span>
+        </div>
+        <p class="art-dek">ಇಂದಿನ ಮಕ್ಕಳಲ್ಲಿ ಹೆಚ್ಚುತ್ತಿರುವ ಮಾನಸಿಕ ಒತ್ತಡ ನಿವಾರಿಸಲು ಹಾಗೂ ಪೋಷಕರೊಂದಿಗೆ ಉತ್ತಮ ಬಾಂಧವ್ಯ ಬೆಳೆಸಲು ಟೆಲಿಮನಸ್ ಸಹಾಯವಾಣಿ ನೆರವಾಗಲಿದೆ ಎಂದು ಮಾಹಿತಿ.</p>
+
+        <!-- ArticleTools (desktop row): text-size stepper · save · share. -->
+        <div class="atools" role="group" aria-label="ಲೇಖನ ಸಾಧನಗಳು">
+          <div class="atools-step" role="group" aria-label="ಅಕ್ಷರ ಗಾತ್ರ">
+            <button type="button" class="atools-step-btn" onclick="stepText(-1)" title="ಚಿಕ್ಕ ಅಕ್ಷರ" aria-label="ಅಕ್ಷರ ಚಿಕ್ಕದಾಗಿಸಿ">ಅ−</button>
+            <span class="atools-step-read" id="size-read" aria-live="polite">ಸಾಮಾನ್ಯ</span>
+            <button type="button" class="atools-step-btn" onclick="stepText(1)" title="ದೊಡ್ಡ ಅಕ್ಷರ" aria-label="ಅಕ್ಷರ ದೊಡ್ಡದಾಗಿಸಿ">ಅ+</button>
+          </div>
+          <button type="button" class="atools-btn" id="save-btn" onclick="toggleSave()" aria-pressed="false" title="ಉಳಿಸಿ">
+            <span class="atools-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><span class="atools-lbl" id="save-lbl">ಉಳಿಸಿ</span>
+          </button>
+          <button type="button" class="atools-btn" title="ಹಂಚಿಕೊಳ್ಳಿ">
+            <span class="atools-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span><span class="atools-lbl">ಹಂಚಿಕೊಳ್ಳಿ</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- 3d — the article on its printed page (print-edition deep link). -->
+      <a class="printcard" href="#" data-issue-date="2026-12-10" data-print-page="48">
+        <span class="printcard-thumb"><img src="img/print.png" alt="" width="46" height="62" loading="lazy" /></span>
+        <span class="printcard-text">
+          <span class="printcard-kicker">ಮುದ್ರಿತ ಆವೃತ್ತಿಯಲ್ಲಿ</span>
+          <span class="printcard-line">ಈ ಲೇಖನ ಪುಟ <b>೪೮</b>ರಲ್ಲಿ</span>
+          <span class="printcard-sub">ಡಿ. 10, 2026 ಸಂಚಿಕೆ</span>
+        </span>
+        <span class="printcard-cta">ಪುಟ ೪೮ ನೋಡಿ →</span>
+      </a>
+
+      <figure class="art-hero"><img src="img/hero.jpg" alt="ಮಕ್ಕಳ ಮಾನಸಿಕ ಆರೋಗ್ಯ — ಟೆಲಿಮನಸ್ ಸಹಾಯವಾಣಿ" loading="eager" /></figure>
+
+      <!-- Article body — real production copy (laid-out HTML in production). -->
+      <div class="article-body" id="art-body" data-article="2063693595">
+        <p>‘ಮೊಬೈಲ್‌ನಲ್ಲೇ ಇರಬೇಡ ಎಂದಿದ್ದಕ್ಕೆ ಸಿಟ್ಟಾದ ಮಗು. ಪರೀಕ್ಷೆಯಲ್ಲಿ ಹೆಚ್ಚು ಅಂಕ ಪಡೆಯಲಿಲ್ಲ ಎಂದು ಪೋಷಕರು ಬೈದ ಕಾರಣ ಆತ್ಮಹತ್ಯೆಗೆ ಯತ್ನಿಸಿದ ಮಗು’ - ಮಕ್ಕಳೇ, ಇತ್ತೀಚೆಗೆ ನೀವು ಪತ್ರಿಕೆಗಳಲ್ಲಿ ಇಂತಹ ಸುದ್ದಿಗಳನ್ನು ಓದಿರುತ್ತೀರಿ.</p>
+        <p>ಇಂದಿನ ಅನೇಕ ಮಕ್ಕಳಿಗೆ ಏಕತಾನ, ಬೇಸರ, ಒಂಟಿತನ ಕಾಡುತ್ತಿದೆ ಎಂದು ಹೇಳುತ್ತಾರೆ. ಆಟ, ಕತೆ, ನೃತ್ಯ, ನಾಟಕ, ಚಿತ್ರಕಲೆ ಬಿಟ್ಟು ಕೇವಲ ಮೊಬೈಲ್‌ನಲ್ಲೇ ಕಾಲ ಕಳೆಯುವ ಮಕ್ಕಳಿದ್ದಾರೆ. ಇನ್ನು ಕೆಲವರು ದೊಡ್ಡ ಮೊಬೈಲ್, ಇಷ್ಟದ ಬಟ್ಟೆ, ಆಟದ ಸಾಮಾನು ಸಿಗಲಿಲ್ಲ, ಕೇಳಿದ ಕಡೆ ಕರೆದೊಯ್ಯಲಿಲ್ಲ ಎಂದು ಗೊಣಗುತ್ತಾ, ಪೋಷಕರನ್ನು ಪೀಡಿಸುತ್ತಾ ಕಾಲ ಕಳೆಯುತ್ತಾರೆ. ಇದು ಮಕ್ಕಳು ಪೋಷಕರ ಸಾಮರ್ಥ್ಯ, ಮನೆಯ ಆರ್ಥಿಕ ಪರಿಸ್ಥಿತಿಯನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳದೆ ಹಾಕುವ ಒತ್ತಡ. ಇವುಗಳನ್ನು ನೀವು ಗಮನಿಸಿರುತ್ತೀರಿ ಅಥವಾ ಅನುಭವಿಸುತ್ತಿರುತ್ತೀರಿ.</p>
+        <p>ಹಾಗೆಯೇ ಪೋಷಕರೂ ಮಕ್ಕಳ ಸಾಮರ್ಥ್ಯ ತಿಳಿಯದೆ, ಸೂಕ್ತ ವ್ಯವಸ್ಥೆ ಮಾಡದೆ ಆಟ, ಸಾಂಸ್ಕೃತಿಕ ಸ್ಪರ್ಧೆ, ಪಾಠ ಎಲ್ಲದರಲ್ಲೂ ಮೊದಲ ಸ್ಥಾನವನ್ನೇ ಬಯಸುತ್ತಾರೆ. ಸಿಗದಿದ್ದರೆ ಬೈಯುವುದು, ಹೊಡೆಯುವುದು, ಮಕ್ಕಳಿಗೆ ಆಹಾರ, ಪ್ರೀತಿಯನ್ನೂ ನಿರಾಕರಿಸುವವರಿದ್ದಾರೆ.</p>
+        <p>ಈ ಎರಡೂ ರೀತಿಯ ಒತ್ತಡಗಳು ಮಕ್ಕಳ ಮೇಲೆ, ಪೋಷಕರ ಮೇಲೆ ಋಣಾತ್ಮಕ ಪರಿಣಾಮಗಳನ್ನು ಬೀರುತ್ತವೆ. ಅವು ಪೋಷಕರ ಮತ್ತು ಮಕ್ಕಳ ನಡುವಿನ ಸಂಬಂಧದಲ್ಲಿ ದೊಡ್ಡ ಕಂದಕಗಳನ್ನು ಉಂಟು ಮಾಡುತ್ತವೆ.</p>
+      </div>
+
+      <!-- ======================= PAYWALL BOUNDARY ========================= -->
+      <!-- One block shows per reader state (setState). Copy is verbatim from
+           web-edition/src/components/Paywall.tsx. -->
+
+      <!-- SUBSCRIBER / owned issue → full-access note, no wall. -->
+      <div class="pw-note pw-sub" id="pw-sub" hidden><span>✓ ಚಂದಾದಾರರು — ಪೂರ್ಣ ಪ್ರವೇಶ</span></div>
+
+      <!-- FREE article → a note, never a wall. -->
+      <div class="pw-note pw-free" id="pw-free"><span>✓ ಈ ಸಂಚಿಕೆಯ ಉಚಿತ ಲೇಖನ — ಸಂಪಾದಕರ ಆಯ್ಕೆ</span></div>
+
+      <!-- GATED / METERED wall. -->
+      <div id="pw-wall-wrap" hidden>
+        <div class="pw-wall">
+          <div class="pw-lockrule" aria-hidden="true">
+            <span class="pw-lockrule-line"></span>
+            <span class="pw-lockrule-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>
+            <span class="pw-lockrule-line"></span>
+          </div>
+
+          <div class="pw-head">
+            <!-- default (anonymous / not-yet-metered) -->
+            <div id="pw-head-default">
+              <span class="pw-h">ಪೂರ್ಣ ಲೇಖನ ಚಂದಾದಾರರಿಗೆ</span>
+              <p class="pw-sub-line">ಈ ವಾರದ <a class="pw-free-inline" href="#">ಉಚಿತ ಲೇಖನ</a> ಬೇರೆ. ಈ ಸಂಚಿಕೆಯ ಉಳಿದ ಲೇಖನಗಳು ಚಂದಾದಾರರಿಗೆ.</p>
+            </div>
+            <!-- metered: signed-in reader who spent this issue's free reads -->
+            <div id="pw-head-metered" hidden>
+              <span class="pw-h">ಈ ಲೇಖನ ಚಂದಾದಾರರಿಗೆ</span>
+              <p class="pw-sub-line">ಈ ಸಂಚಿಕೆಯ ನಿಮ್ಮ ೩ ಉಚಿತ ಓದು ಮುಗಿದಿದೆ. ಪೂರ್ಣ ಸಂಚಿಕೆ ಚಂದಾದಾರರಿಗೆ.</p>
+            </div>
+          </div>
+
+          <div class="pw-offer">
+            <div class="pw-offer-top">
+              <span class="pw-offer-name">ಡಿಜಿಟಲ್ ಚಂದಾ · 1 ವರ್ಷ</span>
+              <span class="pw-offer-priceblock">
+                <span class="pw-offer-price">₹599</span>
+                <span class="pw-offer-per">ವಾರಕ್ಕೆ ಕೇವಲ ₹11.5</span>
+              </span>
+            </div>
+            <span class="pw-offer-note">ಒಂದು ಬಾರಿ ಪಾವತಿ · ಸ್ವಯಂ ನವೀಕರಣ ಇಲ್ಲ</span>
+            <div class="pw-bullets">
+              <span><i class="pw-ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></i>1965ರಿಂದ ಎಲ್ಲಾ ಸಂಚಿಕೆಗಳು</span>
+              <span><i class="pw-ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></i>ವೆಬ್ ಮತ್ತು ಇ-ಮ್ಯಾಗಜಿನ್ ಎರಡರಲ್ಲೂ</span>
+              <span><i class="pw-ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></i>ಗ್ರಂಥಾಲಯದ ಸಂಪೂರ್ಣ ಸಂಗ್ರಹ</span>
+            </div>
+            <a class="pw-cta" href="#">ಚಂದಾದಾರರಾಗಿ</a>
+            <a class="pw-single-link" href="#">ಅಥವಾ ಈ ಸಂಚಿಕೆ ಮಾತ್ರ ₹25</a>
+          </div>
+
+          <!-- PV Premium sign-in (gold-and-Nandi row). -->
+          <div class="pw-pv">
+            <span class="pw-pv-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 7.7l5.4-.8z"/></svg></span>
+            <span class="pw-pv-body">
+              <span class="pw-pv-t1">ಪ್ರಜಾವಾಣಿ ಪ್ರೀಮಿಯಂ ಸದಸ್ಯರೇ?</span>
+              <span class="pw-pv-t2">ಸುಧಾ ನಿಮ್ಮ ಚಂದಾದಲ್ಲಿ ಸೇರಿದೆ. ಮತ್ತೆ ಪಾವತಿಸಬೇಕಿಲ್ಲ.</span>
+            </span>
+            <a class="pw-pv-cta" href="#">ಪ್ರವೇಶಿಸಿ</a>
+          </div>
+
+          <a class="pw-signin" href="#">ಈಗಾಗಲೇ ಚಂದಾದಾರರೇ? <b>ಪ್ರವೇಶಿಸಿ</b></a>
+        </div>
+
+        <!-- §3.4 free-story strip BELOW the card. -->
+        <a class="pw-freestrip" href="#">
+          <span class="pw-freestrip-l">
+            <span class="pw-freestrip-k">ಈ ವಾರದ ಉಚಿತ ಲೇಖನ</span>
+            <span class="pw-freestrip-t">ಗಜವು ಅಜವಲ್ಲ!</span>
+          </span>
+          <span class="pw-freestrip-go">ಓದಿ <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </a>
+
+        <!-- Metered register box — anonymous reader, offer the free account.
+             Production mounts the inline <tpml-auth> phone-OTP component here;
+             this mock shows the SSO-absent fallback CTA. -->
+        <div class="pw-su3" id="pw-su3">
+          <span class="pw-su3-h">ಈಗಲೇ ಪಾವತಿಸಲು ಸಿದ್ಧರಿಲ್ಲವೇ?</span>
+          <p class="pw-su3-p">ನೋಂದಣಿ ಮಾಡಿ ಈ ಸಂಚಿಕೆಯ ಯಾವುದೇ ೩ ಲೇಖನ ಉಚಿತವಾಗಿ ಓದಿ — ಈ ಲೇಖನದಿಂದಲೇ ಆರಂಭಿಸಿ. ಹೊಸ ಸಂಚಿಕೆ ಬಂದಾಗ ನಿಮಗೆ ತಿಳಿಸುತ್ತೇವೆ.</p>
+          <a class="pw-su3-cta pw-su3-cta--full" href="#">ನೋಂದಣಿ ಮಾಡಿ ಉಚಿತವಾಗಿ ಓದಿ</a>
+          <span class="pw-su3-note">ಉಚಿತ · ಪಾವತಿ ಇಲ್ಲ · ಯಾವಾಗ ಬೇಕಾದರೂ ರದ್ದುಗೊಳಿಸಿ</span>
+        </div>
+      </div>
+
+      <!-- LAPSED wall (2e) — former subscriber: one price, one button, continuity. -->
+      <div class="pw-wall pw-wall-lapsed" id="pw-lapsed" hidden>
+        <div class="pw-lockrule" aria-hidden="true">
+          <span class="pw-lockrule-line"></span>
+          <span class="pw-lockrule-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>
+          <span class="pw-lockrule-line"></span>
+        </div>
+        <div class="pw-head">
+          <span class="pw-h">ನಿಮ್ಮ ಚಂದಾ ಮುಗಿದಿದೆ</span>
+          <p class="pw-sub-line">ಸೆಪ್ಟೆಂಬರ್ 2026ರಿಂದ ನೀವು ಸುಧಾ ಓದುತ್ತಿದ್ದೀರಿ. ನವೀಕರಿಸಿದರೆ ಇದೇ ಲೇಖನದಿಂದ ಮುಂದುವರಿಸಬಹುದು.</p>
+        </div>
+        <div class="pw-offer">
+          <div class="pw-offer-top">
+            <span class="pw-offer-name">ಇನ್ನೊಂದು ವರ್ಷ</span>
+            <span class="pw-offer-price">₹599</span>
+          </div>
+          <span class="pw-offer-note">ಒಂದು ಬಾರಿ ಪಾವತಿ · ಸ್ವಯಂ ನವೀಕರಣ ಇಲ್ಲ</span>
+          <a class="pw-cta" href="#">ನವೀಕರಿಸಿ</a>
+        </div>
+        <p class="pw-lapsed-safe">ನಿಮ್ಮ ಉಳಿಸಿದ ಲೇಖನಗಳು ಮತ್ತು ಖರೀದಿಸಿದ ಸಂಚಿಕೆಗಳು ಸುರಕ್ಷಿತ.</p>
+      </div>
+
+    </article>
+
+    <!-- Topics -->
+    <nav class="art-tags" aria-label="ವಿಷಯಗಳು">
+      <span class="art-tags-label">ವಿಷಯಗಳು</span>
+      <a class="art-tag" href="#">ಮಕ್ಕಳ ಆರೋಗ್ಯ</a>
+      <a class="art-tag" href="#">ಪೋಷಕರು</a>
+      <a class="art-tag" href="#">ಮಾನಸಿಕ ಆರೋಗ್ಯ</a>
+    </nav>
+
+    <!-- Next article -->
+    <a class="nextart" href="#">
+      <span class="nextart-txt">
+        <span class="nextart-kicker">ಮುಂದಿನ ಲೇಖನ</span>
+        <span class="nextart-hl">ಗಜವು ಅಜವಲ್ಲ!</span>
+      </span>
+      <svg class="nextart-arrow" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+
+    <!-- More from this issue (real story thumbnails). -->
+    <aside class="related">
+      <h2 class="related-h">ಈ ಸಂಚಿಕೆಯ ಇತರ ಲೇಖನಗಳು</h2>
+      <ul class="morelist">
+        <li>
+          <a class="morerow" href="#">
+            <span class="morerow-pg">೩</span>
+            <span class="morerow-thumb"><img src="img/rel1.jpg" alt="" loading="lazy" /></span>
+            <span class="morerow-txt">
+              <span class="morerow-hl">ಗಜವು ಅಜವಲ್ಲ!</span>
+              <span class="morerow-by">ಅಖಿಲೇಶ್ ಚಿಪ್ಪಳಿ</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="morerow" href="#">
+            <span class="morerow-pg">೧೨</span>
+            <span class="morerow-thumb"><img src="img/rel2.jpg" alt="" loading="lazy" /></span>
+            <span class="morerow-txt">
+              <span class="morerow-hl">ಸಮತೆ ಸಾರುವ ಮದುವೆ</span>
+              <span class="morerow-by">ಶಶಿಕುಮಾರ್ ಸಿ.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="morerow" href="#">
+            <span class="morerow-pg">೨೦</span>
+            <span class="morerow-thumb"><img src="img/rel3.jpg" alt="" loading="lazy" /></span>
+            <span class="morerow-txt">
+              <span class="morerow-hl">ದಾಟಲು ಕರೆಯುವ ಹಂಪ್ಪಾ ಹಾಸ್</span>
+              <span class="morerow-by">ಎಸ್. ನಟರಾಜ ಬೂದಾಳು</span>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- End-of-free banner (free reader only). -->
+    <aside class="pw-endfree" id="pw-endfree" aria-label="ಚಂದಾದಾರರಾಗಿ" hidden>
+      <div class="pw-endfree-banner">
+        <div class="pw-endfree-txt">
+          <span class="pw-endfree-h">ಇಷ್ಟವಾಯಿತೇ? ಈ ಸಂಚಿಕೆಯಲ್ಲಿ ಇನ್ನೂ 14 ಲೇಖನಗಳಿವೆ</span>
+          <span class="pw-endfree-sub">ವರ್ಷಕ್ಕೆ ₹599 · ಸಂಚಿಕೆಗೆ ಕೇವಲ ₹11.5</span>
+        </div>
+        <div class="pw-endfree-cta">
+          <a class="pw-endfree-btn" href="#">ಚಂದಾದಾರರಾಗಿ</a>
+          <a class="pw-endfree-link" href="#">ಈ ಸಂಚಿಕೆ ಮಾತ್ರ</a>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <script src="mock.js"></script>
+</body>
+</html>
