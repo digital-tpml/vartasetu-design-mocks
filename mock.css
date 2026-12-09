@@ -22,31 +22,68 @@ body { min-height: 100%; }
 /* The real app sets --surround on :root[data-pub]; body background reads it.
    Nothing to add — styles.css already paints it. */
 
-/* ---- MOCK state switcher (not production) -------------------------------- */
+/* ---- MOCK control dock (not production) ----------------------------------
+   The old top state-switcher bar is gone: the top of every mock is now clean and
+   the reviewer navigates between mocks from the index page. The state + theme
+   switches still have to live somewhere, so they move into a small floating dock
+   pinned bottom-right, collapsed to a handle by default and expanding on hover or
+   keyboard focus. Same .mockbar markup as before — only the styling changed. */
 .mockbar {
-  position: sticky; top: 0; z-index: 9999;
-  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-  padding: 8px 14px;
-  background: #11161c; color: #cdd6e4;
-  font: 500 12.5px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
-  border-bottom: 1px solid #2a3340;
+  position: fixed; right: 14px; bottom: 14px; top: auto; z-index: 9999;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 9px;
+  max-width: 320px; padding: 9px 11px;
+  background: rgba(17,22,28,.9); -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px);
+  color: #cdd6e4; border: 1px solid #39465a; border-radius: 12px;
+  box-shadow: 0 12px 34px rgba(0,0,0,.42);
+  font: 500 12.5px/1.1 system-ui, -apple-system, "Segoe UI", sans-serif;
+  opacity: .5; transition: opacity .16s ease;
 }
+.mockbar:hover, .mockbar:focus-within { opacity: 1; }
 .mockbar strong { color: #fff; font-weight: 700; letter-spacing: .02em; }
+/* ☰ hint so the collapsed pill reads as an expandable control */
+.mockbar strong::before { content: "\2630\00a0\00a0"; color: #8ea0b6; font-weight: 400; }
 .mockbar .mockbar-tag {
   font-size: 10px; text-transform: uppercase; letter-spacing: .08em;
   color: #8ea0b6; border: 1px solid #39465a; border-radius: 4px; padding: 2px 6px;
 }
-.mockbar-group { display: inline-flex; gap: 6px; align-items: center; }
-.mockbar-group .lbl { color: #8ea0b6; }
+/* Collapsed: only the title row (strong + tag) shows; controls appear on hover/focus. */
+.mockbar .mockbar-group, .mockbar > a { display: none; }
+.mockbar:hover .mockbar-group, .mockbar:focus-within .mockbar-group {
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+}
+.mockbar:hover > a, .mockbar:focus-within > a { display: inline-block; }
+.mockbar-group .lbl { color: #8ea0b6; flex: 0 0 auto; }
 .mockbar button {
   cursor: pointer; border: 1px solid #39465a; background: #1b232e; color: #cdd6e4;
-  border-radius: 6px; padding: 5px 10px; font: inherit;
+  border-radius: 6px; padding: 5px 9px; font: inherit;
 }
 .mockbar button:hover { background: #232d3a; }
 .mockbar button.on { background: #2f6df6; border-color: #2f6df6; color: #fff; }
-.mockbar .spacer { flex: 1; }
+.mockbar .spacer { display: none; }
 .mockbar a { color: #8ea0b6; text-decoration: none; }
 .mockbar a:hover { color: #cdd6e4; text-decoration: underline; }
+
+/* ---- MOCK site footer (shown on every screen) ----------------------------
+   A simple branded footer so no mock ends abruptly. Themed via tokens, so it
+   adopts each page's brand (Sudha maroon / House). The "← All mocks" link is the
+   mock-only way back to the index gallery. */
+.mockfoot { margin-top: 56px; border-top: 2px solid var(--gold); background: var(--bar); color: var(--bar-ink); }
+.mockfoot-top {
+  max-width: 1080px; margin: 0 auto; padding: 30px 24px 12px;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+}
+.mockfoot-mast { font-family: var(--headline); font-weight: 700; font-size: 22px; color: var(--bar-ink); letter-spacing: .01em; }
+.mockfoot-nav { display: flex; gap: 18px; flex-wrap: wrap; }
+.mockfoot-nav a { color: var(--bar-ink); opacity: .85; text-decoration: none; font-family: var(--sans); font-size: 14px; }
+.mockfoot-nav a:hover { opacity: 1; text-decoration: underline; }
+.mockfoot-legal {
+  max-width: 1080px; margin: 0 auto; padding: 12px 24px 40px;
+  display: flex; flex-direction: row-reverse; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  border-top: 1px solid color-mix(in srgb, var(--bar-ink) 18%, transparent);
+  font-family: var(--sans); font-size: 12.5px; color: color-mix(in srgb, var(--bar-ink) 72%, transparent);
+}
+.mockfoot-back { color: var(--gold); text-decoration: none; font-weight: 600; }
+.mockfoot-back:hover { text-decoration: underline; }
 
 /* Give the mock page leaf a sensible portrait size on desktop single mode so the
    placeholder SVG shows at a realistic magazine proportion inside the real stage. */
