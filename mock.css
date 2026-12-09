@@ -1,0 +1,53 @@
+/* ============================================================================
+   mock.css — MOCK-ONLY styling. NOT part of production.
+   Loaded AFTER styles.css. Holds two things that only the static harness needs:
+     1. Height reset so the production `.app` flex column fills the window.
+     2. The little state-switcher toolbar at the top (clearly namespaced .mockbar
+        so it is obviously not production chrome — DELETE it when porting back).
+   Do NOT put real design changes here — those belong in styles.css, which is a
+   byte-for-byte copy of emagazine/src/styles.css and ports straight back.
+   ============================================================================ */
+
+html, body { height: 100%; margin: 0; }
+body { min-height: 100%; }
+#root { height: 100%; }
+
+/* The production CSS sets `display` on some of these elements (e.g.
+   .emag-toc-panel, .pagegate), which overrides the plain `hidden` attribute the
+   mock uses to show/hide the toc panel, the page image, the gate and its tiers.
+   Make `hidden` win so the state switcher works. (Mock-only — not needed in the
+   React app, where conditional rendering handles this.) */
+[hidden] { display: none !important; }
+
+/* The real app sets --surround on :root[data-pub]; body background reads it.
+   Nothing to add — styles.css already paints it. */
+
+/* ---- MOCK state switcher (not production) -------------------------------- */
+.mockbar {
+  position: sticky; top: 0; z-index: 9999;
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 8px 14px;
+  background: #11161c; color: #cdd6e4;
+  font: 500 12.5px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+  border-bottom: 1px solid #2a3340;
+}
+.mockbar strong { color: #fff; font-weight: 700; letter-spacing: .02em; }
+.mockbar .mockbar-tag {
+  font-size: 10px; text-transform: uppercase; letter-spacing: .08em;
+  color: #8ea0b6; border: 1px solid #39465a; border-radius: 4px; padding: 2px 6px;
+}
+.mockbar-group { display: inline-flex; gap: 6px; align-items: center; }
+.mockbar-group .lbl { color: #8ea0b6; }
+.mockbar button {
+  cursor: pointer; border: 1px solid #39465a; background: #1b232e; color: #cdd6e4;
+  border-radius: 6px; padding: 5px 10px; font: inherit;
+}
+.mockbar button:hover { background: #232d3a; }
+.mockbar button.on { background: #2f6df6; border-color: #2f6df6; color: #fff; }
+.mockbar .spacer { flex: 1; }
+.mockbar a { color: #8ea0b6; text-decoration: none; }
+.mockbar a:hover { color: #cdd6e4; text-decoration: underline; }
+
+/* Give the mock page leaf a sensible portrait size on desktop single mode so the
+   placeholder SVG shows at a realistic magazine proportion inside the real stage. */
+.mock-stage-pad { padding: 18px 0 40px; }

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 699 983" role="img" aria-label="Mock magazine page">
+  <defs>
+    <linearGradient id="ph" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3ad3d"/><stop offset="1" stop-color="#e0762a"/>
+    </linearGradient>
+  </defs>
+  <rect width="699" height="983" fill="#fbf8f1"/>
+  <!-- section strip -->
+  <rect x="0" y="0" width="699" height="34" fill="#7a1f2b"/>
+  <rect x="26" y="12" width="150" height="11" rx="2" fill="#f0d9ac"/>
+  <rect x="601" y="12" width="72" height="11" rx="2" fill="#f0d9ac" opacity="0.8"/>
+  <!-- headline -->
+  <rect x="38" y="70" width="430" height="22" rx="3" fill="#2a1b17"/>
+  <rect x="38" y="104" width="330" height="22" rx="3" fill="#2a1b17"/>
+  <!-- byline -->
+  <rect x="38" y="146" width="150" height="10" rx="2" fill="#b4894f"/>
+  <!-- hero image -->
+  <rect x="400" y="300" width="261" height="190" rx="4" fill="url(#ph)"/>
+  <circle cx="470" cy="360" r="22" fill="#ffffff" opacity="0.5"/>
+  <path d="M400 470 L470 410 L520 450 L590 390 L661 455 L661 490 L400 490 Z" fill="#ffffff" opacity="0.35"/>
+  <!-- left column text lines -->
+  <g fill="#cdbfa6">
+    <rect x="38" y="190" width="300" height="7" rx="2"/><rect x="38" y="206" width="300" height="7" rx="2"/>
+    <rect x="38" y="222" width="300" height="7" rx="2"/><rect x="38" y="238" width="270" height="7" rx="2"/>
+    <rect x="38" y="254" width="300" height="7" rx="2"/><rect x="38" y="270" width="300" height="7" rx="2"/>
+    <rect x="38" y="286" width="250" height="7" rx="2"/><rect x="38" y="302" width="300" height="7" rx="2"/>
+    <rect x="38" y="318" width="300" height="7" rx="2"/><rect x="38" y="334" width="280" height="7" rx="2"/>
+    <rect x="38" y="350" width="300" height="7" rx="2"/><rect x="38" y="366" width="300" height="7" rx="2"/>
+    <rect x="38" y="382" width="230" height="7" rx="2"/>
+  </g>
+  <!-- right column text (below hero) -->
+  <g fill="#cdbfa6">
+    <rect x="400" y="520" width="261" height="7" rx="2"/><rect x="400" y="536" width="261" height="7" rx="2"/>
+    <rect x="400" y="552" width="261" height="7" rx="2"/><rect x="400" y="568" width="220" height="7" rx="2"/>
+    <rect x="400" y="584" width="261" height="7" rx="2"/><rect x="400" y="600" width="261" height="7" rx="2"/>
+  </g>
+  <!-- full-width lower block -->
+  <g fill="#cdbfa6">
+    <rect x="38" y="430" width="300" height="7" rx="2"/><rect x="38" y="446" width="300" height="7" rx="2"/>
+    <rect x="38" y="462" width="260" height="7" rx="2"/>
+  </g>
+  <rect x="38" y="650" width="623" height="1" fill="#e4dccb"/>
+  <g fill="#cdbfa6">
+    <rect x="38" y="676" width="300" height="7" rx="2"/><rect x="38" y="692" width="300" height="7" rx="2"/>
+    <rect x="38" y="708" width="300" height="7" rx="2"/><rect x="38" y="724" width="270" height="7" rx="2"/>
+    <rect x="400" y="676" width="261" height="7" rx="2"/><rect x="400" y="692" width="261" height="7" rx="2"/>
+    <rect x="400" y="708" width="261" height="7" rx="2"/><rect x="400" y="724" width="230" height="7" rx="2"/>
+  </g>
+  <!-- footer page number -->
+  <rect x="330" y="952" width="40" height="12" rx="2" fill="#b4894f"/>
+  <text x="699" y="978" font-family="sans-serif" font-size="11" fill="#c9bca3" text-anchor="end" opacity="0.7">mock page · placeholder</text>
+</svg>
