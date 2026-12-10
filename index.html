@@ -40,7 +40,7 @@
     /* ---- Progress ---------------------------------------------------------- */
     .progress { display: flex; align-items: center; gap: 18px; margin-top: 30px; flex-wrap: wrap; }
     .progress-bar { flex: 1 1 240px; height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; min-width: 200px; }
-    .progress-fill { height: 100%; width: 42%; border-radius: 99px;
+    .progress-fill { height: 100%; width: 47%; border-radius: 99px;
       background: linear-gradient(90deg, var(--accent), var(--gold)); }
     .progress-num { font-family: 'Fraunces', var(--headline); font-size: 15px; font-weight: 600; color: var(--ink); white-space: nowrap; }
     .progress-num b { font-size: 22px; }
@@ -105,7 +105,7 @@
       <p class="sub">Screen-by-screen mocks for the Sudha + Mayura digital magazine platform, built from production source so edits port straight back. Every screen in light and dark, Sudha (maroon) · Mayura (cyan) · House (gold).</p>
 
       <div class="progress">
-        <span class="progress-num"><b>8</b> / 19 screens built</span>
+        <span class="progress-num"><b>9</b> / 19 screens built</span>
         <span class="progress-bar"><span class="progress-fill"></span></span>
       </div>
       <div class="legend">
@@ -196,11 +196,11 @@
           <div class="card-states">States: <b>neutral · from Sudha · from Mayura</b> · house + su + my + bundle</div>
           <div class="card-foot"><span class="chip brand">House</span><span class="chip ok">✓ built</span><span class="open">Open →</span></div>
         </a>
-        <div class="card planned">
+        <a class="card built" href="screens/checkout/">
           <div class="card-top"><span class="card-id">C2</span><h3 class="card-h">Checkout</h3></div>
-          <div class="card-states">States: guest · signed-in · su / my / bundle</div>
-          <div class="card-foot"><span class="chip brand">su · my</span><span class="planned-tag">Planned</span></div>
-        </div>
+          <div class="card-states">States: <b>guest · signed-in</b> · su / my / bundle · add-on + promo + Razorpay steps</div>
+          <div class="card-foot"><span class="chip brand">su · my</span><span class="chip ok">✓ built</span><span class="open">Open →</span></div>
+        </a>
       </div>
     </section>
 

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="kn" data-pub="su">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — /subscribe/checkout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wght@400;500;600;700&family=Baloo+Tamma+2:wght@500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Kannada:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../tokens.css" />
+  <link rel="stylesheet" href="../../base.css" />
+  <link rel="stylesheet" href="checkout.css" />
+  <link rel="stylesheet" href="../../mock.css" />
+</head>
+<body data-account="signed" data-plan="su">
+
+  <!-- MOCK STATE SWITCHER — not production chrome. Delete on port. -->
+  <div class="mockbar" role="toolbar" aria-label="Mock state switcher">
+    <strong>Checkout · /subscribe/checkout</strong>
+    <span class="mockbar-tag">mock</span>
+    <span class="mockbar-group">
+      <span class="lbl">Plan:</span>
+      <button data-plan="su" class="on" onclick="setPlan('su')">Sudha</button>
+      <button data-plan="my" onclick="setPlan('my')">Mayura</button>
+      <button data-plan="bundle" onclick="setPlan('bundle')">Bundle</button>
+    </span>
+    <span class="mockbar-group">
+      <span class="lbl">Account:</span>
+      <button data-account="signed" class="on" onclick="setAccount('signed')">Signed-in</button>
+      <button data-account="guest" onclick="setAccount('guest')">Guest</button>
+    </span>
+    <span class="mockbar-group">
+      <span class="lbl">Theme:</span>
+      <button data-theme="system" class="on" onclick="setTheme('system')">System</button>
+      <button data-theme="light" onclick="setTheme('light')">Light</button>
+      <button data-theme="dark" onclick="setTheme('dark')">Dark</button>
+    </span>
+    <span class="spacer"></span>
+    <a href="../../index.html">← All mocks</a>
+    <a href="../../README.md">README →</a>
+  </div>
+
+  <div class="util"><div class="util-in">
+    <span class="util-brand"><span class="pv pv-su pv-bundle">ಸುಧಾ · ವೆಬ್ ಆವೃತ್ತಿ</span><span class="pv pv-my">ಮಯೂರ · ವೆಬ್ ಆವೃತ್ತಿ</span></span>
+    <nav class="util-links" aria-label="ಇ-ಸೇವೆಗಳು">
+      <a href="../flipbook-reader/">ಇ-ಮ್ಯಾಗಜಿನ್</a>
+      <a href="../library/">ಗ್ರಂಥಾಲಯ</a>
+      <a href="#">ಪ್ರವೇಶ</a>
+    </nav>
+  </div></div>
+
+  <header class="bar">
+    <div class="bar-top">
+      <a class="brand" href="../home/" aria-label="ಮುಖಪುಟ">
+        <img class="brand-logo brand-logo-light mh-su" src="img/masthead-su-light.png" alt="ಸುಧಾ" />
+        <img class="brand-logo brand-logo-dark mh-su" src="img/masthead-su-dark.png" alt="" aria-hidden="true" />
+        <img class="brand-logo brand-logo-light mh-my" src="img/masthead-my-light.png" alt="ಮಯೂರ" />
+        <img class="brand-logo brand-logo-dark mh-my" src="img/masthead-my-dark.png" alt="" aria-hidden="true" />
+        <span class="brand-tag"><span class="pv pv-su pv-bundle">ಕನ್ನಡದ ವಾರಪತ್ರಿಕೆ</span><span class="pv pv-my">ಕನ್ನಡದ ಮಾಸಪತ್ರಿಕೆ</span></span>
+      </a>
+      <a class="subscribe only-guest" href="../subscribe-sumy/">ಚಂದಾದಾರರಾಗಿ</a>
+    </div>
+  </header>
+
+  <main class="ckmain">
+    <div class="ck-wrap">
+
+      <!-- App-bar (11c) — one exit + a secure-payment cue. -->
+      <div class="ck-appbar">
+        <a class="ck-appbar-back" href="../subscribe-sumy/" aria-label="ಹಿಂತಿರುಗಿ">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          <span>ಚಂದಾ</span>
+        </a>
+        <span class="ck-appbar-secure">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          ಸುರಕ್ಷಿತ ಪಾವತಿ
+        </span>
+      </div>
+
+      <div class="ck-card">
+
+        <!-- ── REVIEW (signed-in: choose add-on, then pay directly) ─────────── -->
+        <div class="step step--review ck-review">
+          <div class="ck-line ck-line-main">
+            <div class="ck-line-l">
+              <span class="ck-line-name">ಡಿಜಿಟಲ್ ಚಂದಾ · 1 ವರ್ಷ</span>
+              <span class="ck-line-sub">ವೆಬ್ ಮತ್ತು ಇ-ಮ್ಯಾಗಜಿನ್ · ೧೦ ಡಿಸೆಂಬರ್ ೨೦೨೭ರವರೆಗೆ</span>
+            </div>
+            <span class="ck-line-price"><span class="pv pv-su pv-bundle">₹599</span><span class="pv pv-my">₹399</span></span>
+          </div>
+
+          <!-- Add-on: Mayura (shown for Sudha & Bundle; checked on Bundle) -->
+          <label class="ck-addon addon-my">
+            <span class="ck-addon-box" aria-hidden="true"></span>
+            <span class="ck-addon-body">
+              <span class="ck-addon-top">
+                <span class="ck-addon-name">ಮಯೂರವನ್ನೂ ಸೇರಿಸಿ</span>
+                <span class="ck-addon-price">+₹200</span>
+              </span>
+              <span class="ck-addon-sub">ಮಾಸಿಕ · 12 ಸಂಚಿಕೆ · ಅದೇ ಅವಧಿ, ಒಂದೇ ನವೀಕರಣ</span>
+              <span class="ck-addon-ref">ಪ್ರತ್ಯೇಕವಾಗಿ ₹399</span>
+            </span>
+          </label>
+
+          <!-- Add-on: Sudha (shown for Mayura) -->
+          <label class="ck-addon addon-su">
+            <span class="ck-addon-box" aria-hidden="true"></span>
+            <span class="ck-addon-body">
+              <span class="ck-addon-top">
+                <span class="ck-addon-name">ಸುಧಾವನ್ನೂ ಸೇರಿಸಿ</span>
+                <span class="ck-addon-price">+₹400</span>
+              </span>
+              <span class="ck-addon-sub">ವಾರಪತ್ರಿಕೆ · 52 ಸಂಚಿಕೆ · ಅದೇ ಅವಧಿ, ಒಂದೇ ನವೀಕರಣ</span>
+              <span class="ck-addon-ref">ಪ್ರತ್ಯೇಕವಾಗಿ ₹599</span>
+            </span>
+          </label>
+
+          <!-- Promo -->
+          <div class="ck-promo">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M20.59 13.41 11 3.83A2 2 0 0 0 9.59 3.24L4 3a1 1 0 0 0-1 1l.24 5.59a2 2 0 0 0 .59 1.41l9.58 9.58a2 2 0 0 0 2.83 0l4.35-4.35a2 2 0 0 0 0-2.82z"/><circle cx="7.5" cy="7.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+            <input class="ck-promo-in" placeholder="ಪ್ರೊಮೊ ಕೋಡ್" aria-label="ಪ್ರೊಮೊ ಕೋಡ್" />
+            <button class="ck-promo-apply" type="button">ಅನ್ವಯಿಸಿ</button>
+          </div>
+
+          <!-- Breakdown -->
+          <div class="ck-breakdown">
+            <div class="ck-bd-row"><span>ಉಪಮೊತ್ತ</span><span><span class="pv pv-su">₹599</span><span class="pv pv-my">₹399</span><span class="pv pv-bundle">₹799</span></span></div>
+            <div class="ck-bd-rule" aria-hidden="true"></div>
+            <div class="ck-bd-total"><span>ಒಟ್ಟು</span><b><span class="pv pv-su">₹599</span><span class="pv pv-my">₹399</span><span class="pv pv-bundle">₹799</span></b></div>
+          </div>
+
+          <p class="ck-terms ck-terms-lead">ಒಂದು ಬಾರಿ ಪಾವತಿ · ಸ್ವಯಂ ನವೀಕರಣ ಇಲ್ಲ</p>
+
+          <button class="ck-pay-cta" type="button"><span class="pv pv-su">₹599</span><span class="pv pv-my">₹399</span><span class="pv pv-bundle">₹799</span>&nbsp;ಪಾವತಿಸಿ</button>
+        </div>
+
+        <!-- ── SIGN IN (guest: plan chosen, prove identity before pay) ──────── -->
+        <div class="step step--signin ck-signin">
+          <span class="ck-signin-step">ಹಂತ 1 / 2 · ಪ್ರವೇಶ</span>
+
+          <div class="ck-plansum">
+            <span class="ck-plansum-l">
+              <span class="ck-plansum-name"><span class="pv pv-su">ಸುಧಾ · 1 ವರ್ಷ · ₹599</span><span class="pv pv-my">ಮಯೂರ · 1 ವರ್ಷ · ₹399</span><span class="pv pv-bundle">ಸುಧಾ + ಮಯೂರ · 1 ವರ್ಷ · ₹799</span></span>
+              <span class="ck-plansum-sub"><span class="pv pv-su">52 ಸಂಚಿಕೆ</span><span class="pv pv-my">12 ಸಂಚಿಕೆ</span><span class="pv pv-bundle">52 + 12 ಸಂಚಿಕೆ</span></span>
+            </span>
+            <button class="ck-plansum-change" type="button" onclick="setAccount('signed')">ಬದಲಿಸಿ</button>
+          </div>
+
+          <h2 class="ck-signin-h">ಪಾವತಿಗೆ ಮುನ್ನ ಪ್ರವೇಶಿಸಿ</h2>
+          <p class="ck-signin-sub">ಚಂದಾ ಈ ಖಾತೆಗೆ ಸೇರುತ್ತದೆ. ಪ್ರಜಾವಾಣಿ ಅಥವಾ ಡೆಕ್ಕನ್‌ ಹೆರಾಲ್ಡ್ ಖಾತೆ ಇದ್ದರೆ ಅದೇ ಸಾಕು.</p>
+
+          <div class="ck-gsi">
+            <button class="ck-gbtn" type="button">
+              <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"/><path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.69 28.18A13.2 13.2 0 0 1 11 24c0-1.45.25-2.86.69-4.18v-5.7H4.34A21.99 21.99 0 0 0 2 24c0 3.55.85 6.91 2.34 9.88l7.35-5.7z"/><path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"/></svg>
+              Google ಮೂಲಕ ಮುಂದುವರಿಯಿರಿ
+            </button>
+          </div>
+          <a class="ck-email-btn" href="#">ಇಮೇಲ್ ಅಥವಾ ಮೊಬೈಲ್ ಮೂಲಕ ಮುಂದುವರಿಯಿರಿ</a>
+
+          <p class="ck-signin-hint">ಪ್ರವೇಶಿಸಿದ ನಂತರ ಇದೇ ಪುಟಕ್ಕೆ ಮರಳುತ್ತೀರಿ — ಆಯ್ಕೆ ಉಳಿಯುತ್ತದೆ.</p>
+        </div>
+
+      </div>
+
+      <a class="ck-plans" href="../subscribe-sumy/">ಎಲ್ಲಾ ಯೋಜನೆಗಳನ್ನು ಹೋಲಿಸಿ →</a>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-main">
+      <div class="foot-brand">
+        <a class="foot-logo-link" href="../home/" aria-label="ಮುಖಪುಟ">
+          <img class="foot-logo mh-su" src="img/logo-su.png" alt="ಸುಧಾ" />
+          <img class="foot-logo mh-my" src="img/logo-my.png" alt="ಮಯೂರ" />
+        </a>
+        <p class="foot-blurb">ದ ಪ್ರಿಂಟರ್ಸ್ (ಮೈಸೂರು) ಪ್ರೈವೇಟ್ ಲಿಮಿಟೆಡ್ — ಕನ್ನಡದ ನಿಯತಕಾಲಿಕೆಗಳು, ಪ್ರತಿ ವಾರ ಮತ್ತು ಪ್ರತಿ ತಿಂಗಳು.</p>
+      </div>
+      <nav class="foot-col" aria-label="ಇ-ಮ್ಯಾಗಜಿನ್">
+        <h2 class="foot-h">ಇ-ಮ್ಯಾಗಜಿನ್</h2>
+        <a class="foot-link" href="../flipbook-reader/">ಪ್ರಸ್ತುತ ಸಂಚಿಕೆ</a>
+        <a class="foot-link" href="../library/">ಗ್ರಂಥಾಲಯ</a>
+        <a class="foot-link" href="../subscribe-sumy/">ಚಂದಾ</a>
+      </nav>
+      <nav class="foot-col" aria-label="ಸಂಪರ್ಕ">
+        <h2 class="foot-h">ಸಂಪರ್ಕ</h2>
+        <a class="foot-link" href="#">ನಮ್ಮ ಬಗ್ಗೆ</a>
+        <a class="foot-link" href="#">ಜಾಹೀರಾತು</a>
+        <a class="foot-link" href="#">ಗೌಪ್ಯತೆ</a>
+      </nav>
+      <nav class="foot-col" aria-label="ಸಹೋದರ ಪ್ರಕಟಣೆಗಳು">
+        <h2 class="foot-h">ಸಹೋದರ ಪ್ರಕಟಣೆಗಳು</h2>
+        <a class="foot-link" href="../home/">ಸುಧಾ</a>
+        <a class="foot-link" href="#">ಮಯೂರ</a>
+        <a class="foot-link" href="#">ಪ್ರಜಾವಾಣಿ</a>
+      </nav>
+    </div>
+    <div class="foot-legal"><div class="foot-legal-in">
+      <span class="foot-copy">© ೨೦೨೬ ದ ಪ್ರಿಂಟರ್ಸ್ (ಮೈಸೂರು) ಪ್ರೈವೇಟ್ ಲಿಮಿಟೆಡ್</span>
+      <span class="foot-sisters"><a href="../home/">ಸುಧಾ</a> · <a href="#">ಮಯೂರ</a> · <a href="#">ಪ್ರಜಾವಾಣಿ</a> · <a class="foot-back" href="../../index.html">← All mocks</a></span>
+    </div></div>
+  </footer>
+
+  <script>
+    function setPlan(plan) {
+      document.querySelectorAll('.mockbar [data-plan]').forEach((b) => b.classList.toggle('on', b.dataset.plan === plan));
+      document.body.setAttribute('data-plan', plan);
+      // Bundle rides the Sudha theme (Mayura added on); Mayura its own.
+      document.documentElement.setAttribute('data-pub', plan === 'my' ? 'my' : 'su');
+    }
+    function setAccount(which) {
+      document.querySelectorAll('.mockbar [data-account]').forEach((b) => b.classList.toggle('on', b.dataset.account === which));
+      document.body.setAttribute('data-account', which);
+    }
+    function setTheme(mode) {
+      document.querySelectorAll('.mockbar [data-theme]').forEach((b) => b.classList.toggle('on', b.dataset.theme === mode));
+      const root = document.documentElement;
+      if (mode === 'system') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', mode);
+    }
+  </script>
+</body>
+</html>
