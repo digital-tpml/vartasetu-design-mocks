@@ -1,15 +1,8 @@
 /* D1 — Account dashboard. Ported from web-edition [pub]/account.astro
    (the 2-column Kannada dashboard) + the ReadingNow / SavedShelf / Devices
-   island CSS, flattened to static markup. */
-
-/* top utility bar — matches the other Shell screens (per-screen, pub-aware) */
-.util { background: #2B1014; color: #EBD9AE; font-family: var(--sans); }
-:root[data-pub="my"] .util { background: #0A2C3C; color: #CFE6EF; }
-.util-in { max-width: var(--wrap); margin: 0 auto; padding: 7px 22px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 12px; }
-.util-brand { opacity: .8; letter-spacing: .04em; }
-.util-links { display: flex; gap: 20px; align-items: center; }
-.util-links a { color: inherit; font-weight: 600; opacity: .9; }
-.util-links a:hover { color: var(--gold); opacity: 1; }
+   island CSS, flattened to static markup.
+   Shell chrome (masthead · footer · utility strip) comes from the shared
+   ../../chrome.css linked ahead of this file. */
 
 .acct { max-width: 940px; margin: 0 auto; padding: 28px 20px 48px; }
 .acct-h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4.4vw, 30px); color: var(--ink); margin: 0 0 20px; }
