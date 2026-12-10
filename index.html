@@ -40,7 +40,7 @@
     /* ---- Progress ---------------------------------------------------------- */
     .progress { display: flex; align-items: center; gap: 18px; margin-top: 30px; flex-wrap: wrap; }
     .progress-bar { flex: 1 1 240px; height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; min-width: 200px; }
-    .progress-fill { height: 100%; width: 74%; border-radius: 99px;
+    .progress-fill { height: 100%; width: 79%; border-radius: 99px;
       background: linear-gradient(90deg, var(--accent), var(--gold)); }
     .progress-num { font-family: 'Fraunces', var(--headline); font-size: 15px; font-weight: 600; color: var(--ink); white-space: nowrap; }
     .progress-num b { font-size: 22px; }
@@ -105,7 +105,7 @@
       <p class="sub">Screen-by-screen mocks for the Sudha + Mayura digital magazine platform, built from production source so edits port straight back. Every screen in light and dark, Sudha (maroon) · Mayura (cyan) · House (gold).</p>
 
       <div class="progress">
-        <span class="progress-num"><b>14</b> / 19 screens built</span>
+        <span class="progress-num"><b>15</b> / 19 screens built</span>
         <span class="progress-bar"><span class="progress-fill"></span></span>
       </div>
       <div class="legend">
@@ -223,11 +223,11 @@
           <div class="card-states">Single receipt · print-to-PDF</div>
           <div class="card-foot"><span class="chip brand">su · my</span><span class="chip ok">✓ built</span><span class="open">Open →</span></div>
         </a>
-        <div class="card planned">
+        <a class="card built" href="screens/privacy/">
           <div class="card-top"><span class="card-id">D4</span><h3 class="card-h">Privacy centre</h3></div>
-          <div class="card-states">Data + consent</div>
-          <div class="card-foot"><span class="chip brand">su · my</span><span class="planned-tag">Planned</span></div>
-        </div>
+          <div class="card-states">Consent toggles · newsletters · notifications · marketing · data</div>
+          <div class="card-foot"><span class="chip brand">su · my</span><span class="chip ok">✓ built</span><span class="open">Open →</span></div>
+        </a>
         <div class="card planned">
           <div class="card-top"><span class="card-id">D5</span><h3 class="card-h">Sign-in</h3></div>
           <div class="card-states">phone-OTP · email-OTP · google (around <code>&lt;tpml-auth&gt;</code>)</div>
