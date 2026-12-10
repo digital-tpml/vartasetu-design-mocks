@@ -1,0 +1,71 @@
+/* ============================================================================
+   about.css — S2 "ನಮ್ಮ ಬಗ್ಗೆ" (About). ALSO copied to advertise.css for S3.
+   In production both /[pub]/about and /[pub]/advertise are ComingSoon pages
+   (web-edition src/components/ComingSoon.astro) inside the Shell chrome, so this
+   mock is the Shell chrome (util · masthead · footer, ported from Shell.astro /
+   library.css) wrapping the .soon placeholder card. su · my switchable.
+   Tokens from tokens.css; base.css carries reset + Kannada rules.
+   ============================================================================ */
+
+/* ── su · my content toggle (mockbar sets data-pub on <html>) ─────────────── */
+.pv { display: none; }
+[data-pub="su"] .pv-su, [data-pub="my"] .pv-my { display: inline; }
+
+/* ── Chrome: utility strip · masthead · footer (Shell parity) ─────────────── */
+.util { background: var(--bar-deep); color: var(--bar-ink); font-family: var(--sans); }
+.util-in { max-width: var(--wrap); margin: 0 auto; padding: 7px 22px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 12px; }
+.util-brand { opacity: .85; letter-spacing: .04em; }
+.util-links { display: flex; gap: 20px; align-items: center; }
+.util-links a { color: inherit; font-weight: 600; opacity: .9; }
+.util-links a:hover { color: var(--gold); opacity: 1; }
+
+.bar { background: var(--surface-2); color: var(--ink); }
+.bar-top { max-width: var(--wrap); margin: 0 auto; padding: 14px 22px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid var(--line); }
+.brand { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; }
+.brand-logo { height: 40px; width: auto; display: block; }
+/* pub gating wins over theme toggle so only the current title's masthead shows */
+[data-pub="su"] .mh-my, [data-pub="my"] .mh-su { display: none !important; }
+.brand-logo-dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .brand-logo-light { display: none; }
+  :root:not([data-theme="light"]) .brand-logo-dark { display: block; }
+}
+:root[data-theme="dark"] .brand-logo-light { display: none; }
+:root[data-theme="dark"] .brand-logo-dark { display: block; }
+:root[data-theme="light"] .brand-logo-light { display: block; }
+:root[data-theme="light"] .brand-logo-dark { display: none; }
+.brand-tag { font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; color: var(--muted); }
+.subscribe { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 999px; background: var(--fill); color: var(--on-fill); font-size: 14px; font-weight: 700; white-space: nowrap; letter-spacing: .01em; }
+.subscribe:hover { filter: brightness(1.06); }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 44px 22px 20px; }
+
+/* ── ComingSoon card (ported from ComingSoon.astro <style>) ───────────────── */
+.soon { max-width: 560px; margin: 40px auto 64px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 44px 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-2); }
+.soon-badge { font-family: var(--sans); font-size: 11.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 5px 14px; }
+.soon-title { font-family: var(--headline); font-weight: 800; font-size: clamp(28px, 5vw, 40px); line-height: 1.2; margin: 0; color: var(--ink); text-wrap: balance; }
+.soon-blurb { font-family: var(--serif); font-size: 17px; line-height: 1.7; color: var(--muted); margin: 0; max-width: 46ch; }
+.soon-back { margin-top: 8px; font-family: var(--sans); font-size: 14px; font-weight: 700; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 11px 24px; }
+.soon-back:hover { background: var(--accent-soft); }
+
+/* ── Footer (Shell parity; themed per pub) ────────────────────────────────── */
+.foot { margin-top: 40px; background: var(--fill); color: var(--bar-ink); border-top: 3px solid var(--gold); font-family: var(--sans); }
+.foot-main { max-width: var(--wrap); margin: 0 auto; padding: 40px 22px 34px; display: grid; grid-template-columns: 1.7fr 1fr 1fr 1fr; gap: 30px 40px; }
+.foot-brand { display: flex; flex-direction: column; gap: 14px; }
+.foot-logo { height: 40px; width: auto; display: block; }
+.foot-blurb { font-family: var(--serif); font-size: 15px; line-height: 1.6; margin: 0; max-width: 34ch; opacity: .92; }
+.foot-col { display: flex; flex-direction: column; align-items: flex-start; gap: 11px; }
+.foot-h { font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin: 0 0 4px; }
+.foot-link { font-size: 14px; opacity: .9; }
+.foot-link:hover { color: var(--gold); opacity: 1; }
+.foot-legal { background: var(--bar); }
+.foot-legal-in { max-width: var(--wrap); margin: 0 auto; padding: 15px 22px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 12.5px; }
+.foot-copy { opacity: .82; }
+.foot-back { color: var(--gold); font-weight: 700; }
+.foot-back:hover { text-decoration: underline; }
+@media (max-width: 720px) {
+  .foot-main { grid-template-columns: 1fr 1fr; gap: 26px 30px; }
+  .foot-brand { grid-column: 1 / -1; }
+  .foot-legal-in { flex-direction: column; align-items: flex-start; gap: 7px; }
+}
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
