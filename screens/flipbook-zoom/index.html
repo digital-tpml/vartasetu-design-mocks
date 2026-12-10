@@ -31,11 +31,29 @@
 
   <!-- Full-screen deep-zoom overlay (emagazine ZoomViewer.tsx) -->
   <div class="zoom-overlay" role="dialog" aria-modal="true" aria-label="Zoom view">
-    <span class="zoom-badge"><b>HD</b> ಸ್ಪಷ್ಟ ನೋಟ · ಪುಟ ೧</span>
+    <span class="zoom-badge"><b>HD</b> ಸ್ಪಷ್ಟ ನೋಟ · ಪುಟ ೫೦</span>
 
     <div class="zoom-host">
       <div class="zoom-page" id="zoomPage">
-        <img src="img/page.jpg" alt="ಸುಧಾ — ಪುಟ ೧ (HD)" />
+        <!-- The real page SCAN (and its DZI tiles) is the paywalled asset, gated
+             403 for guests. This mock zooms a REPRESENTATIVE page composed from
+             already-public content — the real page-50 article — which, being
+             vector HTML, stays crisp at any zoom (a truer "HD" demo than an
+             upscaled raster would be). Clearly tagged representative. -->
+        <div class="rep-page" role="img" aria-label="ಪುಟ ೫೦ — ಪ್ರಾತಿನಿಧಿಕ ನೋಟ (HD)">
+          <div class="rp-folio"><span class="rp-sec">ಲೇಖನ</span><span class="rp-mast">ಸುಧಾ</span><span class="rp-pno">೫೦</span></div>
+          <h2 class="rp-hl">ನಿಮ್ಮ ಮಾತನ್ನು ಆಲಿಸುವ ಟೆಲಿಮನಸ್‌</h2>
+          <div class="rp-byline">ವಾಸುದೇವ ಶರ್ಮಾ ಎನ್‌.ವಿ.</div>
+          <p class="rp-dek">ಇಂದಿನ ಮಕ್ಕಳಲ್ಲಿ ಹೆಚ್ಚುತ್ತಿರುವ ಮಾನಸಿಕ ಒತ್ತಡ ನಿವಾರಿಸಲು ಹಾಗೂ ಪೋಷಕರೊಂದಿಗೆ ಉತ್ತಮ ಬಾಂಧವ್ಯ ಬೆಳೆಸಲು ಟೆಲಿಮನಸ್ ಸಹಾಯವಾಣಿ ನೆರವಾಗಲಿದೆ ಎಂದು ಮಾಹಿತಿ.</p>
+          <figure class="rp-fig"><img src="img/hero.jpg" alt="" loading="eager" /></figure>
+          <div class="rp-cols">
+            <p>‘ಮೊಬೈಲ್‌ನಲ್ಲೇ ಇರಬೇಡ ಎಂದಿದ್ದಕ್ಕೆ ಸಿಟ್ಟಾದ ಮಗು. ಪರೀಕ್ಷೆಯಲ್ಲಿ ಹೆಚ್ಚು ಅಂಕ ಪಡೆಯಲಿಲ್ಲ ಎಂದು ಪೋಷಕರು ಬೈದ ಕಾರಣ ಆತ್ಮಹತ್ಯೆಗೆ ಯತ್ನಿಸಿದ ಮಗು’ - ಮಕ್ಕಳೇ, ಇತ್ತೀಚೆಗೆ ನೀವು ಪತ್ರಿಕೆಗಳಲ್ಲಿ ಇಂತಹ ಸುದ್ದಿಗಳನ್ನು ಓದಿರುತ್ತೀರಿ.</p>
+            <p>ಇಂದಿನ ಅನೇಕ ಮಕ್ಕಳಿಗೆ ಏಕತಾನ, ಬೇಸರ, ಒಂಟಿತನ ಕಾಡುತ್ತಿದೆ ಎಂದು ಹೇಳುತ್ತಾರೆ. ಆಟ, ಕತೆ, ನೃತ್ಯ, ನಾಟಕ, ಚಿತ್ರಕಲೆ ಬಿಟ್ಟು ಕೇವಲ ಮೊಬೈಲ್‌ನಲ್ಲೇ ಕಾಲ ಕಳೆಯುವ ಮಕ್ಕಳಿದ್ದಾರೆ.</p>
+            <p>ಹಾಗೆಯೇ ಪೋಷಕರೂ ಮಕ್ಕಳ ಸಾಮರ್ಥ್ಯ ತಿಳಿಯದೆ, ಸೂಕ್ತ ವ್ಯವಸ್ಥೆ ಮಾಡದೆ ಎಲ್ಲದರಲ್ಲೂ ಮೊದಲ ಸ್ಥಾನವನ್ನೇ ಬಯಸುತ್ತಾರೆ.</p>
+            <p>ಈ ಎರಡೂ ರೀತಿಯ ಒತ್ತಡಗಳು ಮಕ್ಕಳ ಮೇಲೆ, ಪೋಷಕರ ಮೇಲೆ ಋಣಾತ್ಮಕ ಪರಿಣಾಮಗಳನ್ನು ಬೀರುತ್ತವೆ.</p>
+          </div>
+          <span class="rp-tag">ಪ್ರಾತಿನಿಧಿಕ ನೋಟ · representative</span>
+        </div>
         <!-- an article hotspot projected onto the HD page -->
         <a class="zoom-hotspot" href="../article-paywall/" aria-label="Open article" title="ಓದಲು ಟ್ಯಾಪ್ ಮಾಡಿ"></a>
       </div>
