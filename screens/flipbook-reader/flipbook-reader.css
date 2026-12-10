@@ -216,6 +216,68 @@ body {
   width: 100%; height: 100%; display: block; object-fit: contain;
   user-select: none; pointer-events: none;
 }
+
+/* ============================================================================
+   Representative page — a composed stand-in for the real page SCAN (which is the
+   paywalled asset, gated 403 for guests). Built from already-public content:
+   the real page-50 article (headline / byline / photo / body). Always light
+   "paper" regardless of theme, like a real scan. Sized in container-query units
+   so it stays sharp from the small spread view up to the F4 deep-zoom.
+   ============================================================================ */
+/* The old page was an <img> whose intrinsic size fed the shrink-to-fit flex
+   chain. A composed <div> has none, so give the spread/leaf a definite height
+   for the rep-page case and let the page derive its width from the aspect. */
+.zoomwrap:not(.is-zoomed) .spread:has(.rep-page) { height: 100%; }
+.spread:has(.rep-page) .leaf { flex: 0 0 auto; height: 100%; width: auto; }
+.rep-page {
+  position: relative; container-type: inline-size;
+  height: 100%; width: auto; aspect-ratio: 699 / 983; max-width: 100%; max-height: 100%; margin: 0;
+  box-sizing: border-box; padding: 5.4% 5.8% 4.4%;
+  display: flex; flex-direction: column; overflow: hidden;
+  background: #FBF8F1; color: #1b1613; font-family: var(--sans);
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.05);
+}
+.rep-page .rp-folio {
+  display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 1.4px solid #7a1420; padding-bottom: 1.4cqw; margin-bottom: 3.4cqw;
+  font-size: 2.4cqw; letter-spacing: .04em; color: #7a1420; font-weight: 600;
+}
+.rep-page .rp-mast { font-family: var(--display); font-weight: 800; letter-spacing: .02em; }
+.rep-page .rp-pno  { font-variant-numeric: tabular-nums; }
+.rep-page .rp-hl {
+  font-family: var(--display); font-weight: 800; color: #1b1613;
+  font-size: 5.6cqw; line-height: 1.16; margin: 0 0 2.2cqw; text-wrap: balance;
+}
+.rep-page .rp-byline {
+  font-size: 2.6cqw; color: #7a1420; font-weight: 600; margin: 0 0 3cqw;
+  border-left: 2px solid #c9a24b; padding-left: 2cqw;
+}
+.rep-page .rp-dek {
+  font-family: var(--serif); font-weight: 600; color: #3a2d26;
+  font-size: 3cqw; line-height: 1.42; margin: 0 0 3cqw;
+}
+.rep-page .rp-fig { margin: 0 0 3.4cqw; }
+.rep-page .rp-fig img {
+  width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-radius: 2px;
+}
+.rep-page .rp-cols {
+  flex: 1; min-height: 0; overflow: hidden;
+  columns: 2; column-gap: 5.5cqw;
+  font-family: var(--serif); font-size: 2.75cqw; line-height: 1.5;
+  color: #241d19; text-align: justify;
+}
+.rep-page .rp-cols p { margin: 0 0 1em; }
+.rep-page .rp-tag {
+  position: absolute; bottom: 2.6%; right: 4%;
+  font-family: var(--sans); font-size: 2cqw; letter-spacing: .04em;
+  color: #8a7558; background: rgba(255,255,255,.72);
+  padding: .5cqw 1.6cqw; border-radius: 999px; border: 1px solid rgba(138,117,88,.3);
+}
+/* blurred clone behind the paywall gate — fills the .pg-behind box */
+.pg-behind .rep-page--behind {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  aspect-ratio: auto; max-width: none; margin: 0; box-shadow: none;
+}
 .page-folio {
   position: absolute; bottom: 6px; right: 10px;
   font-size: 11px; color: rgba(0,0,0,.4); font-variant-numeric: tabular-nums;

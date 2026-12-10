@@ -174,13 +174,42 @@
                 <!-- The leaf. In production it holds EITHER the page image (readable)
                      OR the gate (locked). The mock swaps between them per state. -->
                 <div class="leaf" id="leaf">
-                  <!-- FREE: the page image -->
-                  <img class="page-img" id="pageImg" src="assets/page-free.svg" alt="ಪುಟ ೫೦" />
+                  <!-- FREE: the page. The real page SCAN is the paywalled asset
+                       (gated 403 for guests), so this mock shows a REPRESENTATIVE
+                       page composed from already-public content — the real page-50
+                       article (headline / byline / photo / body) — clearly tagged. -->
+                  <div class="page-img rep-page" id="pageImg" role="img" aria-label="ಪುಟ ೫೦ — ಪ್ರಾತಿನಿಧಿಕ ನೋಟ">
+                    <div class="rp-folio"><span class="rp-sec">ಲೇಖನ</span><span class="rp-mast">ಸುಧಾ</span><span class="rp-pno">೫೦</span></div>
+                    <h2 class="rp-hl">ನಿಮ್ಮ ಮಾತನ್ನು ಆಲಿಸುವ ಟೆಲಿಮನಸ್‌</h2>
+                    <div class="rp-byline">ವಾಸುದೇವ ಶರ್ಮಾ ಎನ್‌.ವಿ.</div>
+                    <p class="rp-dek">ಇಂದಿನ ಮಕ್ಕಳಲ್ಲಿ ಹೆಚ್ಚುತ್ತಿರುವ ಮಾನಸಿಕ ಒತ್ತಡ ನಿವಾರಿಸಲು ಹಾಗೂ ಪೋಷಕರೊಂದಿಗೆ ಉತ್ತಮ ಬಾಂಧವ್ಯ ಬೆಳೆಸಲು ಟೆಲಿಮನಸ್ ಸಹಾಯವಾಣಿ ನೆರವಾಗಲಿದೆ ಎಂದು ಮಾಹಿತಿ.</p>
+                    <figure class="rp-fig"><img src="assets/hero.jpg" alt="" loading="lazy" /></figure>
+                    <div class="rp-cols">
+                      <p>‘ಮೊಬೈಲ್‌ನಲ್ಲೇ ಇರಬೇಡ ಎಂದಿದ್ದಕ್ಕೆ ಸಿಟ್ಟಾದ ಮಗು. ಪರೀಕ್ಷೆಯಲ್ಲಿ ಹೆಚ್ಚು ಅಂಕ ಪಡೆಯಲಿಲ್ಲ ಎಂದು ಪೋಷಕರು ಬೈದ ಕಾರಣ ಆತ್ಮಹತ್ಯೆಗೆ ಯತ್ನಿಸಿದ ಮಗು’ - ಮಕ್ಕಳೇ, ಇತ್ತೀಚೆಗೆ ನೀವು ಪತ್ರಿಕೆಗಳಲ್ಲಿ ಇಂತಹ ಸುದ್ದಿಗಳನ್ನು ಓದಿರುತ್ತೀರಿ.</p>
+                      <p>ಇಂದಿನ ಅನೇಕ ಮಕ್ಕಳಿಗೆ ಏಕತಾನ, ಬೇಸರ, ಒಂಟಿತನ ಕಾಡುತ್ತಿದೆ ಎಂದು ಹೇಳುತ್ತಾರೆ. ಆಟ, ಕತೆ, ನೃತ್ಯ, ನಾಟಕ, ಚಿತ್ರಕಲೆ ಬಿಟ್ಟು ಕೇವಲ ಮೊಬೈಲ್‌ನಲ್ಲೇ ಕಾಲ ಕಳೆಯುವ ಮಕ್ಕಳಿದ್ದಾರೆ. ಇನ್ನು ಕೆಲವರು ದೊಡ್ಡ ಮೊಬೈಲ್, ಇಷ್ಟದ ಬಟ್ಟೆ, ಆಟದ ಸಾಮಾನು ಸಿಗಲಿಲ್ಲ ಎಂದು ಗೊಣಗುತ್ತಾ ಕಾಲ ಕಳೆಯುತ್ತಾರೆ.</p>
+                      <p>ಹಾಗೆಯೇ ಪೋಷಕರೂ ಮಕ್ಕಳ ಸಾಮರ್ಥ್ಯ ತಿಳಿಯದೆ, ಸೂಕ್ತ ವ್ಯವಸ್ಥೆ ಮಾಡದೆ ಆಟ, ಸಾಂಸ್ಕೃತಿಕ ಸ್ಪರ್ಧೆ, ಪಾಠ ಎಲ್ಲದರಲ್ಲೂ ಮೊದಲ ಸ್ಥಾನವನ್ನೇ ಬಯಸುತ್ತಾರೆ.</p>
+                      <p>ಈ ಎರಡೂ ರೀತಿಯ ಒತ್ತಡಗಳು ಮಕ್ಕಳ ಮೇಲೆ, ಪೋಷಕರ ಮೇಲೆ ಋಣಾತ್ಮಕ ಪರಿಣಾಮಗಳನ್ನು ಬೀರುತ್ತವೆ.</p>
+                    </div>
+                    <span class="rp-tag">ಪ್ರಾತಿನಿಧಿಕ ನೋಟ · representative</span>
+                  </div>
 
                   <!-- LOCKED: the paywall gate overlay (hidden when free). All three
                        tiers live here; the mock shows one at a time. -->
                   <div class="pagegate" id="gate" hidden>
-                    <div class="pg-behind" aria-hidden="true" style="background-image:url('assets/page-free.svg')"></div>
+                    <div class="pg-behind" aria-hidden="true">
+                      <div class="rep-page rep-page--behind">
+                        <div class="rp-folio"><span class="rp-sec">ಲೇಖನ</span><span class="rp-mast">ಸುಧಾ</span><span class="rp-pno">೫೦</span></div>
+                        <h2 class="rp-hl">ನಿಮ್ಮ ಮಾತನ್ನು ಆಲಿಸುವ ಟೆಲಿಮನಸ್‌</h2>
+                        <div class="rp-byline">ವಾಸುದೇವ ಶರ್ಮಾ ಎನ್‌.ವಿ.</div>
+                        <p class="rp-dek">ಇಂದಿನ ಮಕ್ಕಳಲ್ಲಿ ಹೆಚ್ಚುತ್ತಿರುವ ಮಾನಸಿಕ ಒತ್ತಡ ನಿವಾರಿಸಲು ಟೆಲಿಮನಸ್ ಸಹಾಯವಾಣಿ ನೆರವಾಗಲಿದೆ.</p>
+                        <figure class="rp-fig"><img src="assets/hero.jpg" alt="" loading="lazy" /></figure>
+                        <div class="rp-cols">
+                          <p>‘ಮೊಬೈಲ್‌ನಲ್ಲೇ ಇರಬೇಡ ಎಂದಿದ್ದಕ್ಕೆ ಸಿಟ್ಟಾದ ಮಗು. ಪರೀಕ್ಷೆಯಲ್ಲಿ ಹೆಚ್ಚು ಅಂಕ ಪಡೆಯಲಿಲ್ಲ ಎಂದು ಪೋಷಕರು ಬೈದ ಕಾರಣ ಆತ್ಮಹತ್ಯೆಗೆ ಯತ್ನಿಸಿದ ಮಗು’ - ಮಕ್ಕಳೇ, ಇತ್ತೀಚೆಗೆ ನೀವು ಪತ್ರಿಕೆಗಳಲ್ಲಿ ಇಂತಹ ಸುದ್ದಿಗಳನ್ನು ಓದಿರುತ್ತೀರಿ.</p>
+                          <p>ಇಂದಿನ ಅನೇಕ ಮಕ್ಕಳಿಗೆ ಏಕತಾನ, ಬೇಸರ, ಒಂಟಿತನ ಕಾಡುತ್ತಿದೆ. ಆಟ, ಕತೆ, ನೃತ್ಯ, ನಾಟಕ ಬಿಟ್ಟು ಕೇವಲ ಮೊಬೈಲ್‌ನಲ್ಲೇ ಕಾಲ ಕಳೆಯುವ ಮಕ್ಕಳಿದ್ದಾರೆ.</p>
+                          <p>ಹಾಗೆಯೇ ಪೋಷಕರೂ ಮಕ್ಕಳ ಸಾಮರ್ಥ್ಯ ತಿಳಿಯದೆ ಎಲ್ಲದರಲ್ಲೂ ಮೊದಲ ಸ್ಥಾನವನ್ನೇ ಬಯಸುತ್ತಾರೆ.</p>
+                        </div>
+                      </div>
+                    </div>
                     <div class="pg-scrim" aria-hidden="true"></div>
 
                     <!-- ===== TIER: subscriber (the §4.6 priced wall) ===== -->
