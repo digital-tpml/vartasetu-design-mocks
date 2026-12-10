@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="kn" data-pub="su">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sudha home — /su</title>
+
+  <!-- Kannada typefaces (self-hosted /fonts/*.woff2 in production). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Kannada:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- TOKENS → BASE → SCREEN → MOCK -->
+  <link rel="stylesheet" href="../../tokens.css" />
+  <link rel="stylesheet" href="../../base.css" />
+  <link rel="stylesheet" href="home.css" />
+  <link rel="stylesheet" href="../../mock.css" />
+</head>
+<body data-reader="guest">
+
+  <!-- ===================================================================== -->
+  <!-- MOCK STATE SWITCHER — not production chrome. Delete on port.          -->
+  <!-- ===================================================================== -->
+  <div class="mockbar" role="toolbar" aria-label="Mock state switcher">
+    <strong>Home · /su</strong>
+    <span class="mockbar-tag">mock</span>
+    <span class="mockbar-group">
+      <span class="lbl">Reader:</span>
+      <button data-reader="guest" class="on" onclick="setReader('guest')">Guest</button>
+      <button data-reader="sub" onclick="setReader('sub')">Subscriber</button>
+    </span>
+    <span class="mockbar-group">
+      <span class="lbl">Theme:</span>
+      <button data-theme="system" class="on" onclick="setTheme('system')">System</button>
+      <button data-theme="light" onclick="setTheme('light')">Light</button>
+      <button data-theme="dark" onclick="setTheme('dark')">Dark</button>
+    </span>
+    <span class="spacer"></span>
+    <a href="../../index.html">← All mocks</a>
+    <a href="../../README.md">README →</a>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- UTILITY STRIP — e-magazine · library · login                          -->
+  <!-- ===================================================================== -->
+  <div class="util">
+    <div class="util-in">
+      <span class="util-brand">ಸುಧಾ · ವೆಬ್ ಆವೃತ್ತಿ</span>
+      <nav class="util-links" aria-label="ಇ-ಸೇವೆಗಳು">
+        <a href="../flipbook-reader/">ಇ-ಮ್ಯಾಗಜಿನ್</a>
+        <a href="#">ಗ್ರಂಥಾಲಯ</a>
+        <a class="only-guest" href="#">ಪ್ರವೇಶ</a>
+        <a class="only-sub" href="#">ನನ್ನ ಖಾತೆ</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- MASTHEAD — brand row + section nav -->
+  <header class="bar">
+    <div class="bar-top">
+      <a class="brand" href="#" aria-label="ಸುಧಾ">
+        <img class="brand-logo brand-logo-light" src="img/masthead-su-light.png" alt="ಸುಧಾ" />
+        <img class="brand-logo brand-logo-dark" src="img/masthead-su-dark.png" alt="" aria-hidden="true" />
+        <span class="brand-tag">ಕನ್ನಡದ ವಾರಪತ್ರಿಕೆ</span>
+      </a>
+      <a class="subscribe only-guest" href="../subscribe-sumy/">ಚಂದಾದಾರರಾಗಿ</a>
+    </div>
+    <nav class="secnav" aria-label="ವಿಭಾಗಗಳು">
+      <a class="secnav-link active" href="#">ಮುಖಪುಟ</a>
+      <a class="secnav-link" href="#">ಈ ಸಂಚಿಕೆ</a>
+      <a class="secnav-link" href="#">ಗ್ರಂಥಾಲಯ</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ── First fold v3: cover · date+lead · this-issue list ── -->
+    <section class="hero3">
+      <h1 class="sr-only">ಸುಧಾ — ಡಿಸೆಂಬರ್ 10, 2026 ಸಂಚಿಕೆ</h1>
+
+      <!-- LEFT — cover (opens the flipbook) + reading button + one state line -->
+      <div class="hero3-cover">
+        <a class="hcover" href="../flipbook-reader/" aria-label="ಡಿಸೆಂಬರ್ 10, 2026 ಸಂಚಿಕೆ — ಇ-ಮ್ಯಾಗಜಿನ್">
+          <img src="img/cover.jpg" alt="ಡಿಸೆಂಬರ್ 10, 2026 ಸಂಚಿಕೆಯ ಮುಖಪುಟ" />
+          <span class="hcover-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v14a2.5 2.5 0 0 0-2.5-2.5H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2.5 2.5 0 0 1 2.5-2.5H22z"/></svg></span>
+        </a>
+        <span class="hero3-cover-date" aria-hidden="true">ಡಿಸೆಂಬರ್ 10, 2026</span>
+        <div class="hero3-btns">
+          <a class="hbtn hbtn--primary hbtn--full" href="../flipbook-reader/">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v14a2.5 2.5 0 0 0-2.5-2.5H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2.5 2.5 0 0 1 2.5-2.5H22z"/></svg>
+            <span class="hbtn-txt"><span class="hbtn-l">ಈಗ ಓದಿ · ಇ-ಮ್ಯಾಗಜಿನ್</span></span>
+          </a>
+        </div>
+        <div class="hero3-sub">
+          <span class="hero3-free only-guest">5 ಪುಟ ಉಚಿತ</span>
+          <a class="hero3-textlink" href="#">ಪಠ್ಯದಲ್ಲಿ ಓದಿ →</a>
+        </div>
+        <!-- One state line — the ONLY difference between a member and a guest home. -->
+        <p class="hero3-state hero3-state--sub only-sub"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>ನೀವು ಚಂದಾದಾರರು · ಡಿಸೆಂಬರ್ 10, 2027 ದವರೆಗೆ</p>
+        <div class="hero3-state hero3-state--offer only-guest">
+          <p class="hero3-price">
+            <a class="hero3-plan" href="../subscribe-sumy/">ವರ್ಷಕ್ಕೆ ₹599</a>
+            <span class="hero3-per"> · ಕೇವಲ ₹11.5 ವಾರಕ್ಕೆ</span>
+          </p>
+          <p class="hero3-store">ಅಂಗಡಿಯಲ್ಲಿ ಪ್ರತಿ ₹25 · <a href="../subscribe-sumy/">ಈ ಸಂಚಿಕೆ ಮಾತ್ರ</a></p>
+        </div>
+      </div>
+
+      <!-- Mobile-only free read, pulled above the lead (guest only). -->
+      <a class="hfree hfree-m only-guest" href="#">
+        <span class="hfree-pill">ಈ ವಾರ ಉಚಿತ</span>
+        <span class="hfree-hl">ನಿಮ್ಮ ಮಾತನ್ನು ಆಲಿಸುವ ಟೆಲಿಮನಸ್‌</span>
+        <span class="hfree-go">ಪೂರ್ಣ ಲೇಖನ ಓದಿ <span aria-hidden="true">→</span></span>
+      </a>
+
+      <!-- MIDDLE — issue date, then the lead story -->
+      <div class="hero3-lead">
+        <span class="hero3-kicker">ಈ ವಾರದ ಸಂಚಿಕೆ</span>
+        <span class="hero3-date">ಡಿಸೆಂಬರ್ 10, 2026</span>
+        <a class="hlead" href="#">
+          <span class="hlead-media">
+            <img src="img/lead.jpg" alt="" />
+          </span>
+          <span class="hlead-kicker">ಮುಖಪುಟ ಲೇಖನ</span>
+          <h2 class="hlead-hl">ಗಜವು ಅಜವಲ್ಲ!</h2>
+          <p class="hlead-sf">Wildlife News: ಹಾಸನ ಜಿಲ್ಲೆಯ ಬೇಲೂರು ತಾಲೂಕಿನಲ್ಲಿ ಕಾಡಾನೆ ದಾಳಿಗೆ ಇಬ್ಬರು ಬಲಿಯಾದ …</p>
+          <p class="hlead-by">ಅಖಿಲೇಶ್ ಚಿಪ್ಪಳಿ · ಪುಟ 23 · 9 ನಿಮಿಷ<span class="lock"> · <span class="hlead-locked">ಚಂದಾದಾರರಿಗೆ</span></span></p>
+        </a>
+      </div>
+
+      <!-- RIGHT — "ಈ ಸಂಚಿಕೆಯಲ್ಲಿ" -->
+      <aside class="hero3-list">
+        <h3 class="hero3-list-h">ಈ ಸಂಚಿಕೆಯಲ್ಲಿ</h3>
+        <a class="hfree only-guest" href="#">
+          <span class="hfree-pill">ಈ ವಾರ ಉಚಿತ</span>
+          <span class="hfree-hl">ನಿಮ್ಮ ಮಾತನ್ನು ಆಲಿಸುವ ಟೆಲಿಮನಸ್‌</span>
+          <span class="hfree-go">ಪೂರ್ಣ ಲೇಖನ ಓದಿ <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="hli" href="#">
+          <span class="hli-text">
+            <span class="hli-kicker">ಲೇಖನಗಳು</span>
+            <span class="hli-hl">ದಾಟಲು ಕರೆಯುವ ಹಂಪ್ಟಾ ಪಾಸ್‌</span>
+            <span class="hli-meta">ಪುಟ 6 · 5 ನಿಮಿಷ</span>
+          </span>
+          <span class="hli-thumb"><img src="img/li1.jpg" alt="" /></span>
+        </a>
+        <a class="hli" href="#">
+          <span class="hli-text">
+            <span class="hli-hl">ಸಮತೆ ಸಾರುವ ಮದುವೆ</span>
+            <span class="hli-meta">ಪುಟ 18 · 5 ನಿಮಿಷ</span>
+          </span>
+          <span class="hli-thumb"><img src="img/li2.jpg" alt="" /></span>
+        </a>
+        <a class="hli" href="#">
+          <span class="hli-text">
+            <span class="hli-kicker">ಲೇಖನಗಳು</span>
+            <span class="hli-hl">ಆಟದೊಳಗಿನ ಕಲಾ ಜಗತ್ತು ‘ಗಂಜೀಫಾ’</span>
+            <span class="hli-meta">ಪುಟ 32 · 4 ನಿಮಿಷ</span>
+          </span>
+          <span class="hli-thumb"><img src="img/li3.jpg" alt="" /></span>
+        </a>
+        <a class="hli" href="#">
+          <span class="hli-text">
+            <span class="hli-kicker">ಲೇಖನಗಳು</span>
+            <span class="hli-hl">ಖುಷಿ ನೀಡುತ್ತಿದ್ದ ಅಕಾರಣ ಭೇಟಿ</span>
+            <span class="hli-meta">ಪುಟ 40 · 3 ನಿಮಿಷ</span>
+          </span>
+          <span class="hli-thumb"><img src="img/li4.jpg" alt="" /></span>
+        </a>
+        <a class="hli-all" href="#">ಎಲ್ಲಾ 33 ಲೇಖನಗಳು →</a>
+      </aside>
+    </section>
+
+    <!-- ── Subscribe band — guest only ── -->
+    <section class="hsub only-guest" aria-label="ಚಂದಾ">
+      <div class="hsub-main">
+        <span class="hsub-kicker">ಚಂದಾ</span>
+        <h2 class="hsub-h">ಪ್ರತಿ ವಾರ ಸುಧಾ, ಮುದ್ರಿತ ಪ್ರತಿಯಂತೆಯೇ</h2>
+        <p class="hsub-price">
+          <strong>ವರ್ಷಕ್ಕೆ ₹599</strong> · ಕೇವಲ ₹11.5 ವಾರಕ್ಕೆ
+          <span class="hsub-store"> · ಅಂಗಡಿಯಲ್ಲಿ ಪ್ರತಿ ₹25</span>
+        </p>
+      </div>
+      <div class="hsub-act">
+        <a class="hsub-cta" href="../subscribe-sumy/">ಯೋಜನೆಗಳನ್ನು ನೋಡಿ <span aria-hidden="true">→</span></a>
+        <a class="hsub-pv" href="#">ಪ್ರಜಾವಾಣಿ ಪ್ರೀಮಿಯಂ ಸದಸ್ಯರೇ? <strong>ಪ್ರವೇಶಿಸಿ</strong></a>
+      </div>
+    </section>
+
+    <!-- ── Section row 1: ಸಮಾಜ ── -->
+    <section class="hsec">
+      <div class="hsec-head">
+        <span class="hsec-title">ಸಮಾಜ</span>
+        <span class="hsec-rule" aria-hidden="true"></span>
+        <a class="hsec-all" href="#">ಎಲ್ಲಾ <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hsec-grid">
+        <a class="hcard" href="#"><div class="hcard-thumb"><img src="img/sec1.jpg" alt="" /></div><span class="hcard-hl">ವರದಕ್ಷಿಣೆ ದಾಹ ನೀಗುವುದೇ?</span><span class="hcard-meta">ಪುಟ 18<span class="lock"> · ಚಂದಾದಾರರಿಗೆ</span></span></a>
+        <a class="hcard" href="#"><div class="hcard-thumb"><img src="img/sec2.jpg" alt="" /></div><span class="hcard-hl">ಹೊನ್ನ ಹಮ್ಮಿಗಿ ಚಿನ್ನ ಗುಮ್ಮಗೋಳ</span><span class="hcard-meta">ಪುಟ 32<span class="lock"> · ಚಂದಾದಾರರಿಗೆ</span></span></a>
+        <a class="hcard" href="#"><div class="hcard-thumb"><img src="img/sec3.jpg" alt="" /></div><span class="hcard-hl">ಸ್ವಾತಂತ್ರ್ಯದೇವಿಗೆ ದೀವಿಗೆ ಹಿಡಿದ ಸುರ‍ಪುರದ ಅರಸರು</span><span class="hcard-meta">ಪುಟ 23<span class="lock"> · ಚಂದಾದಾರರಿಗೆ</span></span></a>
+        <a class="hcard" href="#"><div class="hcard-thumb"><img src="img/sec4.jpg" alt="" /></div><span class="hcard-hl">ಅಮೆರಿಕದ ಭಾರತೀಯರು</span><span class="hcard-meta">ಪುಟ 25<span class="lock"> · ಚಂದಾದಾರರಿಗೆ</span></span></a>
+      </div>
+    </section>
+
+    <!-- ── Section row 2: ಸಿನಿಮಾ ── -->
+    <section class="hsec">
+      <div class="hsec-head">
+        <span class="hsec-title">ಸಿನಿಮಾ</span>
+        <span class="hsec-rule" aria-hidden="true"></span>
+        <a class="hsec-all" href="#">ಎಲ್ಲಾ <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hsec-grid">
+        <a class="hcard" href="#"><div class="hcard-thumb"><img src="img/sec5.jpg" alt="" /></div><span class="hcard-hl">ಯಶ್‌ ವಿನೂತನ ಪ್ರಯೋಗ ಕೈಕೊಟ್ಟಿತೆ?</span><span class="hcard-meta">ಪುಟ 59<span class="lock"> · ಚಂದಾದಾರರಿಗೆ</span></span></a>
+        <a class="hcard" href="#"><div class="hcard-thumb"><img src="img/sec6.jpg" alt="" /></div><span class="hcard-hl">ವೆಬ್‌ ಸರಣಿಯೇ ಸಿನಿಮಾವಾಯಿತು</span><span class="hcard-meta">ಪುಟ 61<span class="lock"> · ಚಂದಾದಾರರಿಗೆ</span></span></a>
+        <a class="hcard" href="#"><div class="hcard-thumb"><img src="img/sec7.jpg" alt="" /></div><span class="hcard-hl">ಸೇಡಿನ ರಾಗ ಗೆಲುವಿನ ಯೋಗ</span><span class="hcard-meta">ಪುಟ 61<span class="lock"> · ಚಂದಾದಾರರಿಗೆ</span></span></a>
+        <a class="hcard" href="#"><div class="hcard-thumb"><img src="img/sec8.jpg" alt="" /></div><span class="hcard-hl">ಗದ್ದೆ ನೆಟ್ಟಿಗಿಳಿದ ನಟಿ ವರ್ಷ!</span><span class="hcard-meta">ಪುಟ 59<span class="lock"> · ಚಂದಾದಾರರಿಗೆ</span></span></a>
+      </div>
+    </section>
+
+    <!-- ── Recent issues — 6-up cover grid ── -->
+    <section class="hed" id="issues">
+      <div class="hed-head">
+        <span class="hed-title">ಹಿಂದಿನ ಸಂಚಿಕೆಗಳು</span>
+        <span class="hed-rule" aria-hidden="true"></span>
+        <a class="hed-all" href="#">ಗ್ರಂಥಾಲಯ <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hed-grid">
+        <div class="su-cov"><a class="su-cov__img" href="../flipbook-reader/"><img src="img/back1.jpg" alt="ಡಿಸೆಂಬರ್ 3 ಸಂಚಿಕೆ" /><span class="su-cov__pill" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v14a2.5 2.5 0 0 0-2.5-2.5H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2.5 2.5 0 0 1 2.5-2.5H22z"/></svg></span></a><a class="su-cov__cap" href="#"><span class="su-cov__date">ಡಿಸೆಂಬರ್ 3</span><span aria-hidden="true">·</span><span>33 ಲೇಖನ</span><span aria-hidden="true">·</span><span>62 ಪುಟ</span><span class="su-cov__go" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a></div>
+        <div class="su-cov"><a class="su-cov__img" href="../flipbook-reader/"><img src="img/back2.jpg" alt="ನವೆಂಬರ್ 26 ಸಂಚಿಕೆ" /><span class="su-cov__pill" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v14a2.5 2.5 0 0 0-2.5-2.5H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2.5 2.5 0 0 1 2.5-2.5H22z"/></svg></span></a><a class="su-cov__cap" href="#"><span class="su-cov__date">ನವೆಂಬರ್ 26</span><span aria-hidden="true">·</span><span>32 ಲೇಖನ</span><span aria-hidden="true">·</span><span>62 ಪುಟ</span><span class="su-cov__go" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a></div>
+        <div class="su-cov"><a class="su-cov__img" href="../flipbook-reader/"><img src="img/back3.jpg" alt="ನವೆಂಬರ್ 19 ಸಂಚಿಕೆ" /><span class="su-cov__pill" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v14a2.5 2.5 0 0 0-2.5-2.5H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2.5 2.5 0 0 1 2.5-2.5H22z"/></svg></span></a><a class="su-cov__cap" href="#"><span class="su-cov__date">ನವೆಂಬರ್ 19</span><span aria-hidden="true">·</span><span>30 ಲೇಖನ</span><span aria-hidden="true">·</span><span>62 ಪುಟ</span><span class="su-cov__go" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a></div>
+        <div class="su-cov"><a class="su-cov__img" href="../flipbook-reader/"><img src="img/back4.jpg" alt="ನವೆಂಬರ್ 12 ಸಂಚಿಕೆ" /><span class="su-cov__pill" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v14a2.5 2.5 0 0 0-2.5-2.5H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2.5 2.5 0 0 1 2.5-2.5H22z"/></svg></span></a><a class="su-cov__cap" href="#"><span class="su-cov__date">ನವೆಂಬರ್ 12</span><span aria-hidden="true">·</span><span>34 ಲೇಖನ</span><span aria-hidden="true">·</span><span>62 ಪುಟ</span><span class="su-cov__go" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a></div>
+        <div class="su-cov"><a class="su-cov__img" href="../flipbook-reader/"><img src="img/back5.jpg" alt="ನವೆಂಬರ್ 5 ಸಂಚಿಕೆ" /><span class="su-cov__pill" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v14a2.5 2.5 0 0 0-2.5-2.5H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2.5 2.5 0 0 1 2.5-2.5H22z"/></svg></span></a><a class="su-cov__cap" href="#"><span class="su-cov__date">ನವೆಂಬರ್ 5</span><span aria-hidden="true">·</span><span>41 ಲೇಖನ</span><span aria-hidden="true">·</span><span>62 ಪುಟ</span><span class="su-cov__go" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a></div>
+        <div class="su-cov"><a class="su-cov__img" href="../flipbook-reader/"><img src="img/back6.jpg" alt="ಅಕ್ಟೋಬರ್ 29 ಸಂಚಿಕೆ" /><span class="su-cov__pill" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v14a2.5 2.5 0 0 0-2.5-2.5H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2.5 2.5 0 0 1 2.5-2.5H22z"/></svg></span></a><a class="su-cov__cap" href="#"><span class="su-cov__date">ಅಕ್ಟೋಬರ್ 29</span><span aria-hidden="true">·</span><span>36 ಲೇಖನ</span><span aria-hidden="true">·</span><span>62 ಪುಟ</span><span class="su-cov__go" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER — production .foot (brand + sitemap + legal). The "← All mocks"
+       link in the legal bar is the mock-only way back to the gallery. -->
+  <footer class="foot">
+    <div class="foot-main">
+      <div class="foot-brand">
+        <a class="foot-logo-link" href="#" aria-label="ಸುಧಾ"><img class="foot-logo" src="img/logo-su.png" alt="ಸುಧಾ" /></a>
+        <p class="foot-blurb">ಕನ್ನಡದ ಹೆಮ್ಮೆಯ ವಾರಪತ್ರಿಕೆ — ಸಾಹಿತ್ಯ, ಸಂಸ್ಕೃತಿ, ಸಮಾಜ ಮತ್ತು ಸಿನಿಮಾ, ಪ್ರತಿ ವಾರ.</p>
+      </div>
+      <nav class="foot-col" aria-label="ಇ-ಮ್ಯಾಗಜಿನ್">
+        <h2 class="foot-h">ಇ-ಮ್ಯಾಗಜಿನ್</h2>
+        <a class="foot-link" href="../flipbook-reader/">ಪ್ರಸ್ತುತ ಸಂಚಿಕೆ</a>
+        <a class="foot-link" href="#">ಗ್ರಂಥಾಲಯ</a>
+        <a class="foot-link" href="../subscribe-sumy/">ಚಂದಾ</a>
+      </nav>
+      <nav class="foot-col" aria-label="ಸಂಪರ್ಕ">
+        <h2 class="foot-h">ಸಂಪರ್ಕ</h2>
+        <a class="foot-link" href="#">ನಮ್ಮ ಬಗ್ಗೆ</a>
+        <a class="foot-link" href="#">ಜಾಹೀರಾತು</a>
+        <a class="foot-link" href="#">ಗೌಪ್ಯತೆ</a>
+        <a class="foot-link" href="#">ಗೌಪ್ಯತೆ ಆಯ್ಕೆಗಳು</a>
+      </nav>
+      <nav class="foot-col" aria-label="ಸಹೋದರ ಪ್ರಕಟಣೆಗಳು">
+        <h2 class="foot-h">ಸಹೋದರ ಪ್ರಕಟಣೆಗಳು</h2>
+        <a class="foot-link" href="../home/">ಸುಧಾ</a>
+        <a class="foot-link" href="#">ಮಯೂರ</a>
+        <a class="foot-link" href="#">ಪ್ರಜಾವಾಣಿ</a>
+      </nav>
+    </div>
+    <div class="foot-legal">
+      <div class="foot-legal-in">
+        <span class="foot-copy">© ೨೦೨೬ ದ ಪ್ರಿಂಟರ್ಸ್ (ಮೈಸೂರು) ಪ್ರೈವೇಟ್ ಲಿಮಿಟೆಡ್</span>
+        <span class="foot-sisters">
+          <a href="../home/">ಸುಧಾ</a> · <a href="#">ಮಯೂರ</a> · <a href="#">ಪ್ರಜಾವಾಣಿ</a> · <a class="foot-back" href="../../index.html">← All mocks</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="mock.js"></script>
+</body>
+</html>
