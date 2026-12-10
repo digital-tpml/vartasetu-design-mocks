@@ -40,7 +40,7 @@
     /* ---- Progress ---------------------------------------------------------- */
     .progress { display: flex; align-items: center; gap: 18px; margin-top: 30px; flex-wrap: wrap; }
     .progress-bar { flex: 1 1 240px; height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; min-width: 200px; }
-    .progress-fill { height: 100%; width: 58%; border-radius: 99px;
+    .progress-fill { height: 100%; width: 63%; border-radius: 99px;
       background: linear-gradient(90deg, var(--accent), var(--gold)); }
     .progress-num { font-family: 'Fraunces', var(--headline); font-size: 15px; font-weight: 600; color: var(--ink); white-space: nowrap; }
     .progress-num b { font-size: 22px; }
@@ -105,7 +105,7 @@
       <p class="sub">Screen-by-screen mocks for the Sudha + Mayura digital magazine platform, built from production source so edits port straight back. Every screen in light and dark, Sudha (maroon) · Mayura (cyan) · House (gold).</p>
 
       <div class="progress">
-        <span class="progress-num"><b>11</b> / 19 screens built</span>
+        <span class="progress-num"><b>12</b> / 19 screens built</span>
         <span class="progress-bar"><span class="progress-fill"></span></span>
       </div>
       <div class="legend">
@@ -208,11 +208,11 @@
     <section class="sec">
       <div class="sec-h"><span class="id">D</span><span class="nm">Account</span><span class="src">web-edition</span></div>
       <div class="grid">
-        <div class="card planned">
+        <a class="card built" href="screens/account/">
           <div class="card-top"><span class="card-id">D1</span><h3 class="card-h">Account dashboard</h3></div>
-          <div class="card-states">active-sub · expired · free/registered · ReadingNow · SavedShelf · Devices</div>
-          <div class="card-foot"><span class="chip brand">su · my</span><span class="planned-tag">Planned</span></div>
-        </div>
+          <div class="card-states">States: <b>subscriber · expired · free · guest</b> · ReadingNow · SavedShelf · Devices</div>
+          <div class="card-foot"><span class="chip brand">su · my</span><span class="chip ok">✓ built</span><span class="open">Open →</span></div>
+        </a>
         <div class="card planned">
           <div class="card-top"><span class="card-id">D2</span><h3 class="card-h">Receipts list</h3></div>
           <div class="card-states">Purchase history</div>

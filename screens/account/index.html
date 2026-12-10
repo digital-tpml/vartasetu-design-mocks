@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="kn" data-pub="su">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Account dashboard — /[pub]/account</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wght@400;500;600;700&family=Baloo+Tamma+2:wght@500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Kannada:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../tokens.css" />
+  <link rel="stylesheet" href="../../base.css" />
+  <link rel="stylesheet" href="account.css" />
+  <link rel="stylesheet" href="../../mock.css" />
+</head>
+<body data-reader="sub">
+
+  <!-- MOCK STATE SWITCHER — not production chrome. Delete on port. -->
+  <div class="mockbar" role="toolbar" aria-label="Mock state switcher">
+    <strong>Account · /[pub]/account</strong>
+    <span class="mockbar-tag">mock</span>
+    <span class="mockbar-group">
+      <span class="lbl">Reader:</span>
+      <button data-reader="sub" class="on" onclick="setReader('sub')">Subscriber</button>
+      <button data-reader="lapsed" onclick="setReader('lapsed')">Expired</button>
+      <button data-reader="free" onclick="setReader('free')">Free/reg</button>
+      <button data-reader="guest" onclick="setReader('guest')">Guest</button>
+    </span>
+    <span class="mockbar-group">
+      <span class="lbl">Title:</span>
+      <button data-pub="su" class="on" onclick="setPub('su')">Sudha</button>
+      <button data-pub="my" onclick="setPub('my')">Mayura</button>
+    </span>
+    <span class="mockbar-group">
+      <span class="lbl">Theme:</span>
+      <button data-theme="system" class="on" onclick="setTheme('system')">System</button>
+      <button data-theme="light" onclick="setTheme('light')">Light</button>
+      <button data-theme="dark" onclick="setTheme('dark')">Dark</button>
+    </span>
+    <span class="spacer"></span>
+    <a href="../../index.html">← All mocks</a>
+    <a href="../../README.md">README →</a>
+  </div>
+
+  <div class="util"><div class="util-in">
+    <span class="util-brand"><span class="pv pv-su">ಸುಧಾ · ವೆಬ್ ಆವೃತ್ತಿ</span><span class="pv pv-my">ಮಯೂರ · ವೆಬ್ ಆವೃತ್ತಿ</span></span>
+    <nav class="util-links" aria-label="ಇ-ಸೇವೆಗಳು">
+      <a href="../flipbook-reader/">ಇ-ಮ್ಯಾಗಜಿನ್</a>
+      <a href="../library/">ಗ್ರಂಥಾಲಯ</a>
+      <a href="#">ನನ್ನ ಖಾತೆ</a>
+    </nav>
+  </div></div>
+
+  <header class="bar">
+    <div class="bar-top">
+      <a class="brand" href="../home/" aria-label="ಮುಖಪುಟ">
+        <img class="brand-logo brand-logo-light mh-su" src="img/masthead-su-light.png" alt="ಸುಧಾ" />
+        <img class="brand-logo brand-logo-dark mh-su" src="img/masthead-su-dark.png" alt="" aria-hidden="true" />
+        <img class="brand-logo brand-logo-light mh-my" src="img/masthead-my-light.png" alt="ಮಯೂರ" />
+        <img class="brand-logo brand-logo-dark mh-my" src="img/masthead-my-dark.png" alt="" aria-hidden="true" />
+        <span class="brand-tag"><span class="pv pv-su">ಕನ್ನಡದ ವಾರಪತ್ರಿಕೆ</span><span class="pv pv-my">ಕನ್ನಡದ ಮಾಸಪತ್ರಿಕೆ</span></span>
+      </a>
+      <a class="subscribe only-guest" href="../subscribe-sumy/">ಚಂದಾದಾರರಾಗಿ</a>
+    </div>
+  </header>
+
+  <main class="acct">
+    <h1 class="acct-h1">ನನ್ನ ಖಾತೆ</h1>
+
+    <!-- ── GUEST (not signed in) ──────────────────────────────────────────── -->
+    <div class="acct-guestwrap">
+      <div class="acct-card acct-guest">
+        <p>ನಿಮ್ಮ ಚಂದಾ, ಅವಧಿ ಮತ್ತು ಖರೀದಿಗಳನ್ನು ನೋಡಲು ಪ್ರವೇಶಿಸಿ.</p>
+        <a class="acct-solid acct-solid-sso" href="#">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+          ಪ್ರಜಾವಾಣಿ ಖಾತೆಯಿಂದ ಪ್ರವೇಶಿಸಿ
+        </a>
+        <div class="acct-hr"></div>
+        <a class="acct-free" href="../flipbook-reader/"><span class="pv pv-su">ಈ ವಾರದ ಸಂಚಿಕೆ ಉಚಿತ · ಓದಿ →</span><span class="pv pv-my">ಈ ತಿಂಗಳ ಸಂಚಿಕೆ ಉಚಿತ · ಓದಿ →</span></a>
+      </div>
+    </div>
+
+    <!-- ── SIGNED-IN dashboard ────────────────────────────────────────────── -->
+    <div class="acct-signed">
+      <div class="dash">
+        <!-- LEFT — subscription, reading, saved -->
+        <div class="dash-col">
+
+          <!-- Subscription panel — active-sub -->
+          <section class="sub-card only-sub">
+            <div class="sub-top">
+              <div class="sub-id">
+                <span class="sub-k">ನಿಮ್ಮ ಚಂದಾ</span>
+                <p class="sub-t"><span class="pv pv-su">ಸುಧಾ</span><span class="pv pv-my">ಮಯೂರ</span></p>
+              </div>
+              <div class="sub-days"><b>೨೮೭</b><span>ದಿನ ಬಾಕಿ</span></div>
+            </div>
+            <div class="sub-bar" role="img" aria-label="೨೮೭ ದಿನ ಬಾಕಿ"><i style="width:79%"></i></div>
+            <div class="sub-until">
+              <span>೨೩ ಸೆಪ್ಟೆಂಬರ್ ೨೦೨೭ರವರೆಗೆ · ಸ್ವಯಂ-ನವೀಕರಣ ಇಲ್ಲ</span>
+              <a class="sub-renew" href="#">ನವೀಕರಿಸಿ</a>
+            </div>
+            <p class="sub-remind">ಅವಧಿ ಮುಗಿಯುವ 30, 7 ಮತ್ತು 0 ದಿನ ಮೊದಲು ನಾವು ಸಂದೇಶ ಮತ್ತು ಇಮೇಲ್ ಮೂಲಕ ನೆನಪಿಸುತ್ತೇವೆ.</p>
+          </section>
+
+          <!-- Subscription panel — expired/lapsed -->
+          <section class="sub-card sub-card--lapsed only-lapsed">
+            <div class="sub-top">
+              <div>
+                <span class="sub-k">ನಿಮ್ಮ ಚಂದಾ</span>
+                <p class="sub-t"><span class="pv pv-su">ಸುಧಾ</span><span class="pv pv-my">ಮಯೂರ</span></p>
+              </div>
+              <span class="sub-expired">ಅವಧಿ ಮುಗಿದಿದೆ</span>
+            </div>
+            <p class="sub-until-flat">೧೧ ನವೆಂಬರ್ ೨೦೨೬ರಂದು ಮುಗಿಯಿತು · ನವೀಕರಿಸಿದರೆ ಎಲ್ಲವೂ ಹಿಂತಿರುಗುತ್ತದೆ</p>
+            <a class="sub-cta" href="#">ನವೀಕರಿಸಿ →</a>
+          </section>
+
+          <!-- Subscription panel — free / registered (no subscription) -->
+          <section class="sub-card sub-card--flat only-free">
+            <span class="sub-k">ನಿಮ್ಮ ಚಂದಾ</span>
+            <p class="sub-t">ನೀವು ಇನ್ನೂ ಚಂದಾದಾರರಲ್ಲ</p>
+            <p class="sub-flatnote">ವಾರಕ್ಕೆ ಒಂದು ಲೇಖನ ಉಚಿತ. ಹಿಂದಿನ ಸಂಚಿಕೆಗಳಿಗೆ ಚಂದಾ ಬೇಕು.</p>
+            <a class="sub-cta" href="../subscribe-sumy/">ಚಂದಾ ನೋಡಿ →</a>
+          </section>
+
+          <!-- Continue reading (ReadingNow) -->
+          <section class="dash-card" aria-label="ಓದುತ್ತಿರುವುದು">
+            <div class="dc-head"><h2 class="dc-h">ಓದುತ್ತಿರುವುದು</h2></div>
+            <ul class="rn-list">
+              <li class="rn-li">
+                <a class="rn-link" href="../article-paywall/">
+                  <span class="rn-txt">
+                    <span class="rn-hl">ನಿಮ್ಮ ಮಾತನ್ನು ಆಲಿಸುವ ಟೆಲಿಮನಸ್‌</span>
+                    <span class="rn-meta">ಸುಧಾ · ೧೦ ಡಿಸೆಂಬರ್ ೨೦೨೬</span>
+                  </span>
+                  <span class="rn-pct">೬೨%</span>
+                </a>
+              </li>
+              <li class="rn-li">
+                <a class="rn-link" href="../edition/">
+                  <span class="rn-txt">
+                    <span class="rn-hl">ಗಜವು ಅಜವಲ್ಲ!</span>
+                    <span class="rn-meta">ಸುಧಾ · ೧೦ ಡಿಸೆಂಬರ್ ೨೦೨೬</span>
+                  </span>
+                  <span class="rn-pct">೩೧%</span>
+                </a>
+              </li>
+              <li class="rn-li">
+                <a class="rn-link" href="../edition/">
+                  <span class="rn-txt">
+                    <span class="rn-hl">ಸಮತೆ ಸಾರುವ ಮದುವೆ</span>
+                    <span class="rn-meta">ಸುಧಾ · ೩ ಡಿಸೆಂಬರ್ ೨೦೨೬</span>
+                  </span>
+                  <span class="rn-pct is-done">ಮುಗಿದಿದೆ</span>
+                </a>
+              </li>
+            </ul>
+          </section>
+
+          <!-- Saved articles (SavedShelf · preview) -->
+          <section class="dash-card" id="saved" aria-label="ಉಳಿಸಿದ ಲೇಖನಗಳು">
+            <div class="dc-head">
+              <h2 class="dc-h">ಉಳಿಸಿದ ಲೇಖನಗಳು</h2>
+              <button class="dc-all" type="button">ಎಲ್ಲಾ ೭ <span aria-hidden="true">→</span></button>
+            </div>
+            <ul class="sv-list">
+              <li class="sv-li">
+                <a class="sv-li-link" href="../article-paywall/">
+                  <span class="sv-thumb sv-thumb-sm"><img class="sv-thumb-img" src="img/sv1.jpg" alt="" /></span>
+                  <span class="sv-li-txt">
+                    <span class="sv-li-hl">ಗಗನಸಖಿಯಲ್ಲ, ಲಾರಿ ಚಾಲಕಿ</span>
+                    <span class="sv-card-meta">ಸುಧಾ · ಪುಟ ೬೨</span>
+                  </span>
+                </a>
+              </li>
+              <li class="sv-li">
+                <a class="sv-li-link" href="../edition/">
+                  <span class="sv-thumb sv-thumb-sm"><img class="sv-thumb-img" src="img/sv2.jpg" alt="" /></span>
+                  <span class="sv-li-txt">
+                    <span class="sv-li-hl">ದಾಟಲು ಕರೆಯುವ ಹಂಪ್ಟಾ ಪಾಸ್‌</span>
+                    <span class="sv-card-meta">ಸುಧಾ · ೩ ಡಿಸೆಂಬರ್ ೨೦೨೬</span>
+                  </span>
+                </a>
+              </li>
+              <li class="sv-li">
+                <a class="sv-li-link" href="../edition/">
+                  <span class="sv-thumb sv-thumb-sm"><img class="sv-thumb-img" src="img/sv3.jpg" alt="" /></span>
+                  <span class="sv-li-txt">
+                    <span class="sv-li-hl">ಸೌಂದರ್ಯ ಹೆಣ್ಣಿಗೆ ಶಾಪವಾಗಿ ಕಾಡುವುದೇ ಸತ್ಯ</span>
+                    <span class="sv-card-meta">ಸುಧಾ · ಧಾರಾವಾಹಿ</span>
+                  </span>
+                </a>
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <!-- RIGHT — possessions, sign-in, receipts -->
+        <div class="dash-col">
+          <!-- Issues bought (permanent) -->
+          <section class="dash-card">
+            <div class="dc-head"><h2 class="dc-h">ಖರೀದಿಸಿದ ಸಂಚಿಕೆಗಳು · ಶಾಶ್ವತ</h2></div>
+            <div class="ib-list">
+              <div class="ib-row"><span class="ib-label"><span class="ib-mast">ಸುಧಾ</span> · ೨೬ ನವೆಂಬರ್ ೨೦೨೬</span><span class="ib-amt">₹25</span></div>
+              <div class="ib-row"><span class="ib-label"><span class="ib-mast">ಮಯೂರ</span> · ನವೆಂಬರ್ ೨೦೨೬</span><span class="ib-amt">₹40</span></div>
+            </div>
+            <p class="ib-note">ಶಾಶ್ವತವಾಗಿ ನಿಮ್ಮದು — ಚಂದಾ ಮುಗಿದರೂ ಉಳಿಯುತ್ತದೆ</p>
+          </section>
+
+          <!-- Access & devices -->
+          <section class="dash-card">
+            <div class="dc-head"><h2 class="dc-h">ಪ್ರವೇಶ ಮತ್ತು ಸಾಧನಗಳು</h2></div>
+            <p class="si-methods notranslate" translate="no">ಮೊಬೈಲ್ OTP · Google</p>
+            <div class="si-devices">
+              <button class="dv-summary" type="button">
+                <span>೩ ಸಾಧನಗಳಲ್ಲಿ ಸೈನ್ ಇನ್</span>
+                <span class="dv-view">ನೋಡಿ</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Receipts & privacy -->
+          <section class="dash-card">
+            <div class="dc-head"><h2 class="dc-h">ರಸೀದಿ ಮತ್ತು ಗೌಪ್ಯತೆ</h2></div>
+            <div class="rc-links">
+              <a class="rc-link" href="../receipts/">ರಸೀದಿಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ →</a>
+              <a class="rc-link" href="../privacy/">ಗೌಪ್ಯತೆ ಮತ್ತು ಸಂವಹನ →</a>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Greyed identifiers + sign-out -->
+      <div class="idfoot">
+        <span class="idf-item"><span class="idf-k">Account ID</span><span class="idf-v notranslate" translate="no">a3f1c9e2-7b40-4d18-9a6f-2e0c15d8b934</span></span>
+        <span class="idf-item"><span class="idf-k">Login ID</span><span class="idf-v notranslate" translate="no">pv|supertokens|8821f4</span></span>
+        <a class="idf-out" href="#">ನಿರ್ಗಮಿಸಿ</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-main">
+      <div class="foot-brand">
+        <a class="foot-logo-link" href="../home/" aria-label="ಮುಖಪುಟ">
+          <img class="foot-logo mh-su" src="img/logo-su.png" alt="ಸುಧಾ" />
+          <img class="foot-logo mh-my" src="img/logo-my.png" alt="ಮಯೂರ" />
+        </a>
+        <p class="foot-blurb">ದ ಪ್ರಿಂಟರ್ಸ್ (ಮೈಸೂರು) ಪ್ರೈವೇಟ್ ಲಿಮಿಟೆಡ್ — ಕನ್ನಡದ ನಿಯತಕಾಲಿಕೆಗಳು, ಪ್ರತಿ ವಾರ ಮತ್ತು ಪ್ರತಿ ತಿಂಗಳು.</p>
+      </div>
+      <nav class="foot-col" aria-label="ಇ-ಮ್ಯಾಗಜಿನ್">
+        <h2 class="foot-h">ಇ-ಮ್ಯಾಗಜಿನ್</h2>
+        <a class="foot-link" href="../flipbook-reader/">ಪ್ರಸ್ತುತ ಸಂಚಿಕೆ</a>
+        <a class="foot-link" href="../library/">ಗ್ರಂಥಾಲಯ</a>
+        <a class="foot-link" href="../subscribe-sumy/">ಚಂದಾ</a>
+      </nav>
+      <nav class="foot-col" aria-label="ಖಾತೆ">
+        <h2 class="foot-h">ಖಾತೆ</h2>
+        <a class="foot-link" href="../receipts/">ರಸೀದಿಗಳು</a>
+        <a class="foot-link" href="../privacy/">ಗೌಪ್ಯತೆ</a>
+        <a class="foot-link" href="#">ನಿರ್ಗಮಿಸಿ</a>
+      </nav>
+      <nav class="foot-col" aria-label="ಸಹೋದರ ಪ್ರಕಟಣೆಗಳು">
+        <h2 class="foot-h">ಸಹೋದರ ಪ್ರಕಟಣೆಗಳು</h2>
+        <a class="foot-link" href="../home/">ಸುಧಾ</a>
+        <a class="foot-link" href="#">ಮಯೂರ</a>
+        <a class="foot-link" href="#">ಪ್ರಜಾವಾಣಿ</a>
+      </nav>
+    </div>
+    <div class="foot-legal"><div class="foot-legal-in">
+      <span class="foot-copy">© ೨೦೨೬ ದ ಪ್ರಿಂಟರ್ಸ್ (ಮೈಸೂರು) ಪ್ರೈವೇಟ್ ಲಿಮಿಟೆಡ್</span>
+      <span class="foot-sisters"><a href="../home/">ಸುಧಾ</a> · <a href="#">ಮಯೂರ</a> · <a href="#">ಪ್ರಜಾವಾಣಿ</a> · <a class="foot-back" href="../../index.html">← All mocks</a></span>
+    </div></div>
+  </footer>
+
+  <script>
+    function setReader(r) {
+      document.querySelectorAll('.mockbar [data-reader]').forEach((b) => b.classList.toggle('on', b.dataset.reader === r));
+      document.body.setAttribute('data-reader', r);
+    }
+    function setPub(pub) {
+      document.querySelectorAll('.mockbar [data-pub]').forEach((b) => b.classList.toggle('on', b.dataset.pub === pub));
+      document.documentElement.setAttribute('data-pub', pub);
+    }
+    function setTheme(mode) {
+      document.querySelectorAll('.mockbar [data-theme]').forEach((b) => b.classList.toggle('on', b.dataset.theme === mode));
+      const root = document.documentElement;
+      if (mode === 'system') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', mode);
+    }
+  </script>
+</body>
+</html>
