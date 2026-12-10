@@ -40,7 +40,7 @@
     /* ---- Progress ---------------------------------------------------------- */
     .progress { display: flex; align-items: center; gap: 18px; margin-top: 30px; flex-wrap: wrap; }
     .progress-bar { flex: 1 1 240px; height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; min-width: 200px; }
-    .progress-fill { height: 100%; width: 79%; border-radius: 99px;
+    .progress-fill { height: 100%; width: 100%; border-radius: 99px;
       background: linear-gradient(90deg, var(--accent), var(--gold)); }
     .progress-num { font-family: 'Fraunces', var(--headline); font-size: 15px; font-weight: 600; color: var(--ink); white-space: nowrap; }
     .progress-num b { font-size: 22px; }
@@ -105,7 +105,7 @@
       <p class="sub">Screen-by-screen mocks for the Sudha + Mayura digital magazine platform, built from production source so edits port straight back. Every screen in light and dark, Sudha (maroon) · Mayura (cyan) · House (gold).</p>
 
       <div class="progress">
-        <span class="progress-num"><b>20</b> / 21 screens built</span>
+        <span class="progress-num"><b>21</b> / 21 screens built</span>
         <span class="progress-bar"><span class="progress-fill"></span></span>
       </div>
       <div class="legend">
@@ -179,11 +179,11 @@
           <div class="card-states"><b>ಎಲ್ಲಾ ಪುಟ</b> · 64-page thumbnail grid, current page marked</div>
           <div class="card-foot"><span class="chip brand">Sudha</span><span class="chip ok">✓ built</span><span class="open">Open →</span></div>
         </a>
-        <div class="card planned">
+        <a class="card built" href="screens/flipbook-zoom/">
           <div class="card-top"><span class="card-id">F4</span><h3 class="card-h">HD deep-zoom view</h3></div>
-          <div class="card-states">"Look closer"</div>
-          <div class="card-foot"><span class="chip brand">su · my</span><span class="planned-tag">Planned</span></div>
-        </div>
+          <div class="card-states"><b>ಸ್ಪಷ್ಟ ನೋಟ (HD)</b> · magnified page + zoom/fit · tap-a-story hotspot</div>
+          <div class="card-foot"><span class="chip brand">Sudha</span><span class="chip ok">✓ built</span><span class="open">Open →</span></div>
+        </a>
       </div>
     </section>
 
