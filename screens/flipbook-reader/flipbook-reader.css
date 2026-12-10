@@ -1381,6 +1381,10 @@ body .mtop {
 /* The inline auth (tpml-auth) reveal reuses the register card's host styling. */
 .pw-authhost { position: relative; z-index: 1; }
 
+/* The variant stretches to the gate's full content box, so a fixed-width card
+   left-aligns inside it unless the variant centers its child. */
+.gate-variant { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
 .pg-card {
   position: relative; z-index: 1; width: min(390px, 100%); box-sizing: border-box;
   background: #1E1815; border: 1px solid #362D27; border-radius: 16px;
