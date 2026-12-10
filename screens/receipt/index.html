@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="kn" data-pub="su">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Receipt detail — /[pub]/account/receipts/[id]</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wght@400;500;600;700&family=Baloo+Tamma+2:wght@500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Kannada:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../tokens.css" />
+  <link rel="stylesheet" href="../../base.css" />
+  <link rel="stylesheet" href="receipt.css" />
+  <link rel="stylesheet" href="../../mock.css" />
+</head>
+<body>
+
+  <div class="mockbar" role="toolbar" aria-label="Mock state switcher">
+    <strong>Receipt · /[pub]/account/receipts/[id]</strong>
+    <span class="mockbar-tag">mock</span>
+    <span class="mockbar-group">
+      <span class="lbl">Title:</span>
+      <button data-pub="su" class="on" onclick="setPub('su')">Sudha</button>
+      <button data-pub="my" onclick="setPub('my')">Mayura</button>
+    </span>
+    <span class="mockbar-group">
+      <span class="lbl">Theme:</span>
+      <button data-theme="system" class="on" onclick="setTheme('system')">System</button>
+      <button data-theme="light" onclick="setTheme('light')">Light</button>
+      <button data-theme="dark" onclick="setTheme('dark')">Dark</button>
+    </span>
+    <span class="spacer"></span>
+    <a href="../../index.html">← All mocks</a>
+    <a href="../../README.md">README →</a>
+  </div>
+
+  <div class="util"><div class="util-in">
+    <span class="util-brand"><span class="pv pv-su">ಸುಧಾ · ವೆಬ್ ಆವೃತ್ತಿ</span><span class="pv pv-my">ಮಯೂರ · ವೆಬ್ ಆವೃತ್ತಿ</span></span>
+    <nav class="util-links" aria-label="ಇ-ಸೇವೆಗಳು">
+      <a href="../flipbook-reader/">ಇ-ಮ್ಯಾಗಜಿನ್</a>
+      <a href="../library/">ಗ್ರಂಥಾಲಯ</a>
+      <a href="../account/">ನನ್ನ ಖಾತೆ</a>
+    </nav>
+  </div></div>
+
+  <header class="bar">
+    <div class="bar-top">
+      <a class="brand" href="../home/" aria-label="ಮುಖಪುಟ">
+        <img class="brand-logo brand-logo-light mh-su" src="img/masthead-su-light.png" alt="ಸುಧಾ" />
+        <img class="brand-logo brand-logo-dark mh-su" src="img/masthead-su-dark.png" alt="" aria-hidden="true" />
+        <img class="brand-logo brand-logo-light mh-my" src="img/masthead-my-light.png" alt="ಮಯೂರ" />
+        <img class="brand-logo brand-logo-dark mh-my" src="img/masthead-my-dark.png" alt="" aria-hidden="true" />
+        <span class="brand-tag"><span class="pv pv-su">ಕನ್ನಡದ ವಾರಪತ್ರಿಕೆ</span><span class="pv pv-my">ಕನ್ನಡದ ಮಾಸಪತ್ರಿಕೆ</span></span>
+      </a>
+    </div>
+  </header>
+
+  <main class="rd">
+    <a class="rd-back" href="../receipts/">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
+      ರಸೀದಿಗಳಿಗೆ ಹಿಂತಿರುಗಿ
+    </a>
+
+    <div class="rd-card" id="rd-card">
+      <div class="rd-top">
+        <span class="rd-title"><span class="pv pv-su">ಸುಧಾ</span><span class="pv pv-my">ಮಯೂರ</span></span>
+        <span class="rd-ok">ಪಾವತಿ ಯಶಸ್ವಿ</span>
+      </div>
+      <div class="rd-hr"></div>
+      <div class="rd-rows">
+        <div class="rd-row"><span>ಉತ್ಪನ್ನ</span><b><span class="pv pv-su">ಸುಧಾ · ವಾರ್ಷಿಕ ಚಂದಾ</span><span class="pv pv-my">ಮಯೂರ · ವಾರ್ಷಿಕ ಚಂದಾ</span></b></div>
+        <div class="rd-row"><span>ಅವಧಿ</span><b>೨೩ ಸೆಪ್ಟೆಂಬರ್ ೨೦೨೬ — ೨೩ ಸೆಪ್ಟೆಂಬರ್ ೨೦೨೭</b></div>
+        <div class="rd-row"><span>ಪಾವತಿ ದಿನಾಂಕ</span><b>೨೩ ಸೆಪ್ಟೆಂಬರ್ ೨೦೨೬, ೧೧:೦೪ ಬೆಳಗ್ಗೆ</b></div>
+        <div class="rd-row"><span>ಪಾವತಿ ವಿಧಾನ</span><b class="notranslate" translate="no">UPI · okhdfcbank</b></div>
+        <div class="rd-row"><span>ವಹಿವಾಟು ID</span><b class="rd-mono notranslate" translate="no">pay_PQ7r2bKm9X4aLd</b></div>
+      </div>
+      <div class="rd-hr"></div>
+      <div class="rd-total">
+        <span>ಒಟ್ಟು ಪಾವತಿಸಿದ ಮೊತ್ತ</span>
+        <b><span class="pv pv-su">₹599</span><span class="pv pv-my">₹399</span></b>
+      </div>
+    </div>
+
+    <button class="rd-pdf" type="button" data-print>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v14m0 0l-5-5m5 5l5-5M5 21h14" /></svg>
+      PDF ಡೌನ್‌ಲೋಡ್
+    </button>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-main">
+      <div class="foot-brand">
+        <a class="foot-logo-link" href="../home/" aria-label="ಮುಖಪುಟ">
+          <img class="foot-logo mh-su" src="img/logo-su.png" alt="ಸುಧಾ" />
+          <img class="foot-logo mh-my" src="img/logo-my.png" alt="ಮಯೂರ" />
+        </a>
+        <p class="foot-blurb">ದ ಪ್ರಿಂಟರ್ಸ್ (ಮೈಸೂರು) ಪ್ರೈವೇಟ್ ಲಿಮಿಟೆಡ್ — ಕನ್ನಡದ ನಿಯತಕಾಲಿಕೆಗಳು, ಪ್ರತಿ ವಾರ ಮತ್ತು ಪ್ರತಿ ತಿಂಗಳು.</p>
+      </div>
+      <nav class="foot-col" aria-label="ಖಾತೆ">
+        <h2 class="foot-h">ಖಾತೆ</h2>
+        <a class="foot-link" href="../account/">ನನ್ನ ಖಾತೆ</a>
+        <a class="foot-link" href="../receipts/">ರಸೀದಿಗಳು</a>
+        <a class="foot-link" href="../privacy/">ಗೌಪ್ಯತೆ</a>
+      </nav>
+      <nav class="foot-col" aria-label="ಇ-ಮ್ಯಾಗಜಿನ್">
+        <h2 class="foot-h">ಇ-ಮ್ಯಾಗಜಿನ್</h2>
+        <a class="foot-link" href="../flipbook-reader/">ಪ್ರಸ್ತುತ ಸಂಚಿಕೆ</a>
+        <a class="foot-link" href="../library/">ಗ್ರಂಥಾಲಯ</a>
+        <a class="foot-link" href="../subscribe-sumy/">ಚಂದಾ</a>
+      </nav>
+      <nav class="foot-col" aria-label="ಸಹೋದರ ಪ್ರಕಟಣೆಗಳು">
+        <h2 class="foot-h">ಸಹೋದರ ಪ್ರಕಟಣೆಗಳು</h2>
+        <a class="foot-link" href="../home/">ಸುಧಾ</a>
+        <a class="foot-link" href="#">ಮಯೂರ</a>
+        <a class="foot-link" href="#">ಪ್ರಜಾವಾಣಿ</a>
+      </nav>
+    </div>
+    <div class="foot-legal"><div class="foot-legal-in">
+      <span class="foot-copy">© ೨೦೨೬ ದ ಪ್ರಿಂಟರ್ಸ್ (ಮೈಸೂರು) ಪ್ರೈವೇಟ್ ಲಿಮಿಟೆಡ್</span>
+      <span class="foot-sisters"><a href="../home/">ಸುಧಾ</a> · <a href="#">ಮಯೂರ</a> · <a href="#">ಪ್ರಜಾವಾಣಿ</a> · <a class="foot-back" href="../../index.html">← All mocks</a></span>
+    </div></div>
+  </footer>
+
+  <script>
+    document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
+    function setPub(pub) {
+      document.querySelectorAll('.mockbar [data-pub]').forEach((b) => b.classList.toggle('on', b.dataset.pub === pub));
+      document.documentElement.setAttribute('data-pub', pub);
+    }
+    function setTheme(mode) {
+      document.querySelectorAll('.mockbar [data-theme]').forEach((b) => b.classList.toggle('on', b.dataset.theme === mode));
+      const root = document.documentElement;
+      if (mode === 'system') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', mode);
+    }
+  </script>
+</body>
+</html>
