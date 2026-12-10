@@ -1,0 +1,84 @@
+/* ============================================================================
+   signin.css — D5 Sign-in. The real sign-in is the remote <tpml-auth> web
+   component (web-edition components/ComponentAuth.tsx) mounted in a drawer over
+   a dimmed page. The component can't run in a static mock, so this reproduces
+   its RENDERED form — labels lifted verbatim from the tpml-auth-1.4.4 bundle —
+   in the drawer chrome ComponentAuth draws around it (back + secure top row).
+   The component ships LIGHT-ONLY (the host drives dark), so the card stays on a
+   light surface in both themes; the dimmed page behind themes with the toggle.
+   Methods surface (1.5.0 `methods=`): full (email·mobile·google) vs phone-OTP.
+   ============================================================================ */
+
+body { margin: 0; min-height: 100vh; font-family: var(--sans); background: var(--surround); }
+
+/* brand name toggle (mockbar sets data-pub on <html>) */
+.pv { display: none; }
+[data-pub="su"] .pv-su, [data-pub="my"] .pv-my, [data-pub="sumy"] .pv-sumy { display: inline; }
+
+/* faint page behind the drawer (themed) */
+.behind { position: fixed; inset: 0; background:
+  linear-gradient(180deg, color-mix(in srgb, var(--accent) 8%, var(--surface)), var(--surface));
+  display: flex; flex-direction: column; }
+.behind-bar { height: 56px; border-bottom: 1px solid var(--line); display: flex; align-items: center; padding: 0 22px; gap: 14px; background: var(--surface-2); }
+.behind-mast { font-family: var(--headline); font-weight: 800; font-size: 20px; color: var(--ink); }
+.behind-ph { max-width: 760px; margin: 40px auto; width: 100%; padding: 0 22px; display: flex; flex-direction: column; gap: 14px; opacity: .5; }
+.behind-ph span { height: 14px; border-radius: 6px; background: var(--line); }
+.behind-ph span:nth-child(1) { width: 60%; height: 30px; }
+.behind-ph span:nth-child(3) { width: 90%; }
+.behind-ph span:nth-child(4) { width: 80%; }
+.behind-ph span:nth-child(5) { width: 86%; }
+
+/* dim + drawer */
+.scrim { position: fixed; inset: 0; background: rgba(12,10,9,.55); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 10; }
+
+/* The drawer shell (ComponentAuth's own chrome around the component). */
+.drawer { width: 400px; max-width: 94vw; background: #fff; color: #1C1C1E; border-radius: 18px; box-shadow: 0 30px 80px rgba(16,20,34,.34); overflow: hidden; font-family: 'Noto Sans Kannada', system-ui, sans-serif; }
+.drawer-top { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid #ECECEF; }
+.drawer-back { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; cursor: pointer; font: inherit; font-size: 14px; color: #5B5B61; }
+.drawer-secure { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; letter-spacing: .02em; color: #2E8B57; font-weight: 600; }
+
+/* The component body (shadow-DOM form, reproduced). --_ta-* mirror the real
+   component's internal custom props; accent comes from the title skin. */
+.ta { --_ta-accent: var(--fill); --_ta-on: var(--on-fill); --_ta-ink: #1C1C1E; --_ta-muted: #6B6B71; --_ta-field: #D4D4D9; --_ta-r: 14px;
+  padding: 24px 24px 20px; display: flex; flex-direction: column; gap: 16px; }
+.ta-head { display: flex; align-items: center; gap: 10px; }
+.ta-mark { width: 40px; height: 40px; border-radius: var(--mark-r, 999px); background: var(--_ta-accent); color: var(--_ta-on); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; }
+.ta-name { font-weight: 700; font-size: 16px; color: var(--_ta-ink); }
+.ta-prompt { font-size: 15px; font-weight: 600; color: var(--_ta-ink); margin: 2px 0 0; }
+
+.ta-field { display: flex; flex-direction: column; gap: 6px; }
+.ta-label { font-size: 12.5px; font-weight: 600; color: var(--_ta-muted); }
+.ta-input { height: 52px; padding: 0 16px; border: 1px solid var(--_ta-field); border-radius: calc(var(--_ta-r) - 2px); font: inherit; font-size: 16px; color: var(--_ta-ink); background: #fff; outline: none; display: flex; align-items: center; }
+.ta-input.is-focus { border-color: var(--_ta-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--_ta-accent) 18%, transparent); }
+.ta-input .ph { color: #9A9AA1; }
+.ta-hint { font-size: 12px; color: var(--_ta-muted); }
+
+.ta-btn { height: 52px; border: 0; border-radius: calc(var(--_ta-r) - 2px); background: var(--_ta-accent); color: var(--_ta-on); font: inherit; font-weight: 700; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.ta-btn:hover { filter: brightness(1.05); }
+
+.ta-dv { display: flex; align-items: center; gap: 12px; color: var(--_ta-muted); font-size: 12px; }
+.ta-dv::before, .ta-dv::after { content: ""; flex: 1; height: 1px; background: #ECECEF; }
+
+.ta-google { height: 52px; border: 1px solid var(--_ta-field); border-radius: calc(var(--_ta-r) - 2px); background: #fff; color: #1F1F24; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.ta-google:hover { background: #F7F7F9; }
+
+.ta-foot { display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 11.5px; color: var(--_ta-muted); padding-top: 2px; }
+
+/* OTP step */
+.ta-sent { font-size: 13px; color: var(--_ta-muted); }
+.ta-sent b { color: var(--_ta-ink); }
+.ta-sent a { color: var(--_ta-accent); font-weight: 600; margin-left: 6px; cursor: pointer; }
+.ta-otp { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.ta-otp span { height: 54px; border: 1.5px solid var(--_ta-field); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; color: var(--_ta-ink); }
+.ta-otp span.on { border-color: var(--_ta-accent); }
+.ta-otp span.cursor { border-color: var(--_ta-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--_ta-accent) 18%, transparent); }
+.ta-resend { text-align: center; font-size: 12.5px; color: var(--_ta-muted); }
+.ta-resend a { color: var(--_ta-accent); font-weight: 600; cursor: pointer; }
+
+/* mock step/method visibility */
+.ta-identify, .ta-verify { display: flex; flex-direction: column; gap: 16px; }
+[data-step="otp"] .ta-identify, [data-step="identify"] .ta-verify { display: none; }
+[data-methods="phone"] .only-full { display: none; }
+[data-methods="phone"] .ta-label-full { display: none; }
+[data-methods="phone"] .ta-label-phone { display: block; }
+.ta-label-phone { display: none; }

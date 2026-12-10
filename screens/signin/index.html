@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="kn" data-pub="sumy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign-in — &lt;tpml-auth&gt; drawer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Kannada:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../tokens.css" />
+  <link rel="stylesheet" href="../../base.css" />
+  <link rel="stylesheet" href="signin.css" />
+  <link rel="stylesheet" href="../../mock.css" />
+</head>
+<body data-step="identify" data-methods="full">
+
+  <!-- MOCK STATE SWITCHER — not production chrome. Delete on port. -->
+  <div class="mockbar" role="toolbar" aria-label="Mock state switcher">
+    <strong>Sign-in · &lt;tpml-auth&gt;</strong>
+    <span class="mockbar-tag">mock</span>
+    <span class="mockbar-group">
+      <span class="lbl">Step:</span>
+      <button data-step="identify" class="on" onclick="setStep('identify')">Identify</button>
+      <button data-step="otp" onclick="setStep('otp')">OTP code</button>
+    </span>
+    <span class="mockbar-group">
+      <span class="lbl">Methods:</span>
+      <button data-methods="full" class="on" onclick="setMethods('full')">Email·mobile·Google</button>
+      <button data-methods="phone" onclick="setMethods('phone')">Phone-OTP only</button>
+    </span>
+    <span class="mockbar-group">
+      <span class="lbl">Brand:</span>
+      <button data-pub="sumy" class="on" onclick="setPub('sumy')">House</button>
+      <button data-pub="su" onclick="setPub('su')">Sudha</button>
+      <button data-pub="my" onclick="setPub('my')">Mayura</button>
+    </span>
+    <span class="mockbar-group">
+      <span class="lbl">Theme:</span>
+      <button data-theme="system" class="on" onclick="setTheme('system')">System</button>
+      <button data-theme="light" onclick="setTheme('light')">Light</button>
+      <button data-theme="dark" onclick="setTheme('dark')">Dark</button>
+    </span>
+    <span class="spacer"></span>
+    <a href="../../index.html">← All mocks</a>
+  </div>
+
+  <!-- Faint page the drawer dims (themed) -->
+  <div class="behind" aria-hidden="true">
+    <div class="behind-bar"><span class="behind-mast">ವಾರ್ತಾಸೇತು</span></div>
+    <div class="behind-ph"><span></span><span></span><span></span><span></span><span></span></div>
+  </div>
+
+  <!-- Dimmed scrim + the sign-in drawer -->
+  <div class="scrim">
+    <div class="drawer" role="dialog" aria-modal="true" aria-label="ಪ್ರವೇಶ">
+
+      <!-- ComponentAuth's own chrome: back + secure cue -->
+      <div class="drawer-top">
+        <button class="drawer-back" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+          ಹಿಂದೆ
+        </button>
+        <span class="drawer-secure">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>
+          ಸುರಕ್ಷಿತ ಪ್ರವೇಶ
+        </span>
+      </div>
+
+      <!-- The <tpml-auth> form (reproduced) -->
+      <div class="ta">
+        <div class="ta-head">
+          <span class="ta-mark">◆</span>
+          <span class="ta-name"><span class="pv pv-su">ಸುಧಾ</span><span class="pv pv-my">ಮಯೂರ</span><span class="pv pv-sumy">ನಿಮ್ಮ ಖಾತೆ</span></span>
+        </div>
+
+        <!-- STEP 1 — identify -->
+        <div class="ta-identify">
+          <p class="ta-prompt">ಪ್ರವೇಶಿಸಲು ಮುಂದುವರಿಸಿ</p>
+          <div class="ta-field">
+            <span class="ta-label ta-label-full">ಇಮೇಲ್ ಅಥವಾ ಮೊಬೈಲ್</span>
+            <span class="ta-label ta-label-phone">ಮೊಬೈಲ್ ಸಂಖ್ಯೆ</span>
+            <span class="ta-input is-focus">
+              <span class="only-full">name@email.com</span>
+              <span class="ta-label-phone" style="color:#1C1C1E">+91 98765 43210</span>
+            </span>
+            <span class="ta-hint only-full">ಮಾನ್ಯ ಇಮೇಲ್ ಅಥವಾ 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ನಮೂದಿಸಿ</span>
+            <span class="ta-hint ta-label-phone">ಮಾನ್ಯ 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ನಮೂದಿಸಿ</span>
+          </div>
+          <button class="ta-btn" type="button" onclick="setStep('otp')">ಮುಂದುವರಿಸಿ</button>
+
+          <div class="ta-dv only-full">ಅಥವಾ</div>
+          <button class="ta-google only-full" type="button">
+            <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+            Google ಮೂಲಕ ಮುಂದುವರಿಸಿ
+          </button>
+        </div>
+
+        <!-- STEP 2 — OTP verify -->
+        <div class="ta-verify">
+          <p class="ta-prompt">6 ಅಂಕಿಯ ಕೋಡ್ ನಮೂದಿಸಿ</p>
+          <p class="ta-sent">ಕಳುಹಿಸಲಾಗಿದೆ: <b>+91 98765 43210</b> <a>ಬದಲಿಸಿ</a></p>
+          <div class="ta-otp" aria-label="OTP">
+            <span class="on">4</span><span class="on">8</span><span class="on">2</span><span class="cursor">1</span><span></span><span></span>
+          </div>
+          <button class="ta-btn" type="button">ಪರಿಶೀಲಿಸಿ</button>
+          <p class="ta-resend">೩೦ ಸೆಕೆಂಡ್ ನಂತರ <a>ಕೋಡ್ ಮತ್ತೆ ಕಳುಹಿಸಿ</a></p>
+        </div>
+
+        <div class="ta-foot">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>
+          ಸುರಕ್ಷಿತ ಪ್ರವೇಶ · TPML
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="mock.js"></script>
+</body>
+</html>
