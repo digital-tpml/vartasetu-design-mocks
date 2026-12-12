@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="kn" data-pub="su">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Search — ಹುಡುಕಾಟ · /su/search</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Kannada:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../tokens.css" />
+  <link rel="stylesheet" href="../../base.css" />
+  <link rel="stylesheet" href="../../chrome.css" />
+  <link rel="stylesheet" href="search.css" />
+  <link rel="stylesheet" href="../../mock.css" />
+</head>
+<body data-auth="anon">
+
+  <!-- MOCK CONTROL DOCK — not production chrome. Delete on port. -->
+  <div class="mockbar" role="toolbar" aria-label="Mock state switcher">
+    <strong>Search · ಹುಡುಕಾಟ</strong>
+    <span class="mockbar-tag">mock</span>
+    <span class="mockbar-group">
+      <span class="lbl">Theme</span>
+      <button data-theme="system" class="on" onclick="setTheme('system')">System</button>
+      <button data-theme="light" onclick="setTheme('light')">Light</button>
+      <button data-theme="dark" onclick="setTheme('dark')">Dark</button>
+    </span>
+    <span class="mockbar-group">
+      <span class="lbl">Reader</span>
+      <button data-auth="anon" class="on" onclick="setAuth('anon')">Anon</button>
+      <button data-auth="guest" onclick="setAuth('guest')">Guest</button>
+      <button data-auth="sub" onclick="setAuth('sub')">Subscriber</button>
+    </span>
+    <span class="mockbar-group">
+      <span class="lbl">State</span>
+      <button data-state="landing" onclick="setState('landing')">Landing</button>
+      <button data-state="results" class="on" onclick="setState('results')">Results</button>
+      <button data-state="filtered" onclick="setState('filtered')">Filtered</button>
+      <button data-state="empty" onclick="setState('empty')">No results</button>
+    </span>
+    <a href="../../index.html">← All mocks</a>
+  </div>
+
+  <!-- ░░ CHROME (current production Shell) ░░ -->
+  <div class="util"><div class="util-in">
+    <span class="util-brand">ಸುಧಾ · ವೆಬ್ ಆವೃತ್ತಿ</span>
+    <nav class="util-links" aria-label="ಇ-ಸೇವೆಗಳು">
+      <a href="../flipbook-reader/">ಇ-ಮ್ಯಾಗಜಿನ್</a>
+      <a href="../library/">ಗ್ರಂಥಾಲಯ</a>
+      <a href="../search/">ಹುಡುಕಿ</a>
+      <a href="../tags/">ವಿಷಯಗಳು</a>
+      <a class="sign-in-link" href="../signin/">ಪ್ರವೇಶ</a>
+      <a class="account-link" href="../account/">ನನ್ನ ಖಾತೆ</a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="ಬೆಳಕು/ಕತ್ತಲೆ ಬದಲಿಸಿ">
+        <svg class="ico-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="ico-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>
+      </button>
+    </nav>
+  </div></div>
+
+  <header class="bar">
+    <div class="bar-top">
+      <a class="brand" href="../home/" aria-label="ಸುಧಾ">
+        <img class="brand-logo brand-logo-light" src="../edition/img/masthead-su-light.png" alt="ಸುಧಾ" />
+        <img class="brand-logo brand-logo-dark" src="../edition/img/masthead-su-dark.png" alt="" aria-hidden="true" />
+        <span class="brand-tag">ಕನ್ನಡದ ಸಾಪ್ತಾಹಿಕ</span>
+      </a>
+      <a class="subscribe" href="../subscribe-sumy/">ಚಂದಾದಾರರಾಗಿ</a>
+    </div>
+    <nav class="secnav" aria-label="ವಿಭಾಗಗಳು">
+      <a class="secnav-link" href="../home/">ಮುಖಪುಟ</a>
+      <a class="secnav-link" href="../edition/">ಈ ಸಂಚಿಕೆ</a>
+      <a class="secnav-link" href="../library/">ಗ್ರಂಥಾಲಯ</a>
+      <a class="secnav-link" href="../author/">ಲೇಖಕರು</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <p class="sr-note"><code>noindex</code> — result pages are thin/duplicate of the hubs, so they carry a noindex meta (no visible chrome).</p>
+
+    <div class="sr">
+      <h1 class="sr-h1">ಹುಡುಕಾಟ</h1>
+
+      <!-- ░ STATE: landing (no query) ░ -->
+      <div class="sb" data-state="landing" hidden>
+        <form class="sb-form" role="search" onsubmit="return false">
+          <input class="sb-input" type="search" value="" placeholder="ಲೇಖನ, ಲೇಖಕ ಅಥವಾ ಸಂಚಿಕೆ…" aria-label="ಹುಡುಕಿ" autocomplete="off" />
+          <button class="sb-go" type="submit">ಹುಡುಕಿ</button>
+        </form>
+        <div id="sb-panel">
+          <p class="sb-hint">ಲೇಖನದ ಶೀರ್ಷಿಕೆ, ಲೇಖಕರ ಹೆಸರು, ವಿಭಾಗ ಅಥವಾ ಸಂಚಿಕೆಯ ದಿನಾಂಕದಿಂದ ಹುಡುಕಿ.</p>
+        </div>
+      </div>
+
+      <!-- ░ STATE: results (query "ಸಿನಿಮಾ") ░ -->
+      <div class="sb" data-state="results">
+        <form class="sb-form" role="search" onsubmit="return false">
+          <input class="sb-input is-focus" type="search" value="ಸಿನಿಮಾ" placeholder="ಲೇಖನ, ಲೇಖಕ ಅಥವಾ ಸಂಚಿಕೆ…" aria-label="ಹುಡುಕಿ" autocomplete="off" />
+          <button class="sb-go" type="submit">ಹುಡುಕಿ</button>
+        </form>
+
+        <div class="sb-facet">
+          <span class="sb-facet-h">ವಿಷಯ</span>
+          <div class="sb-chips">
+            <button class="sb-chip">ನಟ-ನಟಿಯರು <span class="sb-chip-n">63</span></button>
+            <button class="sb-chip">ಸಿನಿಮಾ <span class="sb-chip-n">57</span></button>
+            <button class="sb-chip">ಕನ್ನಡ ಚಿತ್ರರಂಗ <span class="sb-chip-n">55</span></button>
+            <button class="sb-chip">ಚಿತ್ರರಂಗ <span class="sb-chip-n">35</span></button>
+            <button class="sb-chip">ಸಂದರ್ಶನ <span class="sb-chip-n">33</span></button>
+            <button class="sb-chip">Television <span class="sb-chip-n">18</span></button>
+            <button class="sb-chip">ಚಲನಚಿತ್ರ ನಿರ್ಮಾಣ <span class="sb-chip-n">10</span></button>
+            <button class="sb-chip">ಚಲನಚಿತ್ರ ವಿಮರ್ಶೆ <span class="sb-chip-n">6</span></button>
+            <button class="sb-chip">ಯಶೋಗಾಥೆ <span class="sb-chip-n">6</span></button>
+            <button class="sb-chip">Reality Tv <span class="sb-chip-n">5</span></button>
+          </div>
+        </div>
+        <div class="sb-facet">
+          <span class="sb-facet-h">ವಿಭಾಗ</span>
+          <div class="sb-chips">
+            <button class="sb-chip">ಸಿನಿಮಾ <span class="sb-chip-n">89</span></button>
+            <button class="sb-chip">ಸಮಾಜ <span class="sb-chip-n">1</span></button>
+          </div>
+        </div>
+
+        <div id="sb-panel">
+          <p class="sb-count">60 ಫಲಿತಾಂಶ</p>
+
+          <section class="sb-sec" aria-label="ಸಂಚಿಕೆಗಳು">
+            <h2 class="sb-sec-h">ಸಂಚಿಕೆಗಳು</h2>
+            <div class="sb-list">
+              <a class="sb-row" href="#">
+                <span class="sb-row-main">
+                  <span class="sb-row-title">ಡಿಸೆಂಬರ್ 17, 2026</span>
+                  <span class="sb-row-meta">ಡಿಸೆಂಬರ್ 17, 2026 · 34 ಲೇಖನ</span>
+                </span>
+                <span class="sb-row-go">ನೋಡಿ →</span>
+              </a>
+            </div>
+          </section>
+
+          <section class="sb-sec" aria-label="ಲೇಖನಗಳು">
+            <h2 class="sb-sec-h">ಲೇಖನಗಳು</h2>
+            <div class="sb-list">
+              <a class="sb-row" href="#">
+                <span class="sb-row-main">
+                  <span class="sb-row-kick"><span class="sb-row-sec">ಗಾಂಧಿನಗರ ಪೋಸ್ಟ್ / ಸಿನಿ ಬಿಟ್ಸ್</span></span>
+                  <span class="sb-row-title">ಸಿನಿಮಾಗಾಗಿ ಜೆಸಿಬಿ ಚಾಲನೆ ಕಲಿತ ಸನ್ನಿಧಿ!</span>
+                  <span class="sb-row-meta">ಡಿಸೆಂಬರ್ 17, 2026 · ವಿನಾಯಕ ಕೆ.ಎಸ್‌.</span>
+                  <span class="sb-row-tags"><span class="sb-row-tag">ಸಿನಿಮಾ</span><span class="sb-row-tag">ಕನ್ನಡ ಚಿತ್ರರಂಗ</span><span class="sb-row-tag">ನಟ-ನಟಿಯರು</span></span>
+                </span>
+                <span class="sb-row-go">ಓದಿ →</span>
+              </a>
+              <a class="sb-row" href="#">
+                <span class="sb-row-main">
+                  <span class="sb-row-kick"><span class="sb-row-sec">ಗಾಂಧಿನಗರ ಪೋಸ್ಟ್ / ಸಿನಿ ಬಿಟ್ಸ್</span><span class="sb-row-free">ಉಚಿತ</span></span>
+                  <span class="sb-row-title">‘ಸಾಹಿತ್ಯವೇ ನನ್ನ ಸಿನಿಮಾಸಕ್ತಿಯ ಮೂಲ ಬೇರು’</span>
+                  <span class="sb-row-meta">ಡಿಸೆಂಬರ್ 10, 2026 · ವಿನಾಯಕ ಕೆ.ಎಸ್‌.</span>
+                  <span class="sb-row-tags"><span class="sb-row-tag">ಸಿನಿಮಾ</span><span class="sb-row-tag">ಕನ್ನಡ ಚಿತ್ರರಂಗ</span><span class="sb-row-tag">ನಟ-ನಟಿಯರು</span></span>
+                </span>
+                <span class="sb-row-go">ಓದಿ →</span>
+              </a>
+              <a class="sb-row" href="#">
+                <span class="sb-row-main">
+                  <span class="sb-row-kick"><span class="sb-row-sec">ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</span></span>
+                  <span class="sb-row-title">‘ಸಿನಿಮಾ ಕನಸಿಗೆ ಸಮಯದ ಪೆಟ್ಟು</span>
+                  <span class="sb-row-meta">ಡಿಸೆಂಬರ್ 10, 2026 · ರಾಘವೇಂದ್ರ ಕೆ.</span>
+                  <span class="sb-row-tags"><span class="sb-row-tag">ಸಿನಿಮಾ</span><span class="sb-row-tag">ನಟ-ನಟಿಯರು</span><span class="sb-row-tag">Television</span></span>
+                </span>
+                <span class="sb-row-go">ಓದಿ →</span>
+              </a>
+              <a class="sb-row" href="#">
+                <span class="sb-row-main">
+                  <span class="sb-row-kick"><span class="sb-row-sec">ಗಾಂಧಿನಗರ ಪೋಸ್ಟ್ / ಸಿನಿ ಬಿಟ್ಸ್</span></span>
+                  <span class="sb-row-title">ಡಾನ್ಸ್‌ನಿಂದ ಸಿನಿಮಾತನಕ ಶ್ರೀಧರ ಪಯಣ</span>
+                  <span class="sb-row-meta">ಡಿಸೆಂಬರ್ 3, 2026 · ವಿನಾಯಕ ಕೆ.ಎಸ್‌.</span>
+                  <span class="sb-row-tags"><span class="sb-row-tag">ಸಿನಿಮಾ</span><span class="sb-row-tag">ಕನ್ನಡ ಚಿತ್ರರಂಗ</span><span class="sb-row-tag">ಚಲನಚಿತ್ರ ನಿರ್ಮಾಣ</span></span>
+                </span>
+                <span class="sb-row-go">ಓದಿ →</span>
+              </a>
+              <a class="sb-row" href="#">
+                <span class="sb-row-main">
+                  <span class="sb-row-kick"><span class="sb-row-sec">ಮುಖ್ಯಪುಟ</span></span>
+                  <span class="sb-row-title">ಸದ್ದಿಲ್ಲದೆ ಹಿಟ್‌ ಆದ ಸಿನಿಮಾಗಳು</span>
+                  <span class="sb-row-meta">ನವೆಂಬರ್ 12, 2026 · ಸಿದ್ದಯ್ಯ ಹಿರೇಮಠ</span>
+                  <span class="sb-row-tags"><span class="sb-row-tag">ಸಿನಿಮಾ</span><span class="sb-row-tag">ಕನ್ನಡ ಚಿತ್ರರಂಗ</span><span class="sb-row-tag">ಚಿತ್ರರಂಗ</span></span>
+                </span>
+                <span class="sb-row-go">ಓದಿ →</span>
+              </a>
+              <a class="sb-row" href="#">
+                <span class="sb-row-main">
+                  <span class="sb-row-kick"><span class="sb-row-sec">ಗಾಂಧಿನಗರ ಗ್ಲೋಸ್ / ಬಾಲಿವುಡ್</span></span>
+                  <span class="sb-row-title">ನೋಲನ್ ಇಷ್ಟದ ಭಾರತದ ಸಿನಿಮಾ</span>
+                  <span class="sb-row-meta">ಆಗಸ್ಟ್ 13, 2026 · ವಿಶಾಖ ಎನ್‌.</span>
+                  <span class="sb-row-tags"><span class="sb-row-tag">ಸಿನಿಮಾ</span><span class="sb-row-tag">ವಿಶ್ವ ಸಿನಿಮಾ</span><span class="sb-row-tag">ಚಲನಚಿತ್ರ ವಿಮರ್ಶೆ</span></span>
+                </span>
+                <span class="sb-row-go">ಓದಿ →</span>
+              </a>
+              <a class="sb-row" href="#">
+                <span class="sb-row-main">
+                  <span class="sb-row-title">ರಕ್ತದಲ್ಲೇ ಸಿನಿಮಾ ಇದೆ ಎನ್ನುವ ಭರತ್‌ ಕುಮಾರ್‌</span>
+                  <span class="sb-row-meta">ಆಗಸ್ಟ್ 6, 2026 · ಕೆ.ಎಸ್‌.ವಿ</span>
+                  <span class="sb-row-tags"><span class="sb-row-tag">ಸಿನಿಮಾ</span><span class="sb-row-tag">ಕನ್ನಡ ಚಿತ್ರರಂಗ</span><span class="sb-row-tag">ಚಿತ್ರರಂಗ</span></span>
+                </span>
+                <span class="sb-row-go">ಓದಿ →</span>
+              </a>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- ░ STATE: filtered (query "ಸಿನಿಮಾ" + facet ನಟ-ನಟಿಯರು active) ░ -->
+      <div class="sb" data-state="filtered" hidden>
+        <form class="sb-form" role="search" onsubmit="return false">
+          <input class="sb-input is-focus" type="search" value="ಸಿನಿಮಾ" placeholder="ಲೇಖನ, ಲೇಖಕ ಅಥವಾ ಸಂಚಿಕೆ…" aria-label="ಹುಡುಕಿ" autocomplete="off" />
+          <button class="sb-go" type="submit">ಹುಡುಕಿ</button>
+        </form>
+
+        <div class="sb-active">
+          <span class="sb-active-lbl">ಫಿಲ್ಟರ್:</span>
+          <button class="sb-pill">ನಟ-ನಟಿಯರು ✕</button>
+          <a class="sb-hublink" href="../tag/">ಈ ವಿಷಯದ ಎಲ್ಲಾ ಲೇಖನ →</a>
+        </div>
+
+        <div class="sb-facet">
+          <span class="sb-facet-h">ವಿಷಯ</span>
+          <div class="sb-chips">
+            <button class="sb-chip on">ನಟ-ನಟಿಯರು <span class="sb-chip-n">63</span></button>
+            <button class="sb-chip">ಸಿನಿಮಾ <span class="sb-chip-n">57</span></button>
+            <button class="sb-chip">ಕನ್ನಡ ಚಿತ್ರರಂಗ <span class="sb-chip-n">55</span></button>
+            <button class="sb-chip">ಸಂದರ್ಶನ <span class="sb-chip-n">33</span></button>
+            <button class="sb-chip">Television <span class="sb-chip-n">18</span></button>
+          </div>
+        </div>
+
+        <div id="sb-panel">
+          <p class="sb-count">47 ಫಲಿತಾಂಶ</p>
+          <section class="sb-sec" aria-label="ಲೇಖನಗಳು">
+            <h2 class="sb-sec-h">ಲೇಖನಗಳು</h2>
+            <div class="sb-list">
+              <a class="sb-row" href="#">
+                <span class="sb-row-main">
+                  <span class="sb-row-kick"><span class="sb-row-sec">ಗಾಂಧಿನಗರ ಪೋಸ್ಟ್ / ಸಿನಿ ಬಿಟ್ಸ್</span></span>
+                  <span class="sb-row-title">ಸಿನಿಮಾಗಾಗಿ ಜೆಸಿಬಿ ಚಾಲನೆ ಕಲಿತ ಸನ್ನಿಧಿ!</span>
+                  <span class="sb-row-meta">ಡಿಸೆಂಬರ್ 17, 2026 · ವಿನಾಯಕ ಕೆ.ಎಸ್‌.</span>
+                  <span class="sb-row-tags"><span class="sb-row-tag">ಸಿನಿಮಾ</span><span class="sb-row-tag">ಕನ್ನಡ ಚಿತ್ರರಂಗ</span><span class="sb-row-tag">ನಟ-ನಟಿಯರು</span></span>
+                </span>
+                <span class="sb-row-go">ಓದಿ →</span>
+              </a>
+              <a class="sb-row" href="#">
+                <span class="sb-row-main">
+                  <span class="sb-row-kick"><span class="sb-row-sec">ಗಾಂಧಿನಗರ ಪ್ರೆಸ್ / ಬಾಲಿವುಡ್</span></span>
+                  <span class="sb-row-title">ನಿಶ್ಚಿತಾಗೆ ಜನ ಮೆಚ್ಚುವ ಸಿನಿಮಾದ ಕನಸು</span>
+                  <span class="sb-row-meta">ಸೆಪ್ಟೆಂಬರ್ 17, 2026 · ವಿನಾಯಕ ಕೆ.ಎಸ್‌.</span>
+                  <span class="sb-row-tags"><span class="sb-row-tag">ಸಿನಿಮಾ</span><span class="sb-row-tag">ಕನ್ನಡ ಚಿತ್ರರಂಗ</span><span class="sb-row-tag">ನಟ-ನಟಿಯರು</span></span>
+                </span>
+                <span class="sb-row-go">ಓದಿ →</span>
+              </a>
+              <a class="sb-row" href="#">
+                <span class="sb-row-main">
+                  <span class="sb-row-kick"><span class="sb-row-sec">ಗಾಂಧಿನಗರ ಪೋಸ್ಟ್ / ಸಿನಿಬಿಟ್</span></span>
+                  <span class="sb-row-title">ದೊಡ್ಡ ಚಿತ್ರಕ್ಕೆ ಮುನ್ನ ರಜನಿ ‘ಧರ್ಮನ್’</span>
+                  <span class="sb-row-meta">ನವೆಂಬರ್ 19, 2026 · ವಿಶಾಖ ಎನ್.</span>
+                  <span class="sb-row-tags"><span class="sb-row-tag">ಸಿನಿಮಾ</span><span class="sb-row-tag">ಕನ್ನಡ ಚಿತ್ರರಂಗ</span><span class="sb-row-tag">ನಟ-ನಟಿಯರು</span></span>
+                </span>
+                <span class="sb-row-go">ಓದಿ →</span>
+              </a>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- ░ STATE: empty (no results) ░ -->
+      <div class="sb" data-state="empty" hidden>
+        <form class="sb-form" role="search" onsubmit="return false">
+          <input class="sb-input is-focus" type="search" value="ಕ್ಸಜ಼ಕ್" placeholder="ಲೇಖನ, ಲೇಖಕ ಅಥವಾ ಸಂಚಿಕೆ…" aria-label="ಹುಡುಕಿ" autocomplete="off" />
+          <button class="sb-go" type="submit">ಹುಡುಕಿ</button>
+        </form>
+        <div id="sb-panel">
+          <p class="sb-empty">“ಕ್ಸಜ಼ಕ್” ಗೆ ಯಾವುದೇ ಫಲಿತಾಂಶ ಸಿಗಲಿಲ್ಲ. ಬೇರೆ ಪದ ಪ್ರಯತ್ನಿಸಿ.</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ░░ FOOTER (current production Shell) ░░ -->
+  <footer class="foot">
+    <div class="foot-main">
+      <div class="foot-brand">
+        <a class="foot-logo-link" href="../home/" aria-label="ಸುಧಾ"><img class="foot-logo" src="../edition/img/logo-su.png" alt="ಸುಧಾ" /></a>
+        <p class="foot-blurb">1965ರಿಂದ ಕನ್ನಡದ ಸಾಪ್ತಾಹಿಕ. ಕಥೆ, ವರದಿ, ಸಂದರ್ಶನ ಮತ್ತು ವಿಶ್ಲೇಷಣೆ.</p>
+      </div>
+      <nav class="foot-col" aria-label="ಇ-ಮ್ಯಾಗಜಿನ್">
+        <h2 class="foot-h">ಇ-ಮ್ಯಾಗಜಿನ್</h2>
+        <a class="foot-link" href="../flipbook-reader/">ಪ್ರಸ್ತುತ ಸಂಚಿಕೆ</a>
+        <a class="foot-link" href="../library/">ಗ್ರಂಥಾಲಯ</a>
+        <a class="foot-link" href="../subscribe-sumy/">ಚಂದಾ</a>
+      </nav>
+      <nav class="foot-col" aria-label="ಸಂಪರ್ಕ">
+        <h2 class="foot-h">ಸಂಪರ್ಕ</h2>
+        <a class="foot-link" href="../about/">ನಮ್ಮ ಬಗ್ಗೆ</a>
+        <a class="foot-link" href="../advertise/">ಜಾಹೀರಾತು</a>
+        <a class="foot-link" href="../privacy/">ಗೌಪ್ಯತೆ</a>
+        <a class="foot-link" href="../privacy/">ಗೌಪ್ಯತೆ ಆಯ್ಕೆಗಳು</a>
+      </nav>
+    </div>
+    <div class="foot-legal"><div class="foot-legal-in">
+      <span class="foot-copy">© ೨೦೨೬ ದ ಪ್ರಿಂಟರ್ಸ್ (ಮೈಸೂರು) ಪ್ರೈವೇಟ್ ಲಿಮಿಟೆಡ್</span>
+      <span class="foot-sisters"><a href="../home/">ಸುಧಾ</a> · <a href="#">ಮಯೂರ</a> · <a href="#">ಪ್ರಜಾವಾಣಿ</a> · <a class="foot-back" href="../../index.html">← All mocks</a></span>
+    </div></div>
+  </footer>
+
+  <script>
+    function setTheme(mode) {
+      document.querySelectorAll('.mockbar [data-theme]').forEach((b) => b.classList.toggle('on', b.dataset.theme === mode));
+      const root = document.documentElement;
+      if (mode === 'system') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', mode);
+    }
+    function setAuth(mode) {
+      document.querySelectorAll('.mockbar [data-auth]').forEach((b) => b.classList.toggle('on', b.dataset.auth === mode));
+      document.body.setAttribute('data-auth', mode);
+    }
+    function setState(s) {
+      document.querySelectorAll('.mockbar [data-state]').forEach((b) => b.classList.toggle('on', b.dataset.state === s));
+      document.querySelectorAll('.sr .sb[data-state]').forEach((p) => { p.hidden = p.dataset.state !== s; });
+    }
+  </script>
+</body>
+</html>

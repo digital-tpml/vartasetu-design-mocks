@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="kn" data-pub="su">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sections index — ವಿಭಾಗಗಳು · /su/sections</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Kannada:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../tokens.css" />
+  <link rel="stylesheet" href="../../base.css" />
+  <link rel="stylesheet" href="../../chrome.css" />
+  <link rel="stylesheet" href="sections.css" />
+  <link rel="stylesheet" href="../../mock.css" />
+</head>
+<body data-auth="anon">
+
+  <!-- MOCK CONTROL DOCK — not production chrome. Delete on port. -->
+  <div class="mockbar" role="toolbar" aria-label="Mock state switcher">
+    <strong>Sections · ವಿಭಾಗಗಳು</strong>
+    <span class="mockbar-tag">mock</span>
+    <span class="mockbar-group">
+      <span class="lbl">Theme</span>
+      <button data-theme="system" class="on" onclick="setTheme('system')">System</button>
+      <button data-theme="light" onclick="setTheme('light')">Light</button>
+      <button data-theme="dark" onclick="setTheme('dark')">Dark</button>
+    </span>
+    <span class="mockbar-group">
+      <span class="lbl">Reader</span>
+      <button data-auth="anon" class="on" onclick="setAuth('anon')">Anon</button>
+      <button data-auth="guest" onclick="setAuth('guest')">Guest</button>
+      <button data-auth="sub" onclick="setAuth('sub')">Subscriber</button>
+    </span>
+    <a href="../../index.html">&larr; All mocks</a>
+  </div>
+
+  <!-- CHROME (current production Shell) -->
+  <div class="util"><div class="util-in">
+    <span class="util-brand">ನುಧಾ · ವೆಬ್ ಆವೃತ್ತಿ</span>
+    <nav class="util-links" aria-label="ಇ-ಸೇವೆಗಳು">
+      <a href="../flipbook-reader/">ಇ-ಮ್ಯಾಗಜಿನ್</a>
+      <a href="../library/">ಗ್ರಂಥಾಲಯ</a>
+      <a href="../search/">ಹುಡುಕಿ</a>
+      <a href="../tags/">ವಿಷಯಗಳು</a>
+      <a class="sign-in-link" href="../signin/">ಪ್ರವೇಶ</a>
+      <a class="account-link" href="../account/">ನನ್ನ ಖಾತೆ</a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="ಬೆಳಕು/ಕತ್ತಲೆ ಬದಲಿಸಿ">
+        <svg class="ico-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="ico-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>
+      </button>
+    </nav>
+  </div></div>
+
+  <header class="bar">
+    <div class="bar-top">
+      <a class="brand" href="../home/" aria-label="ಸುಧಾ">
+        <img class="brand-logo brand-logo-light" src="../edition/img/masthead-su-light.png" alt="ಸುಧಾ" />
+        <img class="brand-logo brand-logo-dark" src="../edition/img/masthead-su-dark.png" alt="" aria-hidden="true" />
+        <span class="brand-tag">ಕನ್ನಡದ ಸಾಪ್ತಾಹಿಕ</span>
+      </a>
+      <a class="subscribe" href="../subscribe-sumy/">ಚಂದಾದಾರರಾಗಿ</a>
+    </div>
+    <nav class="secnav" aria-label="ವಿಭಾಗಗಳು">
+      <a class="secnav-link" href="../home/">ಮುಖಪುಟ</a>
+      <a class="secnav-link" href="../edition/">ಈ ಸಂಚಿಕೆ</a>
+      <a class="secnav-link" href="../library/">ಗ್ರಂಥಾಲಯ</a>
+      <a class="secnav-link" href="../author/">ಲೇಖಕರು</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div class="authcol">
+      <nav class="crumbs" aria-label="ಮಾರ್ಗ">
+        <a href="../home/">ಮುಖಪುಟ</a><span aria-current="page">ವಿಭಾಗಗಳು</span>
+      </nav>
+
+      <header class="auth-hd">
+        <span class="auth-eyebrow">ಹಬ್</span>
+        <h1 class="auth-title">ವಿಭಾಗಗಳು</h1>
+        <p class="auth-sub">6 ವಿಭಾಗಗಳು · ಎಲ್ಲಾ ಸಂಚಿಕೆಗಳಿಂದ</p>
+        <a class="hub-switch" href="../authors/">ಲೇಖಕರ ಪ್ರಕಾರ ಹುಡುಕಿ →</a>
+      </header>
+
+      <ul class="hub-list">
+        <li><a class="hub-row" href="../section/"><span class="hub-main"><span class="hub-name">ಸಮಾಜ</span></span><span class="hub-count">168</span></a></li>
+        <li><a class="hub-row" href="../section/"><span class="hub-main"><span class="hub-name">ಸಿನಿಮಾ</span></span><span class="hub-count">89</span></a></li>
+        <li><a class="hub-row" href="../section/"><span class="hub-main"><span class="hub-name">ಸಾಹಿತ್ಯ</span></span><span class="hub-count">77</span></a></li>
+        <li><a class="hub-row" href="../section/"><span class="hub-main"><span class="hub-name">ಆರೋಗ್ಯ‑ಜೀವನ</span></span><span class="hub-count">108</span></a></li>
+        <li><a class="hub-row" href="../section/"><span class="hub-main"><span class="hub-name">ಪ್ರಪಂಚ</span></span><span class="hub-count">142</span></a></li>
+        <li><a class="hub-row" href="../section/"><span class="hub-main"><span class="hub-name">ಅಂಕಣಗಳು</span></span><span class="hub-count">75</span></a></li>
+      </ul>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-main">
+      <div class="foot-brand">
+        <a class="foot-logo-link" href="../home/" aria-label="ಸುಧಾ"><img class="foot-logo" src="../edition/img/logo-su.png" alt="ಸುಧಾ" /></a>
+        <p class="foot-blurb">1965ರಿಂದ ಕನ್ನಡದ ಸಾಪ್ತಾಹಿಕ. ಕಥೆ, ವರದಿ, ಸಂದರ್ಶನ ಮತ್ತು ವಿಶ್ಲೇಷಣೆ.</p>
+      </div>
+      <nav class="foot-col" aria-label="ಇ-ಮ್ಯಾಗಜಿನ್">
+        <h2 class="foot-h">ಇ-ಮ್ಯಾಗಜಿನ್</h2>
+        <a class="foot-link" href="../flipbook-reader/">ಪ್ರಸ್ತುತ ಸಂಚಿಕೆ</a>
+        <a class="foot-link" href="../library/">ಗ್ರಂಥಾಲಯ</a>
+        <a class="foot-link" href="../subscribe-sumy/">ಚಂದಾ</a>
+      </nav>
+      <nav class="foot-col" aria-label="ಸಂಪರ್ಕ">
+        <h2 class="foot-h">ಸಂಪರ್ಕ</h2>
+        <a class="foot-link" href="../about/">ನಮ್ಮ ಬಗ್ಗೆ</a>
+        <a class="foot-link" href="../advertise/">ಜಾಹೀರಾತು</a>
+        <a class="foot-link" href="../privacy/">ಗೌಪ್ಯತೆ</a>
+        <a class="foot-link" href="../privacy/">ಗೌಪ್ಯತೆ ಆಯ್ಕೆಗಳು</a>
+      </nav>
+    </div>
+    <div class="foot-legal"><div class="foot-legal-in">
+      <span class="foot-copy">© ೨೦೨೦ ದ ಪ್ರಿಂಟರ್ಸ್ (ಮೈಸೂರು) ಪ್ರೈವೇಟ್ ಲಿಮಿಟೆಡ್</span>
+      <span class="foot-sisters"><a href="../home/">ಸುಧಾ</a> · <a href="#">ಮಯೂರ</a> · <a href="#">ಪ್ರಜಾವಾಣಿ</a> · <a class="foot-back" href="../../index.html">&larr; All mocks</a></span>
+    </div></div>
+  </footer>
+
+  <script>
+    function setTheme(mode) {
+      document.querySelectorAll('.mockbar [data-theme]').forEach((b) => b.classList.toggle('on', b.dataset.theme === mode));
+      const root = document.documentElement;
+      if (mode === 'system') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', mode);
+    }
+    function setAuth(mode) {
+      document.querySelectorAll('.mockbar [data-auth]').forEach((b) => b.classList.toggle('on', b.dataset.auth === mode));
+      document.body.setAttribute('data-auth', mode);
+    }
+  </script>
+</body>
+</html>

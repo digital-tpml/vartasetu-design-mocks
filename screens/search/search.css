@@ -1,0 +1,61 @@
+/* ============================================================================
+   search.css — ARCHIVE SEARCH (/{pub}/search). Ported from the production
+   SearchBox island (web-edition/src/components/SearchBox.tsx, self-styled `sb-*`)
+   + the SSR page shell (pages/[pub]/search.astro, `.sr`). The island IS the live
+   surface: it filters /{pub}/search.json in the browser and renders results
+   INLINE (not a floating dropdown). Facets (ವಿಷಯ / ವಿಭಾಗ) are clickable chips
+   computed from the current query. Result pages are noindex.
+   Chrome (util · masthead · secnav · footer) comes from chrome.css.
+   ============================================================================ */
+
+/* centred reading column — matches the island's 620px measure */
+.sr { max-width: 620px; margin: 0 auto; }
+.sr-h1 { font-family: var(--display); font-weight: 700; font-size: clamp(22px, 4.2vw, 28px); color: var(--ink); margin: 0 0 16px; }
+
+/* ── mock state switcher: one .sb state visible at a time (mockbar drives it) ── */
+.sb[hidden] { display: none; }
+
+/* ── island (sb-*) — verbatim from SearchBox.tsx ──────────────────────────── */
+.sb { position: relative; }
+.sb-form { display: flex; gap: 8px; margin: 0 0 14px; }
+.sb-input { flex: 1; min-width: 0; min-height: 46px; padding: 0 14px; font-family: var(--sans); font-size: 15px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 9px; }
+.sb-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.sb-input.is-focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.sb-go { flex: none; min-height: 46px; padding: 0 20px; border: 0; border-radius: 9px; cursor: pointer; background: var(--fill); color: var(--on-fill); font-family: var(--sans); font-size: 14.5px; font-weight: 700; }
+.sb-go:hover { filter: brightness(1.05); }
+.sb-hint, .sb-empty { font-family: var(--sans); font-size: 14px; line-height: 1.6; color: var(--muted); margin: 10px 2px 0; }
+.sb-count { font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--muted); margin: 4px 2px 14px; }
+.sb-active { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 2px 2px 12px; }
+.sb-active-lbl { font-family: var(--sans); font-size: 12px; font-weight: 700; color: var(--muted); }
+.sb-pill { font-family: var(--sans); font-size: 12.5px; font-weight: 700; color: var(--on-fill); background: var(--accent); border: 0; border-radius: 999px; padding: 4px 11px; cursor: pointer; }
+.sb-pill:hover { filter: brightness(1.06); }
+.sb-hublink { font-family: var(--sans); font-size: 12.5px; font-weight: 600; color: var(--accent); text-decoration: none; }
+.sb-hublink:hover { text-decoration: underline; }
+.sb-facet { margin: 0 2px 12px; }
+.sb-facet-h { display: block; font-family: var(--sans); font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 0 7px; }
+.sb-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.sb-chip { font-family: var(--sans); font-size: 12.5px; font-weight: 600; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px 11px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.sb-chip:hover { border-color: var(--accent); color: var(--accent); }
+.sb-chip.on { background: var(--accent); border-color: var(--accent); color: var(--on-fill); }
+.sb-chip-n { font-size: 11px; font-weight: 700; opacity: .7; font-variant-numeric: tabular-nums; }
+.sb-sec { margin: 22px 0 0; }
+.sb-sec-h { font-family: var(--sans); font-size: 12.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin: 0 2px 10px; }
+.sb-list { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.sb-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 13px 16px; border-bottom: 1px solid var(--line); text-decoration: none; transition: background .12s; }
+.sb-row:last-child { border-bottom: 0; }
+.sb-row:hover, .sb-row.active { background: var(--accent-soft); }
+.sb-row.active { outline: 2px solid var(--accent); outline-offset: -2px; }
+.sb-row-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.sb-row-kick { display: flex; align-items: center; gap: 8px; }
+.sb-row-sec { font-family: var(--sans); font-size: 11.5px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; color: var(--accent); }
+.sb-row-free { font-family: var(--sans); font-size: 11.5px; font-weight: 700; color: var(--on-fill); background: var(--accent); border-radius: 4px; padding: 1px 6px; }
+.sb-row-title { font-family: var(--display); font-size: 15.5px; font-weight: 700; line-height: 1.35; color: var(--ink); }
+.sb-row-meta { font-family: var(--sans); font-size: 12px; color: var(--muted); }
+.sb-row-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+.sb-row-tag { font-family: var(--sans); font-size: 10.5px; font-weight: 600; color: var(--muted); background: var(--accent-soft); border-radius: 4px; padding: 1px 7px; }
+.sb-row-go { flex: none; font-family: var(--sans); font-size: 12px; font-weight: 600; color: var(--accent); white-space: nowrap; }
+
+/* noindex annotation — a mock-only caption (the real page sends a noindex meta,
+   not visible chrome). */
+.sr-note { max-width: 620px; margin: 0 auto 18px; display: flex; align-items: center; gap: 8px; font-family: var(--sans); font-size: 11.5px; color: var(--muted); }
+.sr-note code { font-family: ui-monospace, Menlo, monospace; font-size: 11px; background: var(--accent-soft); color: var(--accent); padding: 1px 6px; border-radius: 4px; }

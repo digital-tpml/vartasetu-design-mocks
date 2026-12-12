@@ -78,6 +78,7 @@
     .chip { font-size: 11px; font-weight: 600; letter-spacing: .03em; border-radius: 99px; padding: 3px 10px; }
     .chip.brand { background: color-mix(in srgb, var(--gold) 16%, transparent); color: color-mix(in srgb, var(--ink) 85%, var(--gold)); }
     .chip.ok { background: color-mix(in srgb, #2f7d4f 16%, transparent); color: #2f7d4f; }
+    .chip.new { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); }
     .open { margin-left: auto; font-size: 13.5px; font-weight: 600; color: var(--accent); display: inline-flex; align-items: center; gap: 5px; }
     .planned-tag { margin-left: auto; font-size: 12px; color: var(--muted); }
 
@@ -105,13 +106,13 @@
       <p class="sub">Screen-by-screen mocks for the Sudha + Mayura digital magazine platform, built from production source so edits port straight back. Every screen in light and dark, Sudha (maroon) · Mayura (cyan) · House (gold).</p>
 
       <div class="progress">
-        <span class="progress-num"><b>21</b> / 21 screens built</span>
+        <span class="progress-num"><b>24</b> / 24 screens built</span>
         <span class="progress-bar"><span class="progress-fill"></span></span>
       </div>
       <div class="legend">
         <span><span class="dot on"></span> Built — click to open</span>
-        <span><span class="dot off"></span> Planned</span>
-        <span>Full checklist: <a href="CATALOG.md" style="color:var(--accent);font-weight:600;text-decoration:none">CATALOG.md</a></span>
+        <span><span class="dot" style="background:var(--accent)"></span> ★ new this round</span>
+        <span>Each new screen carries a <b>Reader</b> (anon · guest · subscriber) + <b>State</b> switch in the mockbar dock</span>
       </div>
     </div>
   </header>
@@ -124,7 +125,7 @@
       <div class="grid">
         <a class="card built" href="screens/article-paywall/">
           <div class="card-top"><span class="card-id">R3</span><h3 class="card-h">Article + paywall</h3></div>
-          <div class="card-states">States: <b>subscriber · free · gated · metered · lapsed</b> + scroll cadence</div>
+          <div class="card-states">States: <b>subscriber · free · gated · metered · lapsed</b> + scroll cadence · <b>ಮುದ್ರಿತ ಪುಟ</b> image-view (scan rail + mobile bar)</div>
           <div class="card-foot"><span class="chip brand">Sudha</span><span class="chip ok">✓ built</span><span class="open">Open →</span></div>
         </a>
         <a class="card built" href="screens/home/">
@@ -156,6 +157,26 @@
           <div class="card-top"><span class="card-id">R7</span><h3 class="card-h">Library / past editions</h3></div>
           <div class="card-states"><b>21 editions</b> · year filter · cover grid grouped by year</div>
           <div class="card-foot"><span class="chip brand">Sudha</span><span class="chip ok">✓ built</span><span class="open">Open →</span></div>
+        </a>
+        <a class="card built" href="screens/search/">
+          <div class="card-top"><span class="card-id">R8</span><h3 class="card-h">Archive search</h3></div>
+          <div class="card-states">States: <b>landing · results · filtered · no-results</b> · type-ahead island + ವಿಷಯ/ವಿಭಾಗ facets · <code>noindex</code></div>
+          <div class="card-foot"><span class="chip brand">Sudha</span><span class="chip new">★ new</span><span class="chip ok">✓ built</span><span class="open">Open →</span></div>
+        </a>
+        <a class="card built" href="screens/tags/">
+          <div class="card-top"><span class="card-id">R9</span><h3 class="card-h">Topics index</h3></div>
+          <div class="card-states"><b>143 topics</b> · counts · browse → tag hubs (<code>/su/tags</code>)</div>
+          <div class="card-foot"><span class="chip brand">Sudha</span><span class="chip new">★ new</span><span class="chip ok">✓ built</span><span class="open">Open →</span></div>
+        </a>
+        <a class="card built" href="screens/sections/">
+          <div class="card-top"><span class="card-id">R10</span><h3 class="card-h">Sections index</h3></div>
+          <div class="card-states"><b>6 sections</b> · canonical taxonomy → section feeds (<code>/su/sections</code>)</div>
+          <div class="card-foot"><span class="chip brand">Sudha</span><span class="chip new">★ new</span><span class="chip ok">✓ built</span><span class="open">Open →</span></div>
+        </a>
+        <a class="card built" href="screens/authors/">
+          <div class="card-top"><span class="card-id">R11</span><h3 class="card-h">Authors index</h3></div>
+          <div class="card-states"><b>29 authors</b> · recurring writers + top sections → author hubs (<code>/su/authors</code>)</div>
+          <div class="card-foot"><span class="chip brand">Sudha</span><span class="chip new">★ new</span><span class="chip ok">✓ built</span><span class="open">Open →</span></div>
         </a>
       </div>
     </section>
@@ -240,11 +261,6 @@
     <section class="sec">
       <div class="sec-h"><span class="id">E</span><span class="nm">Static / marketing</span></div>
       <div class="grid">
-        <a class="card built" href="screens/root/">
-          <div class="card-top"><span class="card-id">S1</span><h3 class="card-h">Root / marketing landing</h3></div>
-          <div class="card-states"><b>Bare domain</b> · dark spike title picker — Sudha · Mayura · house</div>
-          <div class="card-foot"><span class="chip brand">House</span><span class="chip ok">✓ built</span><span class="open">Open →</span></div>
-        </a>
         <a class="card built" href="screens/about/">
           <div class="card-top"><span class="card-id">S2</span><h3 class="card-h">About</h3></div>
           <div class="card-states"><b>ಶೀಘ್ರದಲ್ಲೇ · Coming soon</b> placeholder in the Shell chrome</div>
@@ -274,6 +290,8 @@
         <div class="row"><span class="rid">X10</span><span class="rnm">Resume-from-page banner</span><span class="rsrc">flipbook</span></div>
         <div class="row"><span class="rid">X11</span><span class="rnm">Toasts</span><span class="rsrc">everywhere</span></div>
         <div class="row"><span class="rid">X12</span><span class="rnm">Empty / loading / fallback / coming-soon</span><span class="rsrc">every list/reader</span></div>
+        <div class="row"><span class="rid">X13</span><span class="rnm">Search type-ahead — instant filter + clickable ವಿಷಯ/ವಿಭಾಗ facets</span><span class="rsrc">search</span></div>
+        <div class="row"><span class="rid">X14</span><span class="rnm">Nav refresh — ಹುಡುಕಿ + ವಿಷಯಗಳು links, theme toggle, account/sign-in by auth</span><span class="rsrc">every screen</span></div>
       </div>
     </section>
 

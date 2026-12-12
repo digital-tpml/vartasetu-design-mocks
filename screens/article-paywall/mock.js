@@ -3,12 +3,15 @@
    + meter + lapsed) and the text size from ArticleTools. */
 
 const STATES = {
-  // state     bodyGated  bylineLock  freeBadge  show...                       endfree
-  subscriber: { gated: false, lock: false, badge: false, show: ['pw-sub'],            endfree: false },
-  free:       { gated: false, lock: false, badge: true,  show: ['pw-free'],           endfree: true  },
-  gated:      { gated: true,  lock: true,  badge: false, show: ['pw-wall-wrap'],      endfree: false, head: 'default', su3: true  },
-  metered:    { gated: true,  lock: true,  badge: false, show: ['pw-wall-wrap'],      endfree: false, head: 'metered', su3: false },
-  lapsed:     { gated: true,  lock: true,  badge: false, show: ['pw-lapsed'],         endfree: false },
+  // state     bodyGated  bylineLock  freeBadge  show...                       endfree  pageOpen wallUp
+  // pageOpen: the printed PAGE (48 > free-preview 5) opens only for a subscriber;
+  // everyone else sees the locked "ಚಂದಾದಾರರಿಗೆ" scan tile / bar slot.
+  // wallUp: a paywall card is on screen → the bottom bar slides out (12c/#3).
+  subscriber: { gated: false, lock: false, badge: false, show: ['pw-sub'],            endfree: false, pageOpen: true,  wallUp: false },
+  free:       { gated: false, lock: false, badge: true,  show: ['pw-free'],           endfree: true,  pageOpen: false, wallUp: false },
+  gated:      { gated: true,  lock: true,  badge: false, show: ['pw-wall-wrap'],      endfree: false, head: 'default', su3: true,  pageOpen: false, wallUp: true  },
+  metered:    { gated: true,  lock: true,  badge: false, show: ['pw-wall-wrap'],      endfree: false, head: 'metered', su3: false, pageOpen: false, wallUp: true  },
+  lapsed:     { gated: true,  lock: true,  badge: false, show: ['pw-lapsed'],         endfree: false, pageOpen: false, wallUp: true  },
 };
 
 const PW_BLOCKS = ['pw-sub', 'pw-free', 'pw-wall-wrap', 'pw-lapsed'];
@@ -36,6 +39,16 @@ function setState(name) {
 
   // End-of-free banner (free reader only).
   document.getElementById('pw-endfree').hidden = !s.endfree;
+
+  // Printed-page image-view (scan rail desktop + bottom bar mobile):
+  //   • scan tile / bar slot → locked unless the reader is entitled to the page.
+  //   • the bottom bar slides out while a paywall card is on screen.
+  const tile = document.getElementById('scanrail-tile');
+  if (tile) tile.classList.toggle('is-locked', !s.pageOpen);
+  const mpage = document.getElementById('mbar-page');
+  if (mpage) mpage.classList.toggle('is-locked', !s.pageOpen);
+  const mbar = document.getElementById('mbar');
+  if (mbar) mbar.classList.toggle('is-hidden', !!s.wallUp);
 }
 
 /* ArticleTools text-size stepper — STEPS [19,21,23], labels from production. */

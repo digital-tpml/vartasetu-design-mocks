@@ -538,3 +538,93 @@
 .freebadge-ico { flex: none; }
 .freebadge--free { background: var(--gold); color: var(--ink); }
 .freebadge--locked { background: transparent; color: var(--muted); padding: 0 2px; }
+
+/* ============================================================================
+   PRINTED-PAGE IMAGE-VIEW (the article on its printed page)
+   ----------------------------------------------------------------------------
+   The missing affordance from the last round. Production renders the printed
+   page TWO ways and HIDES the old inline .printcard (#22):
+     • desktop ≥1200px → PageScanRail — a sticky tile pinned to the right margin,
+       the page scan + verb "ಪುಟ N ನೋಡಿ", locked ("ಚಂದಾದಾರರಿಗೆ") when the page
+       sits past the free preview and the reader isn't entitled.
+     • ≤1199px → the fixed bottom bar's first (wider) slot (.mbar-page), with the
+       desktop .atools row giving way to the bar. Tier-3 sheet = .msheet.
+   Ported verbatim from pages/[pub]/[date]/[slug].astro; .is-locked is a mock-only
+   helper the state switcher toggles. ========================================= */
+
+/* The old inline print-card is deprecated in production (scan rail / bar own it). */
+.printcard { display: none !important; }
+
+/* ── desktop scan rail (≥1200px) ─────────────────────────────────────────── */
+.scanrail { display: none; }
+@media (min-width: 1200px) {
+  .scanrail { display: block; position: fixed; right: 24px; top: 88px; width: 196px; z-index: 20; }
+  .scanrail-tile { display: flex; flex-direction: column; gap: 9px; padding: 12px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface-2); text-decoration: none; transition: border-color .16s, box-shadow .16s; }
+  .scanrail-tile:hover { border-color: #7B1220; box-shadow: 0 12px 30px rgba(var(--accent-rgb), .18); }
+  .scanrail-kicker { font-family: var(--sans); font-size: 11.5px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--accent); }
+  .scanrail-fig { display: block; position: relative; aspect-ratio: 3 / 4; border-radius: 7px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); }
+  .scanrail-img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; transition: transform .18s; }
+  .scanrail-tile:hover .scanrail-img { transform: scale(1.02); }
+  .scanrail-lock { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: var(--muted); }
+  .scanrail-lock-txt { font-family: var(--sans); font-size: 11.5px; font-weight: 600; position: relative; z-index: 2; color: var(--ink); }
+  .scanrail-lockimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; filter: blur(1.5px) brightness(.82); }
+  .scanrail-lock::before { content: ""; position: absolute; inset: 0; background: color-mix(in srgb, var(--surface-2) 48%, transparent); }
+  .scanrail-lock-badge { position: relative; z-index: 2; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 62%, transparent); color: #fff; }
+  .scanrail-mark { position: absolute; right: 7px; bottom: 7px; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 999px; background: var(--fill); color: var(--on-fill); box-shadow: 0 2px 8px rgba(0,0,0,.22); z-index: 3; }
+  .scanrail-verb { font-family: var(--sans); font-size: 13.5px; font-weight: 700; color: var(--ink); }
+  .scanrail-tile:hover .scanrail-verb { color: #7B1220; }
+  .scanrail-follow { font-family: var(--sans); font-size: 11.5px; line-height: 1.4; color: var(--muted); }
+  /* mock-only lock toggle */
+  .scanrail-tile .scanrail-lock { display: none; }
+  .scanrail-tile.is-locked .scanrail-lock { display: flex; }
+  .scanrail-tile.is-locked .scanrail-img { visibility: hidden; }
+  .scanrail-tile .verb-locked { display: none; }
+  .scanrail-tile.is-locked .verb-open { display: none; }
+  .scanrail-tile.is-locked .verb-locked { display: inline; }
+}
+@media (min-width: 1500px) { .scanrail { right: calc((100vw - 660px) / 2 - 220px); } }
+
+/* ── mobile/tablet bottom bar (≤1199px) + tier-3 sheet ───────────────────── */
+.mbar, .msheet-backdrop { display: none; }
+.mbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+  align-items: stretch; justify-content: space-between; gap: 5px;
+  height: 66px; padding: 7px 8px; box-sizing: content-box;
+  background: var(--surface); border-top: 1px solid var(--line);
+  box-shadow: 0 -4px 20px rgba(0,0,0,.06);
+  transition: transform .22s ease;
+}
+.mbar.is-hidden { transform: translateY(118%); }
+@media (prefers-reduced-motion: reduce) { .mbar { transition: none; } }
+.mbar-page {
+  flex: 1 1 auto; min-width: 0; max-width: 216px; overflow: hidden;
+  display: flex; align-items: center; gap: 8px; padding: 0 10px;
+  border-radius: 12px; text-decoration: none;
+  background: color-mix(in srgb, var(--fill) 10%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--fill) 24%, var(--line));
+}
+.mbar-page-thumb { position: relative; flex: none; width: 34px; height: 44px; border-radius: 5px; overflow: hidden; background: var(--surface-2); box-shadow: 0 1px 5px rgba(var(--accent-rgb), .22); display: flex; align-items: center; justify-content: center; }
+.mbar-page-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.mbar-page-lock { position: absolute; right: 2px; bottom: 2px; width: 16px; height: 16px; border-radius: 999px; background: var(--fill); color: var(--on-fill); display: none; align-items: center; justify-content: center; }
+.mbar-page-lock svg { width: 10px; height: 10px; }
+.mbar-page.is-locked .mbar-page-lock { display: flex; }
+.mbar-page-txt { display: flex; flex-direction: column; gap: 1px; min-width: 0; overflow: hidden; }
+.mbar-page-l1 { font-family: var(--sans); font-size: 11.5px; font-weight: 700; letter-spacing: .03em; color: var(--accent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mbar-page-l2 { font-family: var(--sans); font-size: 13px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mbar-page .l2-locked { display: none; }
+.mbar-page.is-locked .l2-open { display: none; }
+.mbar-page.is-locked .l2-locked { display: inline; }
+.mbar-btn {
+  flex: 0 0 auto; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  min-width: 44px; padding: 2px 5px;
+  border: 0; border-radius: 12px; background: none; color: var(--ink); cursor: pointer;
+}
+.mbar-btn svg { width: 22px; height: 22px; }
+.mbar-btn.is-on { color: var(--accent); }
+.mbar-A { font-family: var(--display, var(--serif)); font-size: 20px; font-weight: 700; line-height: 1; }
+.mbar-lbl { font-family: var(--sans); font-size: 11.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.mbar-btn.is-on .mbar-lbl { color: var(--accent); }
+@media (max-width: 1199.98px) {
+  .atools { display: none; }
+  .mbar { display: flex; }
+}
