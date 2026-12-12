@@ -41,7 +41,8 @@
       <a href="../library/">ಗ್ರಂಥಾಲಯ</a>
       <a href="../search/">ಹುಡುಕಿ</a>
       <a href="../tags/">ವಿಷಯಗಳು</a>
-      <a href="#">ಪ್ರವೇಶ</a>
+      <a class="only-guest" href="#">ಪ್ರವೇಶ</a>
+      <a class="only-sub" href="#">ನನ್ನ ಖಾತೆ</a>
     </nav>
   </div></div>
 
@@ -66,6 +67,23 @@
     <nav class="crumbs" aria-label="ಮಾರ್ಗ">
       <a href="../home/">ಮುಖಪುಟ</a><a href="../library/">ಸಂಚಿಕೆಗಳು</a><span aria-current="page">ಡಿಸೆಂಬರ್ 10, 2026</span>
     </nav>
+
+    <!-- Resume reading (ContinueReading island, audit #9) — appears above the
+         contents when THIS device has an unfinished read for this title. Per-device,
+         so it shows to guest and subscriber alike. Mock-static. -->
+    <a class="cont-read" href="#continue" aria-label="ಓದುವುದನ್ನು ಮುಂದುವರಿಸಿ">
+      <span class="cont-read-ico" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11v17l-5.5-3.9-5.5 3.9Z"/></svg>
+      </span>
+      <span class="cont-read-main">
+        <span class="cont-read-kicker">ಓದುವುದನ್ನು ಮುಂದುವರಿಸಿ</span>
+        <span class="cont-read-hl">ಗಜವು ಅಜವಲ್ಲ!</span>
+        <span class="cont-read-bar"><i style="width:42%"></i></span>
+      </span>
+      <span class="cont-read-cta">42%<span> ಓದಿ</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </span>
+    </a>
 
     <section class="ed-cm">
       <!-- Cover pinned left (sticky) + access CTA -->
@@ -96,6 +114,8 @@
           <h1 class="ed-cm-date">ಡಿಸೆಂಬರ್ 10, 2026</h1>
           <div class="ed-cm-sub">
             <span>33 ಲೇಖನಗಳು</span><span class="ed-cm-dot" aria-hidden="true"></span><span>6 ವಿಭಾಗಗಳು</span>
+            <!-- Filled client-side in production from this device's read set (audit #9). -->
+            <span class="ed-cm-dot ed-cm-readdot" aria-hidden="true"></span><span class="ed-cm-read">3 ಓದಿದ್ದೀರಿ</span>
           </div>
         </header>
 
@@ -103,11 +123,11 @@
         <div class="tocg">
           <h2 class="tocg-label">ಲೇಖನಗಳು</h2>
           <ul class="tocg-list">
-          <li><a class="tocr" href="#"><span class="tocr-pg">4</span><span class="tocr-thumb"><img src="img/t01.jpg" alt="" loading="lazy" /></span><span class="tocr-txt"><span class="tocr-free only-guest"><span class="freebadge freebadge--locked"><svg class="freebadge-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ಚಂದಾದಾರರಿಗೆ</span></span><span class="tocr-hl">ಗಾರ್ಡನಿಂಗ್ ಜಗತ್ತಿನಲ್ಲಿ ಅಗೇವ್</span><span class="tocr-by">ಸೀಮಾ ಹೆಗಡೆ</span></span></a></li>
-          <li><a class="tocr" href="#"><span class="tocr-pg">5</span><span class="tocr-thumb"><img src="img/t02.jpg" alt="" loading="lazy" /></span><span class="tocr-txt"><span class="tocr-free only-guest"><span class="freebadge freebadge--locked"><svg class="freebadge-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ಚಂದಾದಾರರಿಗೆ</span></span><span class="tocr-hl">ವಾವ್ ವೊಂಬಾಟ್!</span><span class="tocr-by">ಶರದ ಕುಲಕರ್ಣಿ</span></span></a></li>
+          <li><a class="tocr tocr--read" href="#"><span class="tocr-pg">4</span><span class="tocr-thumb"><img src="img/t01.jpg" alt="" loading="lazy" /></span><span class="tocr-txt"><span class="tocr-free only-guest"><span class="freebadge freebadge--locked"><svg class="freebadge-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ಚಂದಾದಾರರಿಗೆ</span></span><span class="tocr-hl">ಗಾರ್ಡನಿಂಗ್ ಜಗತ್ತಿನಲ್ಲಿ ಅಗೇವ್</span><span class="tocr-by">ಸೀಮಾ ಹೆಗಡೆ</span></span><span class="tocr-mark">✓</span></a></li>
+          <li><a class="tocr tocr--read" href="#"><span class="tocr-pg">5</span><span class="tocr-thumb"><img src="img/t02.jpg" alt="" loading="lazy" /></span><span class="tocr-txt"><span class="tocr-free only-guest"><span class="freebadge freebadge--locked"><svg class="freebadge-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ಚಂದಾದಾರರಿಗೆ</span></span><span class="tocr-hl">ವಾವ್ ವೊಂಬಾಟ್!</span><span class="tocr-by">ಶರದ ಕುಲಕರ್ಣಿ</span></span><span class="tocr-mark">✓</span></a></li>
           <li><a class="tocr" href="#"><span class="tocr-pg">6</span><span class="tocr-thumb"><img src="img/t03.jpg" alt="" loading="lazy" /></span><span class="tocr-txt"><span class="tocr-free only-guest"><span class="freebadge freebadge--locked"><svg class="freebadge-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ಚಂದಾದಾರರಿಗೆ</span></span><span class="tocr-hl">ದಾಟಲು ಕರೆಯುವ ಹಂಪ್ಟಾ ಪಾಸ್‌</span><span class="tocr-by">ಎಸ್‌. ನಟರಾಜ ಬೂದಾಳು</span></span></a></li>
           <li><a class="tocr" href="#"><span class="tocr-pg">10</span><span class="tocr-thumb"><img src="img/t04.jpg" alt="" loading="lazy" /></span><span class="tocr-txt"><span class="tocr-free only-guest"><span class="freebadge freebadge--locked"><svg class="freebadge-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ಚಂದಾದಾರರಿಗೆ</span></span><span class="tocr-hl">ರಣಜಿಯ ನವತಾರೆಗಳು</span><span class="tocr-by">ವಿಕ್ರಂ ಕಾಂತಿಕೆರೆ</span></span></a></li>
-          <li><a class="tocr" href="#"><span class="tocr-pg">23</span><span class="tocr-thumb"><img src="img/t05.jpg" alt="" loading="lazy" /></span><span class="tocr-txt"><span class="tocr-free only-guest"><span class="freebadge freebadge--locked"><svg class="freebadge-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ಚಂದಾದಾರರಿಗೆ</span></span><span class="tocr-hl">ಗಜವು ಅಜವಲ್ಲ!</span><span class="tocr-by">ಅಖಿಲೇಶ್ ಚಿಪ್ಪಳಿ</span></span></a></li>
+          <li><a class="tocr tocr--resume" href="#"><span class="tocr-pg">23</span><span class="tocr-thumb"><img src="img/t05.jpg" alt="" loading="lazy" /></span><span class="tocr-txt"><span class="tocr-free only-guest"><span class="freebadge freebadge--locked"><svg class="freebadge-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ಚಂದಾದಾರರಿಗೆ</span></span><span class="tocr-hl">ಗಜವು ಅಜವಲ್ಲ!</span><span class="tocr-by">ಅಖಿಲೇಶ್ ಚಿಪ್ಪಳಿ</span></span><span class="tocr-mark">ಮುಂದುವರಿಸಿ →</span></a></li>
           <li><a class="tocr" href="#"><span class="tocr-pg">32</span><span class="tocr-thumb"><img src="img/t06.jpg" alt="" loading="lazy" /></span><span class="tocr-txt"><span class="tocr-free only-guest"><span class="freebadge freebadge--locked"><svg class="freebadge-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ಚಂದಾದಾರರಿಗೆ</span></span><span class="tocr-hl">ಆಟದೊಳಗಿನ ಕಲಾ ಜಗತ್ತು ‘ಗಂಜೀಫಾ’</span><span class="tocr-by">ಶಿವಪ್ರಸಾದ್‌ ರೈ</span></span></a></li>
           <li><a class="tocr" href="#"><span class="tocr-pg">35</span><span class="tocr-thumb"><img src="img/t07.jpg" alt="" loading="lazy" /></span><span class="tocr-txt"><span class="tocr-free only-guest"><span class="freebadge freebadge--locked"><svg class="freebadge-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ಚಂದಾದಾರರಿಗೆ</span></span><span class="tocr-hl">ಆರು ಭಾಷೆಯಲ್ಲಿ ಹಾಡುವ ಹೇಮಲತಾ...</span><span class="tocr-by">ಗೌರಮ್ಮ ಕಟ್ಟಿಮನಿ</span></span></a></li>
           <li><a class="tocr" href="#"><span class="tocr-pg">36</span><span class="tocr-thumb"><img src="img/t08.jpg" alt="" loading="lazy" /></span><span class="tocr-txt"><span class="tocr-free only-guest"><span class="freebadge freebadge--locked"><svg class="freebadge-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ಚಂದಾದಾರರಿಗೆ</span></span><span class="tocr-hl">ಮುತ್ತಜ್ಜಿ</span></span></a></li>
@@ -161,7 +181,7 @@
           <li><a class="tocr" href="#"><span class="tocr-pg">16</span><span class="tocr-thumb"><img src="img/t26.jpg" alt="" loading="lazy" /></span><span class="tocr-txt"><span class="tocr-free only-guest"><span class="freebadge freebadge--locked"><svg class="freebadge-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ಚಂದಾದಾರರಿಗೆ</span></span><span class="tocr-hl">ಸಮುದ್ರ ಮಥನ</span></span></a></li>
           <li><a class="tocr" href="#"><span class="tocr-pg">17</span><span class="tocr-thumb"><img src="img/t27.jpg" alt="" loading="lazy" /></span><span class="tocr-txt"><span class="tocr-free only-guest"><span class="freebadge freebadge--locked"><svg class="freebadge-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ಚಂದಾದಾರರಿಗೆ</span></span><span class="tocr-hl">ವೈಚಾರಿಕ ಅಸಹನೆ</span><span class="tocr-by">ಮೀನಾಕ್ಷಿ ಬಾಳಿ</span></span></a></li>
           <li><a class="tocr" href="#"><span class="tocr-pg">49</span><span class="tocr-thumb"><img src="img/t28.jpg" alt="" loading="lazy" /></span><span class="tocr-txt"><span class="tocr-free only-guest"><span class="freebadge freebadge--locked"><svg class="freebadge-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ಚಂದಾದಾರರಿಗೆ</span></span><span class="tocr-hl">ವಾರಭವಿಷ್ಯ: 10.12.2026ರಿಂದ 16.12.2026ರವರೆಗೆ</span></span></a></li>
-          <li><a class="tocr" href="#"><span class="tocr-pg">50</span><span class="tocr-thumb"><img src="img/t29.jpg" alt="" loading="lazy" /></span><span class="tocr-txt"><span class="tocr-free only-guest"><span class="freebadge freebadge--free">ಉಚಿತ</span></span><span class="tocr-hl">ನಿಮ್ಮ ಮಾತನ್ನು ಆಲಿಸುವ ಟೆಲಿಮನಸ್‌</span><span class="tocr-by">ವಾಸುದೇವ ಶರ್ಮಾ ಎನ್‌.ವಿ.</span></span></a></li>
+          <li><a class="tocr tocr--read" href="#"><span class="tocr-pg">50</span><span class="tocr-thumb"><img src="img/t29.jpg" alt="" loading="lazy" /></span><span class="tocr-txt"><span class="tocr-free only-guest"><span class="freebadge freebadge--free">ಉಚಿತ</span></span><span class="tocr-hl">ನಿಮ್ಮ ಮಾತನ್ನು ಆಲಿಸುವ ಟೆಲಿಮನಸ್‌</span><span class="tocr-by">ವಾಸುದೇವ ಶರ್ಮಾ ಎನ್‌.ವಿ.</span></span><span class="tocr-mark">✓</span></a></li>
           <li><a class="tocr" href="#"><span class="tocr-pg">52</span><span class="tocr-thumb"><img src="img/t30.jpg" alt="" loading="lazy" /></span><span class="tocr-txt"><span class="tocr-free only-guest"><span class="freebadge freebadge--locked"><svg class="freebadge-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ಚಂದಾದಾರರಿಗೆ</span></span><span class="tocr-hl">ನಾನೂ ಫಸ್ಟ್‌ ಬಂದೆ...</span><span class="tocr-by">ರೇಶ್ಮಾ ಗುಳೇದಗುಡ್ಡಾಕರ್‌</span></span></a></li>
           <li><a class="tocr" href="#"><span class="tocr-pg">54</span><span class="tocr-thumb"><img src="img/t31.jpg" alt="" loading="lazy" /></span><span class="tocr-txt"><span class="tocr-free only-guest"><span class="freebadge freebadge--locked"><svg class="freebadge-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ಚಂದಾದಾರರಿಗೆ</span></span><span class="tocr-hl">ನಿಮ್ಮಪುಟ</span></span></a></li>
           <li><a class="tocr" href="#"><span class="tocr-pg">60</span><span class="tocr-thumb"><img src="img/t32.jpg" alt="" loading="lazy" /></span><span class="tocr-txt"><span class="tocr-free only-guest"><span class="freebadge freebadge--locked"><svg class="freebadge-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ಚಂದಾದಾರರಿಗೆ</span></span><span class="tocr-hl">‘ಸಿನಿಮಾ ಕನಸಿಗೆ ಸಮಯದ ಪೆಟ್ಟು</span><span class="tocr-by">ರಾಘವೇಂದ್ರ ಕೆ.</span></span></a></li>
@@ -199,7 +219,7 @@
       </nav>
     </div>
     <div class="foot-legal"><div class="foot-legal-in">
-      <span class="foot-copy">© ೨೦೨೬ ದ ಪ್ರಿಂಟರ್ಸ್ (ಮೈಸೂರು) ಪ್ರೈವೇಟ್ ಲಿಮಿಟೆಡ್</span>
+      <span class="foot-copy">© 2026 ದ ಪ್ರಿಂಟರ್ಸ್ (ಮೈಸೂರು) ಪ್ರೈವೇಟ್ ಲಿಮಿಟೆಡ್</span>
       <span class="foot-sisters"><a href="../home/">ಸುಧಾ</a> · <a href="#">ಮಯೂರ</a> · <a href="#">ಪ್ರಜಾವಾಣಿ</a> · <a class="foot-back" href="../../index.html">← All mocks</a></span>
     </div></div>
   </footer>

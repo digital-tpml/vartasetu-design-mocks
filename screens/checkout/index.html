@@ -23,6 +23,7 @@
       <button data-plan="su" class="on" onclick="setPlan('su')">Sudha</button>
       <button data-plan="my" onclick="setPlan('my')">Mayura</button>
       <button data-plan="bundle" onclick="setPlan('bundle')">Bundle</button>
+      <button data-plan="pv" onclick="setPlan('pv')">PV ಪ್ರೀಮಿಯಂ</button>
     </span>
     <span class="mockbar-group">
       <span class="lbl">Account:</span>
@@ -41,7 +42,7 @@
   </div>
 
   <div class="util"><div class="util-in">
-    <span class="util-brand"><span class="pv pv-su pv-bundle">ಸುಧಾ · ವೆಬ್ ಆವೃತ್ತಿ</span><span class="pv pv-my">ಮಯೂರ · ವೆಬ್ ಆವೃತ್ತಿ</span></span>
+    <span class="util-brand"><span class="pv pv-su pv-bundle pv-prem">ಸುಧಾ · ವೆಬ್ ಆವೃತ್ತಿ</span><span class="pv pv-my">ಮಯೂರ · ವೆಬ್ ಆವೃತ್ತಿ</span></span>
     <nav class="util-links" aria-label="ಇ-ಸೇವೆಗಳು">
       <a href="../flipbook-reader/">ಇ-ಮ್ಯಾಗಜಿನ್</a>
       <a href="../library/">ಗ್ರಂಥಾಲಯ</a>
@@ -58,7 +59,7 @@
         <img class="brand-logo brand-logo-dark mh-su" src="img/masthead-su-dark.png" alt="" aria-hidden="true" />
         <img class="brand-logo brand-logo-light mh-my" src="img/masthead-my-light.png" alt="ಮಯೂರ" />
         <img class="brand-logo brand-logo-dark mh-my" src="img/masthead-my-dark.png" alt="" aria-hidden="true" />
-        <span class="brand-tag"><span class="pv pv-su pv-bundle">ಕನ್ನಡದ ಸಾಪ್ತಾಹಿಕ</span><span class="pv pv-my">ಕನ್ನಡದ ಮಾಸಪತ್ರಿಕೆ</span></span>
+        <span class="brand-tag"><span class="pv pv-su pv-bundle pv-prem">ಕನ್ನಡದ ಸಾಪ್ತಾಹಿಕ</span><span class="pv pv-my">ಕನ್ನಡದ ಮಾಸಪತ್ರಿಕೆ</span></span>
       </a>
       <a class="subscribe only-guest" href="../subscribe-sumy/">ಚಂದಾದಾರರಾಗಿ</a>
     </div>
@@ -85,10 +86,10 @@
         <div class="step step--review ck-review">
           <div class="ck-line ck-line-main">
             <div class="ck-line-l">
-              <span class="ck-line-name">ಡಿಜಿಟಲ್ ಚಂದಾ · 1 ವರ್ಷ</span>
-              <span class="ck-line-sub">ವೆಬ್ ಮತ್ತು ಇ-ಮ್ಯಾಗಜಿನ್ · ೧೦ ಡಿಸೆಂಬರ್ ೨೦೨೭ರವರೆಗೆ</span>
+              <span class="ck-line-name"><span class="pv pv-su pv-my pv-bundle">ಡಿಜಿಟಲ್ ಚಂದಾ · 1 ವರ್ಷ</span><span class="pv pv-prem">ಪ್ರಜಾವಾಣಿ ಪ್ರೀಮಿಯಂ · 1 ವರ್ಷ</span></span>
+              <span class="ck-line-sub"><span class="pv pv-su pv-my pv-bundle">ವೆಬ್ ಮತ್ತು ಇ-ಮ್ಯಾಗಜಿನ್ · ಡಿಸೆಂಬರ್ 11, 2027ರವರೆಗೆ</span><span class="pv pv-prem">ಇ-ಪೇಪರ್ + ಸುಧಾ + ಮಯೂರ · ಡಿಸೆಂಬರ್ 11, 2027ರವರೆಗೆ</span></span>
             </div>
-            <span class="ck-line-price"><span class="pv pv-su pv-bundle">₹599</span><span class="pv pv-my">₹399</span></span>
+            <span class="ck-line-price"><span class="pv pv-su pv-bundle">₹599</span><span class="pv pv-my">₹399</span><span class="pv pv-prem">₹999</span></span>
           </div>
 
           <!-- Add-on: Mayura (shown for Sudha & Bundle; checked on Bundle) -->
@@ -112,7 +113,7 @@
                 <span class="ck-addon-name">ಸುಧಾವನ್ನೂ ಸೇರಿಸಿ</span>
                 <span class="ck-addon-price">+₹400</span>
               </span>
-              <span class="ck-addon-sub">ವಾರಪತ್ರಿಕೆ · 52 ಸಂಚಿಕೆ · ಅದೇ ಅವಧಿ, ಒಂದೇ ನವೀಕರಣ</span>
+              <span class="ck-addon-sub">ಸಾಪ್ತಾಹಿಕ · 52 ಸಂಚಿಕೆ · ಅದೇ ಅವಧಿ, ಒಂದೇ ನವೀಕರಣ</span>
               <span class="ck-addon-ref">ಪ್ರತ್ಯೇಕವಾಗಿ ₹599</span>
             </span>
           </label>
@@ -126,14 +127,14 @@
 
           <!-- Breakdown -->
           <div class="ck-breakdown">
-            <div class="ck-bd-row"><span>ಉಪಮೊತ್ತ</span><span><span class="pv pv-su">₹599</span><span class="pv pv-my">₹399</span><span class="pv pv-bundle">₹799</span></span></div>
+            <div class="ck-bd-row"><span>ಉಪಮೊತ್ತ</span><span><span class="pv pv-su">₹599</span><span class="pv pv-my">₹399</span><span class="pv pv-bundle">₹799</span><span class="pv pv-prem">₹999</span></span></div>
             <div class="ck-bd-rule" aria-hidden="true"></div>
-            <div class="ck-bd-total"><span>ಒಟ್ಟು</span><b><span class="pv pv-su">₹599</span><span class="pv pv-my">₹399</span><span class="pv pv-bundle">₹799</span></b></div>
+            <div class="ck-bd-total"><span>ಒಟ್ಟು</span><b><span class="pv pv-su">₹599</span><span class="pv pv-my">₹399</span><span class="pv pv-bundle">₹799</span><span class="pv pv-prem">₹999</span></b></div>
           </div>
 
           <p class="ck-terms ck-terms-lead">ಒಂದು ಬಾರಿ ಪಾವತಿ · ಸ್ವಯಂ ನವೀಕರಣ ಇಲ್ಲ</p>
 
-          <button class="ck-pay-cta" type="button"><span class="pv pv-su">₹599</span><span class="pv pv-my">₹399</span><span class="pv pv-bundle">₹799</span>&nbsp;ಪಾವತಿಸಿ</button>
+          <button class="ck-pay-cta" type="button"><span class="pv pv-su">₹599</span><span class="pv pv-my">₹399</span><span class="pv pv-bundle">₹799</span><span class="pv pv-prem">₹999</span>&nbsp;ಪಾವತಿಸಿ</button>
         </div>
 
         <!-- ── SIGN IN (guest: plan chosen, prove identity before pay) ──────── -->
@@ -142,8 +143,8 @@
 
           <div class="ck-plansum">
             <span class="ck-plansum-l">
-              <span class="ck-plansum-name"><span class="pv pv-su">ಸುಧಾ · 1 ವರ್ಷ · ₹599</span><span class="pv pv-my">ಮಯೂರ · 1 ವರ್ಷ · ₹399</span><span class="pv pv-bundle">ಸುಧಾ + ಮಯೂರ · 1 ವರ್ಷ · ₹799</span></span>
-              <span class="ck-plansum-sub"><span class="pv pv-su">52 ಸಂಚಿಕೆ</span><span class="pv pv-my">12 ಸಂಚಿಕೆ</span><span class="pv pv-bundle">52 + 12 ಸಂಚಿಕೆ</span></span>
+              <span class="ck-plansum-name"><span class="pv pv-su">ಸುಧಾ · 1 ವರ್ಷ · ₹599</span><span class="pv pv-my">ಮಯೂರ · 1 ವರ್ಷ · ₹399</span><span class="pv pv-bundle">ಸುಧಾ + ಮಯೂರ · 1 ವರ್ಷ · ₹799</span><span class="pv pv-prem">ಪ್ರಜಾವಾಣಿ ಪ್ರೀಮಿಯಂ · 1 ವರ್ಷ · ₹999</span></span>
+              <span class="ck-plansum-sub"><span class="pv pv-su">52 ಸಂಚಿಕೆ</span><span class="pv pv-my">12 ಸಂಚಿಕೆ</span><span class="pv pv-bundle">52 + 12 ಸಂಚಿಕೆ</span><span class="pv pv-prem">ಇ-ಪೇಪರ್ + ಸುಧಾ + ಮಯೂರ</span></span>
             </span>
             <button class="ck-plansum-change" type="button" onclick="setAccount('signed')">ಬದಲಿಸಿ</button>
           </div>
@@ -197,7 +198,7 @@
       </nav>
     </div>
     <div class="foot-legal"><div class="foot-legal-in">
-      <span class="foot-copy">© ೨೦೨೬ ದ ಪ್ರಿಂಟರ್ಸ್ (ಮೈಸೂರು) ಪ್ರೈವೇಟ್ ಲಿಮಿಟೆಡ್</span>
+      <span class="foot-copy">© 2026 ದ ಪ್ರಿಂಟರ್ಸ್ (ಮೈಸೂರು) ಪ್ರೈವೇಟ್ ಲಿಮಿಟೆಡ್</span>
       <span class="foot-sisters"><a href="../home/">ಸುಧಾ</a> · <a href="#">ಮಯೂರ</a> · <a href="#">ಪ್ರಜಾವಾಣಿ</a> · <a class="foot-back" href="../../index.html">← All mocks</a></span>
     </div></div>
   </footer>
@@ -206,7 +207,8 @@
     function setPlan(plan) {
       document.querySelectorAll('.mockbar [data-plan]').forEach((b) => b.classList.toggle('on', b.dataset.plan === plan));
       document.body.setAttribute('data-plan', plan);
-      // Bundle rides the Sudha theme (Mayura added on); Mayura its own.
+      // Bundle rides the Sudha theme (Mayura added on); Prajavani Premium derives
+      // the Sudha chrome (checkout pub = su when plan=su-1y&pvbundle=1); Mayura its own.
       document.documentElement.setAttribute('data-pub', plan === 'my' ? 'my' : 'su');
     }
     function setAccount(which) {

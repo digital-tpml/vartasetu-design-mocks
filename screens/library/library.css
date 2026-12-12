@@ -68,6 +68,13 @@
 .arch-title { font-family: var(--headline); font-weight: 800; font-size: clamp(32px, 5.4vw, 52px); line-height: 1.15; margin: 0 0 12px; color: var(--ink); }
 .arch-sub { font-family: var(--sans); font-size: 13.5px; color: var(--muted); margin: 0; letter-spacing: .02em; }
 
+/* ── Archive search box (audit #01) — compact, above the year filter ──────── */
+.arch-search { display: flex; gap: 8px; max-width: 520px; margin: 0 auto 24px; }
+.arch-search-in { flex: 1; min-width: 0; min-height: 44px; padding: 0 14px; font-family: var(--sans); font-size: 14.5px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 9px; }
+.arch-search-in:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.arch-search-go { flex: none; min-height: 44px; padding: 0 18px; border: 0; border-radius: 9px; cursor: pointer; background: var(--fill); color: var(--on-fill); font-family: var(--sans); font-size: 14px; font-weight: 700; }
+.arch-search-go:hover { filter: brightness(1.05); }
+
 /* ── Year filter — sticky chip row ────────────────────────────────────────── */
 .arch-filter { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 0; margin: 0 0 24px; background: var(--surface-2); border-bottom: 1px solid var(--line); }
 .arch-chip { font-family: var(--sans); font-size: 13px; font-weight: 700; line-height: 1; padding: 8px 15px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--body); cursor: pointer; font-variant-numeric: tabular-nums; }

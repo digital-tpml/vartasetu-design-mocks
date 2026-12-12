@@ -12,12 +12,17 @@
   <link rel="stylesheet" href="section.css" />
   <link rel="stylesheet" href="../../mock.css" />
 </head>
-<body>
+<body data-reader="guest">
 
   <!-- MOCK STATE SWITCHER — not production chrome. Delete on port. -->
   <div class="mockbar" role="toolbar" aria-label="Mock state switcher">
     <strong>Section · /su/section/society-culture</strong>
     <span class="mockbar-tag">mock</span>
+    <span class="mockbar-group">
+      <span class="lbl">Reader:</span>
+      <button data-reader="guest" class="on" onclick="setReader('guest')">Guest</button>
+      <button data-reader="sub" onclick="setReader('sub')">Subscriber</button>
+    </span>
     <span class="mockbar-group">
       <span class="lbl">Theme:</span>
       <button data-theme="system" class="on" onclick="setTheme('system')">System</button>
@@ -36,7 +41,8 @@
       <a href="../library/">ಗ್ರಂಥಾಲಯ</a>
       <a href="../search/">ಹುಡುಕಿ</a>
       <a href="../tags/">ವಿಷಯಗಳು</a>
-      <a href="#">ಪ್ರವೇಶ</a>
+      <a class="only-guest" href="#">ಪ್ರವೇಶ</a>
+      <a class="only-sub" href="#">ನನ್ನ ಖಾತೆ</a>
     </nav>
   </div></div>
 
@@ -47,12 +53,13 @@
         <img class="brand-logo brand-logo-dark" src="img/masthead-su-dark.png" alt="" aria-hidden="true" />
         <span class="brand-tag">ಕನ್ನಡದ ಸಾಪ್ತಾಹಿಕ</span>
       </a>
-      <a class="subscribe" href="../subscribe-sumy/">ಚಂದಾದಾರರಾಗಿ</a>
+      <a class="subscribe only-guest" href="../subscribe-sumy/">ಚಂದಾದಾರರಾಗಿ</a>
     </div>
+    <!-- Issue-first nav (navFor): a /section/* hub is unpromoted (one click deep),
+         so no bar item is active on it; the crumb carries the location. -->
     <nav class="secnav" aria-label="ವಿಭಾಗಗಳು">
       <a class="secnav-link" href="../home/">ಮುಖಪುಟ</a>
-      <a class="secnav-link active" href="#">ಸಮಾಜ</a>
-      <a class="secnav-link" href="#">ಸಿನಿಮಾ</a>
+      <a class="secnav-link" href="../edition/">ಈ ಸಂಚಿಕೆ</a>
       <a class="secnav-link" href="../library/">ಗ್ರಂಥಾಲಯ</a>
       <a class="secnav-link" href="../authors/">ಲೇಖಕರು</a>
     </nav>
@@ -68,6 +75,29 @@
         <h1 class="sec-title">ಸಮಾಜ</h1>
         <p class="sec-sub">20 ಸಂಚಿಕೆಗಳಿಂದ 161 ಲೇಖನಗಳು</p>
       </header>
+
+      <!-- ಸಂಪಾದಕರ ಆಯ್ಕೆ — editor's-choice showcase (default 'auto' = three 16:10
+           cards with real art). Free art carries the gold ಉಚಿತ float. -->
+      <section class="sec-block">
+        <h2 class="su-section-head"><span>ಸಂಪಾದಕರ ಆಯ್ಕೆ</span></h2>
+        <div class="feat3">
+          <a class="fcard" href="#">
+            <div class="fcard-thumb"><img src="img/s_0_0.jpg" alt="" loading="lazy" /></div>
+            <span class="fcard-hl">ಆಶಾ: ‘ಸಮಸ್ತ’ವೂ ಒಳಿತಾಗಲಿ</span>
+            <span class="fcard-meta">ರಶ್ಮಿ ಎಸ್‌ · ಡಿಸೆಂಬರ್ 10 · 2 ನಿಮಿಷ</span>
+          </a>
+          <a class="fcard" href="#">
+            <div class="fcard-thumb"><span class="freebadge freebadge--free freebadge-float">ಉಚಿತ</span><img src="img/s_0_2.jpg" alt="" loading="lazy" /></div>
+            <span class="fcard-hl">ಸಮತೆ ಸಾರುವ ಮದುವೆ</span>
+            <span class="fcard-meta">ಶಶಿಕುಮಾರ್ ಸಿ. · ಡಿಸೆಂಬರ್ 10 · 5 ನಿಮಿಷ</span>
+          </a>
+          <a class="fcard" href="#">
+            <div class="fcard-thumb"><img src="img/s_0_3.jpg" alt="" loading="lazy" /></div>
+            <span class="fcard-hl">ಆಟದೊಳಗಿನ ಕಲಾ ಜಗತ್ತು ‘ಗಂಜೀಫಾ’</span>
+            <span class="fcard-meta">ಶಿವಪ್ರಸಾದ್‌ ರೈ · ಡಿಸೆಂಬರ್ 10 · 4 ನಿಮಿಷ</span>
+          </a>
+        </div>
+      </section>
 
       <section class="sec-block">
         <h2 class="sec-listhead">ಸಂಚಿಕೆವಾರು</h2>
@@ -662,12 +692,16 @@
       </nav>
     </div>
     <div class="foot-legal"><div class="foot-legal-in">
-      <span class="foot-copy">© ೨೦೨೬ ದ ಪ್ರಿಂಟರ್ಸ್ (ಮೈಸೂರು) ಪ್ರೈವೇಟ್ ಲಿಮಿಟೆಡ್</span>
+      <span class="foot-copy">© 2026 ದ ಪ್ರಿಂಟರ್ಸ್ (ಮೈಸೂರು) ಪ್ರೈವೇಟ್ ಲಿಮಿಟೆಡ್</span>
       <span class="foot-sisters"><a href="../home/">ಸುಧಾ</a> · <a href="#">ಮಯೂರ</a> · <a class="foot-back" href="../../index.html">← All mocks</a></span>
     </div></div>
   </footer>
 
   <script>
+    function setReader(which) {
+      document.querySelectorAll('.mockbar [data-reader]').forEach((b) => b.classList.toggle('on', b.dataset.reader === which));
+      document.body.setAttribute('data-reader', which);
+    }
     function setTheme(mode) {
       document.querySelectorAll('.mockbar [data-theme]').forEach((b) => b.classList.toggle('on', b.dataset.theme === mode));
       const root = document.documentElement;

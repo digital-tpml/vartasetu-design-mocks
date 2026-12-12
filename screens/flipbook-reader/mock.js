@@ -1,68 +1,108 @@
 /* ============================================================================
-   mock.js — MOCK-ONLY behavior. NOT part of production.
-   Wires the state-switcher buttons so the designer can see every paywall state
-   this screen can show. In the real app this logic lives in React
-   (emagazine/src/App.tsx: pageReadable / pageLockTier / renderGate) — do NOT
-   port this file back; it only exists to drive the static harness.
+   mock.js — MOCK-ONLY behavior for the flipbook reader (F1). NOT production.
+   Wires the state-switcher so a reviewer can flip theme, viewport (desktop vs
+   the mobile unified header + bottom bar + Sudha drawer), the paywall tiers, and
+   the contents / overflow overlays. In the real app this logic lives in React
+   (emagazine/src/App.tsx: isTouch, pageReadable / pageLockTier / renderGate,
+   Sheet, Grid, PageGate) — do NOT port this file back.
    ============================================================================ */
 (function () {
   "use strict";
 
-  var app   = document.getElementById("app");
-  var leaf  = document.getElementById("leaf");
-  var img   = document.getElementById("pageImg");
-  var gate  = document.getElementById("gate");
-  var variants = Array.prototype.slice.call(document.querySelectorAll(".gate-variant"));
-  var stateBtns = Array.prototype.slice.call(document.querySelectorAll(".mockbar [data-state]"));
+  var root = document.getElementById("root");
 
-  // Show one page state: "free" shows the page image; any other shows the gate
-  // overlay with the matching tier (subscriber / register / metering).
+  // ── Theme (system / light / dark) — toggles data-theme on <html>; tokens.css
+  //    carries the whole dark palette, so the whole reader + its overlays flip. ──
+  window.setTheme = function (mode) {
+    document.querySelectorAll('.mockbar [data-theme]').forEach(function (b) {
+      b.classList.toggle("on", b.dataset.theme === mode);
+    });
+    if (mode === "system") document.documentElement.removeAttribute("data-theme");
+    else document.documentElement.setAttribute("data-theme", mode);
+  };
+
+  // ── Viewport (desktop / mobile) — production decides this with isTouch; here
+  //    the harness CSS keys off data-vp on #root. ──
+  window.setVp = function (vp) {
+    document.querySelectorAll('.mockbar [data-vp]').forEach(function (b) {
+      b.classList.toggle("on", b.dataset.vp === vp);
+    });
+    root.setAttribute("data-vp", vp);
+    // Close the mobile overlays when leaving mobile so they don't linger on desktop.
+    if (vp !== "mobile") { toggleSheet(false); toggleContents(false); }
+  };
+
+  // ── Page state: "free" shows the two-page spread; the rest show the gate with
+  //    the matching tier (subscriber / register / metering). ──
+  var spreadFree = document.getElementById("spreadFree");
+  var spreadGate = document.getElementById("spreadGate");
+  var variants   = [].slice.call(document.querySelectorAll(".gate-variant"));
+  var stateBtns  = [].slice.call(document.querySelectorAll(".mockbar [data-state]"));
+
   function setState(state) {
     var locked = state !== "free";
-
-    img.hidden  = locked;
-    gate.hidden = !locked;
-    leaf.classList.toggle("leaf-gate", locked);
-
-    variants.forEach(function (v) {
-      v.hidden = v.getAttribute("data-tier") !== state;
-    });
-
-    stateBtns.forEach(function (b) {
-      b.classList.toggle("on", b.getAttribute("data-state") === state);
-    });
+    spreadFree.hidden = locked;
+    spreadGate.hidden = !locked;
+    variants.forEach(function (v) { v.hidden = v.getAttribute("data-tier") !== state; });
+    stateBtns.forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-state") === state); });
   }
-
   stateBtns.forEach(function (b) {
     b.addEventListener("click", function () { setState(b.getAttribute("data-state")); });
   });
 
-  // Contents (ಪರಿವಿಡಿ) panel toggle — toolbar button, mock switcher, close button.
+  // ── Desktop ಪರಿವಿಡಿ side panel — toolbar button, mock switcher, close button. ──
   var tocPanel = document.getElementById("tocPanel");
   var tocBtn   = document.getElementById("tocBtn");
   var tocClose = document.getElementById("tocClose");
   var tocMock  = document.querySelector('.mockbar [data-toc="toggle"]');
-
   function toggleToc(force) {
     var show = typeof force === "boolean" ? force : tocPanel.hidden;
     tocPanel.hidden = !show;
-    if (tocBtn) {
-      tocBtn.classList.toggle("on", show);
-      tocBtn.setAttribute("aria-pressed", String(show));
-    }
+    if (tocBtn) { tocBtn.classList.toggle("on", show); tocBtn.setAttribute("aria-pressed", String(show)); }
   }
   if (tocBtn)   tocBtn.addEventListener("click", function () { toggleToc(); });
   if (tocMock)  tocMock.addEventListener("click", function () { toggleToc(); });
   if (tocClose) tocClose.addEventListener("click", function () { toggleToc(false); });
 
-  // Prev/next just cycle the demo states so the designer can click through them.
-  var order = ["free", "subscriber", "register", "metering"];
-  var idx = 0;
+  // ── Mobile overflow drawer (.su-sheet) — ⋯ in both the desktop toolbar and the
+  //    mobile unified header, plus the mock switcher; backdrop/close dismiss. ──
+  var sheetBackdrop = document.getElementById("sheetBackdrop");
+  function toggleSheet(force) {
+    var show = typeof force === "boolean" ? force : sheetBackdrop.hidden;
+    sheetBackdrop.hidden = !show;
+  }
+  [].slice.call(document.querySelectorAll('[data-sheet="toggle"]')).forEach(function (b) {
+    b.addEventListener("click", function () { toggleSheet(); });
+  });
+  sheetBackdrop.addEventListener("click", function (e) { if (e.target === sheetBackdrop) toggleSheet(false); });
+
+  // ── Mobile ಪರಿವಿಡಿ contents sheet (.emag-contents) — bottom-bar cell + close. ──
+  var contentsBackdrop = document.getElementById("contentsBackdrop");
+  var contentsClose    = document.getElementById("contentsClose");
+  function toggleContents(force) {
+    var show = typeof force === "boolean" ? force : contentsBackdrop.hidden;
+    contentsBackdrop.hidden = !show;
+  }
+  [].slice.call(document.querySelectorAll('[data-contents="toggle"]')).forEach(function (b) {
+    b.addEventListener("click", function () { toggleContents(); });
+  });
+  if (contentsClose) contentsClose.addEventListener("click", function () { toggleContents(false); });
+  contentsBackdrop.addEventListener("click", function (e) { if (e.target === contentsBackdrop) toggleContents(false); });
+
+  // Esc closes whichever overlay is open.
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    if (!sheetBackdrop.hidden) toggleSheet(false);
+    else if (!contentsBackdrop.hidden) toggleContents(false);
+  });
+
+  // ── Gutter arrows cycle the demo states so the reviewer can click through. ──
+  var order = ["free", "subscriber", "register", "metering"], idx = 0;
   var prev = document.querySelector(".nav-prev");
   var next = document.querySelector(".nav-next");
   if (prev) prev.addEventListener("click", function () { idx = (idx + order.length - 1) % order.length; setState(order[idx]); });
   if (next) next.addEventListener("click", function () { idx = (idx + 1) % order.length; setState(order[idx]); });
 
-  // Start on the free page.
+  // Initial state.
   setState("free");
 })();

@@ -110,10 +110,14 @@
 .hbtn-l { font-weight: 700; }
 .hbtn--primary { background: var(--fill); color: var(--on-fill); border-color: var(--fill); }
 .hbtn--primary:hover { filter: brightness(1.08); }
-.hero3-sub { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 9px; }
+.hero3-sub { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 9px; }
 .hero3-free { font-family: var(--sans); font-size: 12px; font-weight: 700; color: var(--muted); }
 .hero3-textlink { font-family: var(--sans); font-size: 13px; font-weight: 700; color: var(--accent); text-decoration: none; display: inline-flex; align-items: center; min-height: 32px; }
 .hero3-textlink:hover { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 2px; }
+/* Audit #02 — browse row under the cover (Library is the one hub index that exists). */
+.hero3-browse { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 7px; }
+.hero3-browse-link { font-family: var(--sans); font-size: 12.5px; font-weight: 600; color: var(--muted); text-decoration: none; display: inline-flex; align-items: center; min-height: 32px; }
+.hero3-browse-link:hover { color: var(--accent); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 2px; }
 .hero3-state { font-family: var(--sans); font-size: 13px; line-height: 1.5; text-align: center; margin: 4px 0 0; }
 .hero3-state--sub { display: inline-flex; align-items: center; justify-content: center; gap: 6px; color: var(--accent); font-weight: 600; }
 .hero3-state--sub svg { flex: none; }
@@ -160,6 +164,26 @@
 .hli-thumb { width: 72px; aspect-ratio: 1; overflow: hidden; border-radius: 3px; background: #E4DBCE; }
 .hli-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .hli-all { display: inline-block; margin-top: 14px; font-family: var(--sans); font-size: 13.5px; font-weight: 700; color: var(--accent); text-decoration: none; }
+
+/* ── #07 member engagement — cross-title discovery strip + new-issue email opt-in,
+   shown to a signed-in reader only. A two-up that wraps to a stack; a lone child
+   (no sibling edition) stretches full width. Ported from index.astro + the inline
+   styles of NewIssueOptIn.tsx (rendered here as the static .optin label). ──────── */
+.hmine { display: flex; flex-wrap: wrap; gap: 14px; margin: 0 0 40px; }
+.hmine > * { flex: 1 1 300px; min-width: 0; }
+.xtitle { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); text-decoration: none; transition: filter .12s, border-color .12s; }
+.xtitle:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.xtitle-cov { width: 56px; height: 75px; flex: none; object-fit: cover; border-radius: 4px; background: var(--surface); box-shadow: 0 2px 8px rgba(var(--accent-rgb), .14); }
+.xtitle-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.xtitle-k { font-family: var(--sans); font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.xtitle-date { font-family: var(--headline); font-weight: 800; font-size: 17px; line-height: 1.2; color: var(--ink); }
+.xtitle-go { font-family: var(--sans); font-size: 12.5px; font-weight: 700; color: var(--accent); margin-top: 2px; }
+.xtitle:hover .xtitle-go { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 2px; }
+/* NewIssueOptIn.tsx — the "tell me when the new issue is out" checkbox row. */
+.optin { display: flex; align-items: center; gap: 11px; padding: 13px 16px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); font-family: var(--sans); font-size: 13.5px; color: var(--body); cursor: pointer; line-height: 1.45; }
+.optin-check { width: 18px; height: 18px; flex: none; accent-color: var(--accent); cursor: inherit; }
+.optin-txt { flex: 1; min-width: 0; }
+.optin-saved { flex: none; font-size: 12px; font-weight: 700; color: var(--accent); }
 
 /* ── Subscribe band — guest-only ───────────────────────────────────────── */
 .hsub { display: flex; align-items: center; justify-content: space-between; gap: clamp(18px, 3vw, 40px); flex-wrap: wrap; margin: 0 0 40px; padding: 22px clamp(20px, 3vw, 30px); border-radius: 12px; background: var(--fill); border-top: 3px solid var(--gold); color: var(--on-fill); }
@@ -212,6 +236,10 @@
 .su-cov__pill { position: absolute; right: 8px; bottom: 8px; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 999px; background: color-mix(in srgb, var(--fill) 92%, transparent); color: var(--on-fill); box-shadow: 0 2px 8px rgba(0,0,0,.18); }
 .su-cov__cap { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; font-family: var(--sans); font-size: 12px; color: var(--muted); }
 .su-cov__date { font-weight: 700; color: var(--ink); }
+.su-cov__sep { opacity: .55; }
+/* Genre chip (top-right) — shown on a picture issue (storyCount === 0); the slot the
+   future subscription lock shares. No current back issue triggers it. */
+.su-cov__genre { position: absolute; top: 8px; right: 8px; display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 999px; background: color-mix(in srgb, var(--fill) 92%, transparent); color: var(--on-fill); font-family: var(--sans); font-size: 11.5px; font-weight: 700; letter-spacing: .02em; box-shadow: 0 2px 8px rgba(0,0,0,.18); }
 .su-cov__go { display: inline-flex; color: var(--accent); }
 @media (max-width: 1040px) { .hed-grid { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 720px) { .hed-grid { grid-template-columns: 1fr 1fr; } }
@@ -229,6 +257,7 @@
   .hero3-cover-date { display: block; grid-column: 2; font-family: var(--headline); font-weight: 800; font-size: clamp(18px, 5vw, 22px); line-height: 1.18; color: var(--ink); }
   .hero3-btns { grid-column: 2; margin-top: 0; }
   .hero3-sub { grid-column: 2; justify-content: flex-start; margin-top: 0; }
+  .hero3-browse { grid-column: 2; justify-content: flex-start; }
   .hero3-state, .hero3-state--offer { grid-column: 2; text-align: left; margin-top: 0; }
   .hero3-textlink { min-height: 44px; }
   .hero3-kicker, .hero3-date { display: none; }

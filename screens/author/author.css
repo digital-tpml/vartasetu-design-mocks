@@ -101,3 +101,10 @@
 .freebadge-ico { flex: none; }
 .freebadge--free { background: var(--gold); color: var(--ink); }
 .freebadge-float { position: absolute; top: 8px; left: 8px; z-index: 2; box-shadow: 0 1px 5px rgba(0,0,0,.28); }
+
+/* ── Mock reader-state convention (home parity) ─────────────────────────────
+   Chrome only — the hub list itself is identical for guest and subscriber
+   (free marks show for everyone). Guest sees ಪ್ರವೇಶ + the subscribe pill;
+   a subscriber sees ನನ್ನ ಖಾತೆ and the pill is gone. */
+body[data-reader="sub"] .only-guest { display: none !important; }
+body[data-reader="guest"] .only-sub { display: none !important; }

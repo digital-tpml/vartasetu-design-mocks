@@ -1,5 +1,12 @@
 /* D4 — Privacy centre. Ported from web-edition [pub]/account/privacy.astro
-   + the PrivacyCenter island (consent toggle groups). */
+   + the PrivacyCenter island (consent toggle groups). Chrome (util · masthead ·
+   secnav · footer) comes from the shared chrome.css; this file carries only the
+   page body + the two PrivacyCenter states (signed-in groups / signed-out card). */
+
+/* su / my carry DIFFERENT section navs (Sudha issue-first → ಲೇಖಕರು; Mayura its
+   4 form sections); chrome.css styles .secnav, we just show the active title's. */
+[data-pub="su"] .secnav-my, [data-pub="my"] .secnav-su { display: none; }
+
 .acct { max-width: 460px; margin: 0 auto; padding: 28px 20px 48px; }
 .acct-h1 { font-family: var(--display); font-weight: 700; font-size: clamp(22px, 4.2vw, 28px); color: var(--ink); margin: 0 0 6px; }
 .pc-back { margin: 0 0 10px; }
@@ -10,7 +17,16 @@
 .acct-card { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; }
 .pc-group { padding: 16px 18px; }
 .pc-h { font-family: var(--sans); font-size: 14.5px; font-weight: 700; color: var(--ink); margin: 0 0 2px; }
-.pc-sub { font-family: var(--sans); font-size: 12px; color: var(--muted); margin: 0 0 8px; }
+
+/* Signed-out state (PrivacyCenter `signedout`) — a sign-in prompt card. */
+.pc-signedout { display: none; }
+.pc-guest { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px 18px; }
+.pc-guest p { font-family: var(--sans); font-size: 14px; color: var(--body); margin: 0; }
+.acct-solid { display: inline-flex; align-items: center; min-height: 40px; padding: 0 20px; border-radius: 999px; background: var(--fill); color: var(--on-fill); font-family: var(--sans); font-size: 14px; font-weight: 700; }
+.acct-solid:hover { filter: brightness(1.05); }
+/* Reader switch (mockbar → body[data-auth]) swaps the two states. */
+body[data-auth="anon"] .pc { display: none; }
+body[data-auth="anon"] .pc-signedout { display: flex; }
 
 .pc-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 11px 0; border-top: 1px solid var(--line); cursor: pointer; }
 .pc-group .pc-row:first-of-type { border-top: 0; }

@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="receipts.css" />
   <link rel="stylesheet" href="../../mock.css" />
 </head>
-<body>
+<body data-state="has">
 
   <div class="mockbar" role="toolbar" aria-label="Mock state switcher">
     <strong>Receipts · /[pub]/account/receipts</strong>
@@ -22,6 +22,11 @@
       <span class="lbl">Title:</span>
       <button data-pub="su" class="on" onclick="setPub('su')">Sudha</button>
       <button data-pub="my" onclick="setPub('my')">Mayura</button>
+    </span>
+    <span class="mockbar-group">
+      <span class="lbl">History:</span>
+      <button data-state="has" class="on" onclick="setState('has')">Has purchases</button>
+      <button data-state="empty" onclick="setState('empty')">Empty</button>
     </span>
     <span class="mockbar-group">
       <span class="lbl">Theme:</span>
@@ -61,49 +66,49 @@
     <div class="rc-back"><a href="../account/">← ನನ್ನ ಖಾತೆ</a></div>
     <h1 class="rc-h1">ರಸೀದಿಗಳು</h1>
 
-    <div class="rc-list">
-      <a class="rc-row" href="../receipt/">
-        <span class="rc-row-main">
-          <span class="rc-row-title"><span class="pv pv-su">ಸುಧಾ · ವಾರ್ಷಿಕ ಚಂದಾ</span><span class="pv pv-my">ಮಯೂರ · ವಾರ್ಷಿಕ ಚಂದಾ</span></span>
-          <span class="rc-row-meta">೨೩ ಸೆಪ್ಟೆಂಬರ್ ೨೦೨೬ · UPI</span>
-        </span>
-        <span class="rc-row-side">
-          <span class="rc-row-amt"><span class="pv pv-su">₹599</span><span class="pv pv-my">₹399</span></span>
-          <span class="rc-row-go">ರಸೀದಿ →</span>
-        </span>
-      </a>
-      <a class="rc-row" href="../receipt/">
-        <span class="rc-row-main">
-          <span class="rc-row-title">ಮಯೂರ ಸೇರ್ಪಡೆ · ವಾರ್ಷಿಕ</span>
-          <span class="rc-row-meta">೨೩ ಸೆಪ್ಟೆಂಬರ್ ೨೦೨೬ · UPI</span>
-        </span>
-        <span class="rc-row-side">
-          <span class="rc-row-amt">₹200</span>
-          <span class="rc-row-go">ರಸೀದಿ →</span>
-        </span>
-      </a>
-      <a class="rc-row" href="../receipt/">
-        <span class="rc-row-main">
-          <span class="rc-row-title">ಸುಧಾ · ೨೬ ನವೆಂಬರ್ ೨೦೨೬ ಸಂಚಿಕೆ</span>
-          <span class="rc-row-meta">೨೬ ನವೆಂಬರ್ ೨೦೨೬ · UPI</span>
-        </span>
-        <span class="rc-row-side">
-          <span class="rc-row-amt">₹25</span>
-          <span class="rc-row-go">ರಸೀದಿ →</span>
-        </span>
-      </a>
-      <a class="rc-row" href="../receipt/">
-        <span class="rc-row-main">
-          <span class="rc-row-title">ಮಯೂರ · ನವೆಂಬರ್ ೨೦೨೬ ಸಂಚಿಕೆ</span>
-          <span class="rc-row-meta">೦೫ ನವೆಂಬರ್ ೨೦೨೬ · ಕಾರ್ಡ್</span>
-        </span>
-        <span class="rc-row-side">
-          <span class="rc-row-amt">₹40</span>
-          <span class="rc-row-go">ರಸೀದಿ →</span>
-        </span>
-      </a>
+    <!-- Subscriber with a purchase history (the account is ONE identity across
+         both titles, so every receipt shows regardless of the Title toggle). -->
+    <div class="rc-full">
+      <div class="rc-list">
+        <a class="rc-row" href="../receipt/">
+          <span class="rc-row-main">
+            <span class="rc-row-title">ಸುಧಾ · ವಾರ್ಷಿಕ ಚಂದಾ</span>
+            <span class="rc-row-meta">ಸೆಪ್ಟೆಂಬರ್ 1, 2026 · UPI</span>
+          </span>
+          <span class="rc-row-side">
+            <span class="rc-row-amt">₹599</span>
+            <span class="rc-row-go">ರಸೀದಿ →</span>
+          </span>
+        </a>
+        <a class="rc-row" href="../receipt/">
+          <span class="rc-row-main">
+            <span class="rc-row-title">ಮಯೂರ · ಒಂದು ಸಂಚಿಕೆ</span>
+            <span class="rc-row-meta">ಜುಲೈ 14, 2026 · UPI</span>
+          </span>
+          <span class="rc-row-side">
+            <span class="rc-row-amt">₹45</span>
+            <span class="rc-row-go">ರಸೀದಿ →</span>
+          </span>
+        </a>
+        <a class="rc-row" href="../receipt/">
+          <span class="rc-row-main">
+            <span class="rc-row-title">ಸುಧಾ · ಒಂದು ಸಂಚಿಕೆ</span>
+            <span class="rc-row-meta">ಜೂನ್ 12, 2026 · ಕಾರ್ಡ್</span>
+          </span>
+          <span class="rc-row-side">
+            <span class="rc-row-amt">₹25</span>
+            <span class="rc-row-go">ರಸೀದಿ →</span>
+          </span>
+        </a>
+      </div>
+      <p class="rc-note">ರಸೀದಿ SMS ಮೂಲಕವೂ ಕಳುಹಿಸಲಾಗಿದೆ. ಇಮೇಲ್ ಇಲ್ಲದಿರಬಹುದು.</p>
     </div>
-    <p class="rc-note">ರಸೀದಿ SMS ಮೂಲಕವೂ ಕಳುಹಿಸಲಾಗಿದೆ. ಇಮೇಲ್ ಇಲ್ಲದಿರಬಹುದು.</p>
+
+    <!-- Empty state (a signed-in reader who has not bought anything yet). -->
+    <div class="rc-empty">
+      <p>ಇನ್ನೂ ಯಾವುದೇ ಖರೀದಿ ಇಲ್ಲ.</p>
+      <a class="rc-empty-cta" href="../subscribe-sumy/">ಚಂದಾ ನೋಡಿ</a>
+    </div>
   </main>
 
   <footer class="foot">
@@ -135,7 +140,7 @@
       </nav>
     </div>
     <div class="foot-legal"><div class="foot-legal-in">
-      <span class="foot-copy">© ೨೦೨೬ ದ ಪ್ರಿಂಟರ್ಸ್ (ಮೈಸೂರು) ಪ್ರೈವೇಟ್ ಲಿಮಿಟೆಡ್</span>
+      <span class="foot-copy">© 2026 ದ ಪ್ರಿಂಟರ್ಸ್ (ಮೈಸೂರು) ಪ್ರೈವೇಟ್ ಲಿಮಿಟೆಡ್</span>
       <span class="foot-sisters"><a href="../home/">ಸುಧಾ</a> · <a href="#">ಮಯೂರ</a> · <a href="#">ಪ್ರಜಾವಾಣಿ</a> · <a class="foot-back" href="../../index.html">← All mocks</a></span>
     </div></div>
   </footer>
@@ -144,6 +149,10 @@
     function setPub(pub) {
       document.querySelectorAll('.mockbar [data-pub]').forEach((b) => b.classList.toggle('on', b.dataset.pub === pub));
       document.documentElement.setAttribute('data-pub', pub);
+    }
+    function setState(state) {
+      document.querySelectorAll('.mockbar [data-state]').forEach((b) => b.classList.toggle('on', b.dataset.state === state));
+      document.body.setAttribute('data-state', state);
     }
     function setTheme(mode) {
       document.querySelectorAll('.mockbar [data-theme]').forEach((b) => b.classList.toggle('on', b.dataset.theme === mode));

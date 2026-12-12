@@ -29,8 +29,19 @@
     <a href="../../README.md">README →</a>
   </div>
 
-  <!-- The emagazine landing (Home.tsx). The .mockfoot sits INSIDE the .home
-       scroll container so it scrolls into view at the bottom. -->
+  <!-- The emagazine landing. Production renders <div class="app">{utilBar}<Home/></div>
+       on the bare slug, so the shared dark util strip sits above the landing (desktop
+       only). The .mockfoot sits INSIDE the .home scroll container so it scrolls into
+       view at the bottom. -->
+  <div class="app">
+    <div class="util">
+      <span class="util-brand">ಸುಧಾ · ಇ-ಮ್ಯಾಗಜಿನ್</span>
+      <nav class="util-links" aria-label="ಇ-ಸೇವೆಗಳು">
+        <a href="../home/">ವೆಬ್ ಆವೃತ್ತಿ</a>
+        <a href="../library/">ಗ್ರಂಥಾಲಯ</a>
+        <a href="#">ಪ್ರವೇಶ</a>
+      </nav>
+    </div>
   <div class="home">
     <header class="home-top">
       <a class="home-back" href="../home/">← Web edition</a>
@@ -159,6 +170,7 @@
         <a class="mockfoot-back" href="../../index.html">← All mocks</a>
       </div>
     </footer>
+  </div>
   </div>
 
   <script>

@@ -1,18 +1,28 @@
 /* mock.js — MOCK-ONLY state switching for the sign-in drawer (D5).
-   Not production. The real drawer is the remote <tpml-auth> component, which
-   drives the identify→OTP flow, the methods surface (1.5.0 `methods=`), brand
-   skin and (host-driven) theme itself. */
+   Not production. The real drawer is the remote <tpml-auth> component (pinned
+   1.5.0), mounted by EmbeddedAuth; it drives the methods picker (1.5.0 `methods=`),
+   the identify→OTP flow, brand skin and (host-driven) theme itself. Google One Tap
+   here is a SIMULATED stand-in — the live path is GSI (OneTap.astro). */
 
+// data-step: identify (methods pick) | otp (code entry) | error (wrong-code retry)
 function setStep(step) {
   document.querySelectorAll('.mockbar [data-step]').forEach((b) =>
     b.classList.toggle('on', b.dataset.step === step));
   document.body.setAttribute('data-step', step);
 }
 
+// data-methods: full (email·mobile·WhatsApp·Google) | phone (mobile-OTP only)
 function setMethods(m) {
   document.querySelectorAll('.mockbar [data-methods]').forEach((b) =>
     b.classList.toggle('on', b.dataset.methods === m));
   document.body.setAttribute('data-methods', m);
+}
+
+// Simulated Google One Tap bubble — on | off (shown once per session in production)
+function setOneTap(state) {
+  document.querySelectorAll('.mockbar [data-onetap]').forEach((b) =>
+    b.classList.toggle('on', b.dataset.onetap === state));
+  document.body.setAttribute('data-onetap', state);
 }
 
 function setPub(which) {
@@ -22,7 +32,8 @@ function setPub(which) {
 }
 
 // Three-state theme toggle: system (no attribute) / forced light / forced dark.
-// Only the dimmed page behind themes — the component card ships light-only.
+// The drawer + component are HOST-THEMED (embedded-auth.css maps Shell tokens into
+// the component), so the whole drawer follows the toggle — not just the page behind.
 function setTheme(mode) {
   document.querySelectorAll('.mockbar [data-theme]').forEach((b) =>
     b.classList.toggle('on', b.dataset.theme === mode));

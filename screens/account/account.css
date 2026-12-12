@@ -1,20 +1,28 @@
-/* D1 — Account dashboard. Ported from web-edition [pub]/account.astro
-   (the 2-column Kannada dashboard) + the ReadingNow / SavedShelf / Devices
-   island CSS, flattened to static markup.
-   Shell chrome (masthead · footer · utility strip) comes from the shared
-   ../../chrome.css linked ahead of this file. */
+/* ============================================================================
+   account.css — D1 Account dashboard. FRESH port from the current production
+   web-edition source:
+     • pages/[pub]/account.astro      (<style is:global> — the 2-col dashboard)
+     • components/SavedShelf.tsx       (SavedShelf CSS — preview list + remove)
+     • components/ReadingNow.tsx       (rn-* — reuses account.astro classes)
+     • components/Devices.tsx          (dv-* compact summary + full list/evict)
+     • components/AccountPay.tsx       (mp-* / ck-* — the renew payment panel)
+   The island DOM is flattened to static markup; their CSS is ported VERBATIM so
+   the look matches 1:1. Audio/Translate reader features were REMOVED upstream and
+   are absent here. Shell chrome (masthead · footer · utility strip) comes from the
+   shared ../../chrome.css linked ahead of this file.
+   ============================================================================ */
 
 .acct { max-width: 940px; margin: 0 auto; padding: 28px 20px 48px; }
 .acct-h1 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4.4vw, 30px); color: var(--ink); margin: 0 0 20px; }
 
-/* done banner */
+/* ── done banner (?done=renew|addon) ───────────────────────────────────────── */
 .acct-done { display: flex; align-items: center; gap: 12px; margin: 0 0 20px; padding: 12px 16px; border-radius: 10px; background: color-mix(in srgb, #1a7f47 12%, var(--surface-2)); border: 1px solid color-mix(in srgb, #1a7f47 40%, transparent); }
 .acct-done .ad-ico { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #1a7f47; color: #fff; flex: none; }
 .acct-done .ad-body { display: flex; flex-direction: column; gap: 1px; font-family: var(--sans); }
 .acct-done .ad-body b { font-size: 14px; font-weight: 700; color: var(--ink); }
 .acct-done .ad-body span { font-size: 12.5px; color: var(--muted); }
 
-/* dashboard grid */
+/* ── Dashboard grid ─────────────────────────────────────────────────────────── */
 .dash { display: grid; grid-template-columns: 1.05fr .95fr; gap: 18px; align-items: start; }
 @media (max-width: 820px) { .dash { grid-template-columns: 1fr; gap: 14px; } }
 .dash-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
@@ -24,7 +32,7 @@
 .dc-all { background: none; border: 0; cursor: pointer; font-family: var(--sans); font-size: 12.5px; font-weight: 700; color: var(--accent); padding: 0; }
 .dc-all:hover { text-decoration: underline; }
 
-/* subscription panel (themed) */
+/* ── Subscription panel (themed) ────────────────────────────────────────────── */
 .sub-card { background: var(--panel); color: var(--panel-ink); border-radius: 14px; padding: 18px 20px; }
 .sub-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
 .sub-k { font-family: var(--sans); font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: color-mix(in srgb, var(--panel-ink) 55%, transparent); }
@@ -40,15 +48,16 @@
 .sub-until span { font-family: var(--sans); font-size: 12.5px; color: color-mix(in srgb, var(--panel-ink) 72%, transparent); }
 .sub-renew { font-family: var(--sans); font-size: 13px; font-weight: 700; color: var(--panel-ink); text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
 .sub-remind { font-family: var(--sans); font-size: 11.5px; line-height: 1.5; color: color-mix(in srgb, var(--panel-ink) 55%, transparent); margin: 12px 0 0; }
+/* Flat (no-sub) + lapsed variants reuse the panel but drop the bar. */
 .sub-card--flat, .sub-card--lapsed { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
 .sub-card--flat .sub-k, .sub-card--lapsed .sub-k { color: var(--muted); }
 .sub-card--flat .sub-t, .sub-card--lapsed .sub-t { color: var(--ink); }
 .sub-flatnote { font-family: var(--sans); font-size: 13px; line-height: 1.55; color: var(--body); margin: 8px 0 14px; }
 .sub-expired { font-family: var(--sans); font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--fill); flex: none; }
 .sub-until-flat { font-family: var(--sans); font-size: 12.5px; line-height: 1.5; color: var(--body); margin: 10px 0 14px; }
-.sub-cta { display: inline-block; font-family: var(--sans); font-size: 13.5px; font-weight: 700; color: var(--accent); }
+.sub-cta { display: inline-block; font-family: var(--sans); font-size: 13.5px; font-weight: 700; color: var(--accent); text-decoration: none; }
 
-/* issues bought */
+/* ── Issues bought ──────────────────────────────────────────────────────────── */
 .ib-list { display: flex; flex-direction: column; }
 .ib-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
 .ib-row:last-child { border-bottom: 0; }
@@ -57,29 +66,19 @@
 .ib-amt { font-family: var(--sans); font-size: 13.5px; color: var(--muted); white-space: nowrap; }
 .ib-note { font-family: var(--sans); font-size: 11.5px; color: var(--muted); margin: 10px 0 0; }
 
-/* sign-in & devices */
+/* ── Sign-in & devices ──────────────────────────────────────────────────────── */
 .si-methods { font-family: var(--sans); font-size: 14px; font-weight: 600; color: var(--ink); margin: 0; }
 .si-devices { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
 .dv-summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; background: none; border: 0; cursor: pointer; padding: 4px 0; font-family: var(--sans); font-size: 13.5px; font-weight: 600; color: var(--ink); text-align: left; }
 .dv-view { color: var(--accent); font-weight: 700; font-size: 12.5px; white-space: nowrap; }
 .dv-view:hover { text-decoration: underline; }
-.dv-note { font-family: var(--sans); font-size: 12.5px; color: var(--muted); margin: 2px 0; }
-.dv-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-.dv-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
-.dv-row:last-child { border-bottom: 0; }
-.dv-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.dv-dev { font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--ink); }
-.dv-here { font-weight: 700; color: #1E5C4A; }
-.dv-sub { font-family: var(--sans); font-size: 11.5px; color: var(--muted); }
-.dv-out { flex: none; min-height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-family: var(--sans); font-size: 12px; font-weight: 600; color: var(--accent); cursor: pointer; }
-.dv-out:hover { border-color: var(--accent); }
 
-/* receipts & privacy */
+/* ── Receipts & privacy ─────────────────────────────────────────────────────── */
 .rc-links { display: flex; flex-direction: column; gap: 2px; }
 .rc-link { font-family: var(--sans); font-size: 13.5px; font-weight: 600; color: var(--accent); padding: 7px 0; text-decoration: none; display: block; }
 .rc-link:hover { text-decoration: underline; }
 
-/* reading now */
+/* ── Reading now (ReadingNow island) ────────────────────────────────────────── */
 .rn-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 .rn-li { padding: 9px 0; border-bottom: 1px solid var(--line); }
 .rn-li:last-child { border-bottom: 0; }
@@ -91,7 +90,26 @@
 .rn-pct { flex: none; font-family: var(--sans); font-size: 12.5px; font-weight: 700; color: var(--accent); }
 .rn-pct.is-done { color: var(--muted); font-weight: 600; }
 
-/* saved shelf (preview list form) */
+/* ── Devices full list (expanded) ───────────────────────────────────────────── */
+.dv-note { font-family: var(--sans); font-size: 12.5px; color: var(--muted); margin: 2px 0; }
+.dv-err { color: #b3261e; }
+.dv-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.dv-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.dv-row:last-child { border-bottom: 0; }
+.dv-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.dv-dev { font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--ink); }
+.dv-here { font-weight: 700; color: #1E5C4A; }
+.dv-sub { font-family: var(--sans); font-size: 11.5px; color: var(--muted); }
+.dv-out { flex: none; min-height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-family: var(--sans); font-size: 12px; font-weight: 600; color: var(--accent); cursor: pointer; }
+.dv-out:hover:not(:disabled) { border-color: var(--accent); }
+.dv-out:disabled { opacity: .5; cursor: default; }
+.dv-others { align-self: flex-start; min-height: 38px; margin-top: 8px; padding: 0 14px; border: 1.5px solid var(--accent); border-radius: 999px; background: transparent; font-family: var(--sans); font-size: 12.5px; font-weight: 600; color: var(--accent); cursor: pointer; }
+.dv-others:hover:not(:disabled) { background: var(--fill); color: var(--on-fill); border-color: var(--fill); }
+.dv-others:disabled { opacity: .5; cursor: default; }
+
+/* ── Saved shelf (SavedShelf.tsx — preview list form) ───────────────────────── */
+.sv-empty { font-family: var(--sans); font-size: 13px; color: var(--muted); line-height: 1.6; margin: 0; }
+.sv-empty-ico { display: inline-flex; vertical-align: -1px; color: var(--accent); }
 .sv-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 .sv-li { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .sv-li:last-child { border-bottom: 0; }
@@ -99,20 +117,55 @@
 .sv-thumb { display: block; border-radius: 8px; overflow: hidden; background: var(--surface-2); border: 1px solid var(--line); }
 .sv-thumb-sm { flex: none; width: 54px; aspect-ratio: 3 / 4; border-radius: 6px; }
 .sv-thumb-img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.sv-thumb-ph { display: grid; place-items: center; width: 100%; height: 100%; color: color-mix(in srgb, var(--muted) 55%, transparent); font-size: 18px; }
 .sv-li-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .sv-li-hl { font-family: var(--serif); font-weight: 600; font-size: 14.5px; line-height: 1.34; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .sv-li-link:hover .sv-li-hl { color: var(--accent); }
 .sv-card-meta { font-family: var(--sans); font-size: 11.5px; color: var(--muted); }
+.sv-x { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); cursor: pointer; }
+.sv-x:hover { border-color: var(--fill); color: var(--fill); }
 
-/* greyed id-foot */
-.idfoot { max-width: 940px; margin: 24px auto 0; padding: 14px 22px 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; }
+/* ── Renew payment (AccountPay island) ──────────────────────────────────────── */
+.mp-cta { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; border: 0; border-radius: 8px; font-family: var(--sans); font-size: 15px; font-weight: 700; cursor: pointer; background: var(--fill); color: var(--on-fill); }
+.mp-solid { background: var(--fill); color: var(--on-fill); }
+.mp-soft { background: var(--o-fill, var(--accent-soft)); color: #fff; }
+.mp-cta:hover { filter: brightness(1.06); }
+.mp-cta:disabled { opacity: .45; cursor: not-allowed; filter: none; }
+.mp-review { display: flex; flex-direction: column; gap: 0; }
+.mp-cancel { margin-top: 10px; background: none; border: 0; color: var(--muted); font-family: var(--sans); font-size: 13px; font-weight: 600; cursor: pointer; padding: 8px 4px; align-self: center; }
+.mp-failed { display: flex; flex-direction: column; gap: 4px; text-align: center; }
+.mp-failed-h { font-family: var(--sans); font-size: 15px; font-weight: 700; color: var(--ink); margin: 0; }
+.mp-failed-sub { font-family: var(--sans); font-size: 12.5px; color: #b3261e; margin: 0; }
+.mp-failed-note { font-family: var(--sans); font-size: 12px; color: var(--muted); margin: 0 0 12px; }
+.ck-promo { display: flex; align-items: center; gap: 9px; min-height: 46px; padding: 0 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.ck-promo > svg { flex: none; color: var(--accent); }
+.ck-promo-in { flex: 1; min-width: 0; min-height: 44px; border: 0; outline: none; background: transparent; font-family: var(--sans); font-size: 13.5px; color: var(--ink); }
+.ck-promo-apply { flex: none; min-height: 44px; padding: 0 6px; border: 0; background: none; font-family: var(--sans); font-size: 12.5px; font-weight: 700; color: var(--accent); cursor: pointer; white-space: nowrap; }
+.ck-promo-apply:disabled { opacity: .5; cursor: default; }
+.ck-promo-ok { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 0 8px 0 13px; background: #EAF3EE; border: 1px solid #CBE3D5; border-radius: 8px; }
+.ck-promo-ok > span { font-family: var(--sans); font-size: 12.5px; font-weight: 600; color: #1E5C4A; }
+.ck-promo-x { flex: none; min-width: 44px; min-height: 44px; border: 0; background: none; color: #1E5C4A; font-size: 13px; font-weight: 700; cursor: pointer; }
+.ck-promo-err { font-family: var(--sans); font-size: 12px; font-weight: 600; color: #b3261e; margin: 8px 2px 0; }
+.ck-breakdown { display: flex; flex-direction: column; gap: 6px; margin-top: 16px; }
+.ck-bd-row { display: flex; align-items: baseline; justify-content: space-between; font-family: var(--sans); font-size: 13px; color: var(--muted); }
+.ck-bd-disc { color: #1E5C4A; font-weight: 600; }
+.ck-bd-rule { height: 1px; background: var(--line); margin: 4px 0; }
+.ck-bd-total { display: flex; align-items: baseline; justify-content: space-between; }
+.ck-bd-total span { font-family: var(--sans); font-size: 14px; font-weight: 600; color: var(--ink); }
+.ck-bd-total b { font-family: var(--display); font-weight: 700; font-size: 24px; color: var(--accent); }
+.mp-review .mp-cta { margin-top: 16px; width: 100%; align-self: stretch; border-radius: 8px; padding: 0; }
+@keyframes ck-rot { to { transform: rotate(360deg); } }
+.ck-err { font-family: var(--sans); font-size: 12.5px; color: #b3261e; background: #fdecea; border: 1px solid #f5c6c2; border-radius: 8px; padding: 8px 12px; margin: 8px 0 0; }
+
+/* ── Greyed id-foot ─────────────────────────────────────────────────────────── */
+.idfoot { margin: 24px 2px 0; padding-top: 14px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; }
 .idf-item { display: flex; align-items: baseline; gap: 7px; min-width: 0; }
 .idf-k { font-family: var(--sans); font-size: 10.5px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: color-mix(in srgb, var(--muted) 75%, transparent); }
 .idf-v { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 11px; color: var(--muted); opacity: .7; word-break: break-all; }
-.idf-out { margin-left: auto; font-family: var(--sans); font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.idf-out { margin-left: auto; font-family: var(--sans); font-size: 12.5px; font-weight: 600; color: var(--muted); text-decoration: none; }
 .idf-out:hover { color: var(--accent); }
 
-/* guest card */
+/* ── Guest card ─────────────────────────────────────────────────────────────── */
 .acct-card { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin-bottom: 14px; }
 .acct-guest { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; max-width: 460px; }
 .acct-guest p { font-family: var(--sans); font-size: 14px; color: var(--body); margin: 0; line-height: 1.55; }
@@ -122,12 +175,28 @@
 .acct-hr { align-self: stretch; height: 1px; background: var(--line); }
 .acct-free { font-family: var(--sans); font-size: 13.5px; font-weight: 600; color: var(--accent); text-decoration: none; }
 
-/* ── mock state visibility — body[data-reader] drives which layout shows ───── */
-.only-sub, .only-lapsed, .only-free, .only-guest { display: none; }
-body[data-reader="sub"]   .only-sub   { display: block; }
+/* ============================================================================
+   MOCK-ONLY state plumbing (not production). body[data-reader] drives which
+   subscription shape + guest/signed layout shows; small toggles stand in for the
+   Devices "ನೋಡಿ" expand and the SavedShelf "ಎಲ್ಲಾ N →" expand.
+   ============================================================================ */
+.only-sub, .only-lapsed, .only-free { display: none; }
+body[data-reader="sub"]    .only-sub    { display: block; }
 body[data-reader="lapsed"] .only-lapsed { display: block; }
-body[data-reader="free"]  .only-free  { display: block; }
-body[data-reader="guest"] .only-guest { display: block; }
-/* the signed-in dashboard body hides entirely for a guest */
-body[data-reader="guest"] .acct-signed { display: none; }
+body[data-reader="free"]   .only-free   { display: block; }
+/* the signed-in dashboard hides entirely for a guest; the guest card hides otherwise */
+body[data-reader="guest"] .acct-signed   { display: none; }
 body:not([data-reader="guest"]) .acct-guestwrap { display: none; }
+/* the done banner is a flex row — keep it flex when its only-sub rule reveals it */
+body[data-reader="sub"] .acct-done.only-sub { display: flex; }
+
+/* Devices: compact summary ↔ full actionable list */
+.si-devices .dv-expanded { display: none; }
+.si-devices.open .dv-compact { display: none; }
+.si-devices.open .dv-expanded { display: block; }
+
+/* Saved: 3-item preview ↔ whole list (extra rows + per-item remove) */
+.sv-li.sv-extra { display: none; }
+#saved.saved-open .sv-li.sv-extra { display: flex; }
+.sv-x { display: none; }
+#saved.saved-open .sv-x { display: grid; }

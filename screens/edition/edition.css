@@ -123,6 +123,33 @@
 .freebadge--free { background: var(--gold); color: var(--ink); }
 .freebadge--locked { background: transparent; color: var(--muted); padding: 0 2px; }
 
+/* ── Resume reading strip (ContinueReading.tsx) ─────────────────────────────
+   Audit #9 "continue where you left off". A per-device island in production
+   (self-styled, since its DOM is built at runtime); rendered above the contents
+   when this device has an unfinished read for this title. Ported verbatim. */
+.cont-read { display: flex; align-items: center; gap: 16px; margin: 0 0 34px; padding: 14px 18px; background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--line)); border-radius: 12px; text-decoration: none; }
+.cont-read:hover { border-color: var(--accent); }
+.cont-read-ico { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--fill); color: var(--on-fill); display: flex; align-items: center; justify-content: center; }
+.cont-read-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.cont-read-kicker { font-family: var(--sans); font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--accent); }
+.cont-read-hl { font-family: var(--serif); font-weight: 600; font-size: 16px; line-height: 1.35; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cont-read-bar { height: 5px; border-radius: 3px; background: color-mix(in srgb, var(--accent) 16%, transparent); overflow: hidden; max-width: 280px; }
+.cont-read-bar i { display: block; height: 100%; background: var(--gold); }
+.cont-read-cta { flex: none; display: inline-flex; align-items: center; gap: 5px; font-family: var(--sans); font-size: 13.5px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+@media (max-width: 560px) { .cont-read-cta span { display: none; } }
+
+/* ── Read / unread + resume on the index rows (audit #9) ────────────────────
+   Per-device progress affordance from index.astro: a "N ಓದಿದ್ದೀರಿ" meta chip,
+   finished rows dimmed with a gold tick, and the in-progress row flagged with an
+   accent "ಮುಂದುವರಿಸಿ →" pill + a left accent edge. Mock-static here. */
+.ed-cm-read { font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 600; }
+.tocr-mark { flex: none; align-self: center; font-family: var(--sans); font-size: 11.5px; font-weight: 700; line-height: 1; white-space: nowrap; }
+.tocr--read { opacity: .62; }
+.tocr--read:hover { opacity: 1; }
+.tocr--read .tocr-mark { color: var(--gold); font-size: 14px; }
+.tocr--resume { background: color-mix(in srgb, var(--accent-soft) 60%, transparent); border-radius: 4px; box-shadow: inset 2px 0 0 var(--accent); padding-left: 6px; }
+.tocr--resume .tocr-mark { color: var(--accent); }
+
 /* ── MOCK-ONLY reader-state switch (stands in for canReadIssue) ─────────────
    Guest sees the buy block beside the cover and the ಉಚಿತ/ಚಂದಾದಾರರಿಗೆ row badges;
    a subscriber sees the "ನೀವು ಚಂದಾದಾರರು" access chip and no row badges. */

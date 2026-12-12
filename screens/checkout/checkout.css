@@ -149,13 +149,16 @@ body[data-account="guest"]  .step--signin { display: flex; }
 /* On the sign-in step the only exit is the plan's ಬದಲಿಸಿ (11d.7). */
 body[data-account="guest"] .ck-plans { display: none; }
 
-/* Per-plan value spans (price / name) — show only the active plan's. */
+/* Per-plan value spans (price / name) — show only the active plan's. pv-prem is
+   the Prajavani Premium (pvBundle) path: Sudha chrome, flat ₹999, no add-on. */
 .pv { display: none; }
 body[data-plan="su"]     .pv-su,
 body[data-plan="my"]     .pv-my,
-body[data-plan="bundle"] .pv-bundle { display: inline; }
+body[data-plan="bundle"] .pv-bundle,
+body[data-plan="pv"]     .pv-prem { display: inline; }
 
-/* Add-on row: Mayura for su & bundle, Sudha for my. */
+/* Add-on row: Mayura for su & bundle, Sudha for my. Never on Prajavani Premium
+   (both magazines already included at the flat price). */
 .ck-addon { display: none; }
 body[data-plan="su"]     .addon-my,
 body[data-plan="bundle"] .addon-my,

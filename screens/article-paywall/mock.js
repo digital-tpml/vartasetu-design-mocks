@@ -7,11 +7,15 @@ const STATES = {
   // pageOpen: the printed PAGE (48 > free-preview 5) opens only for a subscriber;
   // everyone else sees the locked "ಚಂದಾದಾರರಿಗೆ" scan tile / bar slot.
   // wallUp: a paywall card is on screen → the bottom bar slides out (12c/#3).
-  subscriber: { gated: false, lock: false, badge: false, show: ['pw-sub'],            endfree: false, pageOpen: true,  wallUp: false },
-  free:       { gated: false, lock: false, badge: true,  show: ['pw-free'],           endfree: true,  pageOpen: false, wallUp: false },
-  gated:      { gated: true,  lock: true,  badge: false, show: ['pw-wall-wrap'],      endfree: false, head: 'default', su3: true,  pageOpen: false, wallUp: true  },
-  metered:    { gated: true,  lock: true,  badge: false, show: ['pw-wall-wrap'],      endfree: false, head: 'metered', su3: false, pageOpen: false, wallUp: true  },
-  lapsed:     { gated: true,  lock: true,  badge: false, show: ['pw-lapsed'],         endfree: false, pageOpen: false, wallUp: true  },
+  // meter: the Audit #03 free-read counter bar at the top of the article. Production
+  // shows it on a GRANTED metered read; the wall below then applies to the NEXT
+  // article. Surfaced in the metered view so reviewers see both the counter and the
+  // spent-quota wall head in one place.
+  subscriber: { gated: false, lock: false, badge: false, show: ['pw-sub'],            endfree: false, pageOpen: true,  wallUp: false, meter: false },
+  free:       { gated: false, lock: false, badge: true,  show: ['pw-free'],           endfree: true,  pageOpen: false, wallUp: false, meter: false },
+  gated:      { gated: true,  lock: true,  badge: false, show: ['pw-wall-wrap'],      endfree: false, head: 'default', su3: true,  pageOpen: false, wallUp: true,  meter: false },
+  metered:    { gated: true,  lock: true,  badge: false, show: ['pw-wall-wrap'],      endfree: false, head: 'metered', su3: false, pageOpen: false, wallUp: true,  meter: true  },
+  lapsed:     { gated: true,  lock: true,  badge: false, show: ['pw-lapsed'],         endfree: false, pageOpen: false, wallUp: true,  meter: false },
 };
 
 const PW_BLOCKS = ['pw-sub', 'pw-free', 'pw-wall-wrap', 'pw-lapsed'];
@@ -39,6 +43,10 @@ function setState(name) {
 
   // End-of-free banner (free reader only).
   document.getElementById('pw-endfree').hidden = !s.endfree;
+
+  // Audit #03 free-read meter bar (metered state only).
+  const meter = document.getElementById('art-meter');
+  if (meter) meter.hidden = !s.meter;
 
   // Printed-page image-view (scan rail desktop + bottom bar mobile):
   //   • scan tile / bar slot → locked unless the reader is entitled to the page.

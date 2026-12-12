@@ -12,12 +12,17 @@
   <link rel="stylesheet" href="tag.css" />
   <link rel="stylesheet" href="../../mock.css" />
 </head>
-<body>
+<body data-reader="guest">
 
   <!-- MOCK STATE SWITCHER — not production chrome. Delete on port. -->
   <div class="mockbar" role="toolbar" aria-label="Mock state switcher">
     <strong>Tag hub · ತಂತ್ರಜ್ಞಾನ</strong>
     <span class="mockbar-tag">mock</span>
+    <span class="mockbar-group">
+      <span class="lbl">Reader:</span>
+      <button data-reader="guest" class="on" onclick="setReader('guest')">Guest</button>
+      <button data-reader="sub" onclick="setReader('sub')">Subscriber</button>
+    </span>
     <span class="mockbar-group">
       <span class="lbl">Theme:</span>
       <button data-theme="system" class="on" onclick="setTheme('system')">System</button>
@@ -36,7 +41,8 @@
       <a href="../library/">ಗ್ರಂಥಾಲಯ</a>
       <a href="../search/">ಹುಡುಕಿ</a>
       <a href="../tags/">ವಿಷಯಗಳು</a>
-      <a href="#">ಪ್ರವೇಶ</a>
+      <a class="only-guest" href="#">ಪ್ರವೇಶ</a>
+      <a class="only-sub" href="#">ನನ್ನ ಖಾತೆ</a>
     </nav>
   </div></div>
 
@@ -47,10 +53,13 @@
         <img class="brand-logo brand-logo-dark" src="../edition/img/masthead-su-dark.png" alt="" aria-hidden="true" />
         <span class="brand-tag">ಕನ್ನಡದ ಸಾಪ್ತಾಹಿಕ</span>
       </a>
-      <a class="subscribe" href="../subscribe-sumy/">ಚಂದಾದಾರರಾಗಿ</a>
+      <a class="subscribe only-guest" href="../subscribe-sumy/">ಚಂದಾದಾರರಾಗಿ</a>
     </div>
+    <!-- Issue-first nav (navFor): a /tag/* hub is unpromoted (reachable one click
+         deep from ವಿಷಯಗಳು), so no bar item is active; the crumb carries place. -->
     <nav class="secnav" aria-label="ವಿಭಾಗಗಳು">
       <a class="secnav-link" href="../home/">ಮುಖಪುಟ</a>
+      <a class="secnav-link" href="../edition/">ಈ ಸಂಚಿಕೆ</a>
       <a class="secnav-link" href="../library/">ಗ್ರಂಥಾಲಯ</a>
       <a class="secnav-link" href="../authors/">ಲೇಖಕರು</a>
     </nav>
@@ -317,12 +326,16 @@
       </nav>
     </div>
     <div class="foot-legal"><div class="foot-legal-in">
-      <span class="foot-copy">© ೨೦೨೬ ದ ಪ್ರಿಂಟರ್ಸ್ (ಮೈಸೂರು) ಪ್ರೈವೇಟ್ ಲಿಮಿಟೆಡ್</span>
+      <span class="foot-copy">© 2026 ದ ಪ್ರಿಂಟರ್ಸ್ (ಮೈಸೂರು) ಪ್ರೈವೇಟ್ ಲಿಮಿಟೆಡ್</span>
       <span class="foot-sisters"><a href="../home/">ಸುಧಾ</a> · <a href="#">ಮಯೂರ</a> · <a href="#">ಪ್ರಜಾವಾಣಿ</a> · <a class="foot-back" href="../../index.html">← All mocks</a></span>
     </div></div>
   </footer>
 
   <script>
+    function setReader(which) {
+      document.querySelectorAll('.mockbar [data-reader]').forEach((b) => b.classList.toggle('on', b.dataset.reader === which));
+      document.body.setAttribute('data-reader', which);
+    }
     function setTheme(mode) {
       document.querySelectorAll('.mockbar [data-theme]').forEach((b) => b.classList.toggle('on', b.dataset.theme === mode));
       const root = document.documentElement;

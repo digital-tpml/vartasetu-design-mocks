@@ -81,6 +81,24 @@
 
     <article class="art">
 
+      <!-- Audit #03 — free-read meter bar. Production shows this at the top of the
+           article ONLY on a METERED granted read (a signed-in non-subscriber reading
+           within this issue's free quota); the countdown makes the allowance visible
+           so the next article's wall isn't a surprise. The state switcher reveals it
+           in the "metered" view (where the wall below then names the spent quota). -->
+      <aside class="art-meter" id="art-meter" data-last="1" aria-label="ಉಚಿತ ಓದುಗಳ ಲೆಕ್ಕ" hidden>
+        <span class="art-meter-txt">ಈ ಸಂಚಿಕೆಯ <b>ಕೊನೆಯ</b> ಉಚಿತ ಲೇಖನ</span>
+        <span class="art-meter-track" aria-hidden="true"><i style="width:100%"></i></span>
+        <a class="art-meter-cta" href="#">ಅನಿಯಮಿತ ಓದಲು ಚಂದಾದಾರರಾಗಿ →</a>
+      </aside>
+
+      <!-- §4.4 earlier-in-issue back-link — the continuous chain runs forward only,
+           so a reader who landed mid-issue gets one quiet way back to the contents. -->
+      <a class="reader-back" href="#">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        ಈ ಸಂಚಿಕೆಯಲ್ಲಿ ಹಿಂದಿನ ಲೇಖನಗಳು
+      </a>
+
       <!-- Cream headline panel: eyebrow + H1 + byline tab (Article Review 7c). -->
       <header class="art-head">
         <div class="su-headpanel">
@@ -170,6 +188,13 @@
               <span class="pw-h">ಈ ಲೇಖನ ಚಂದಾದಾರರಿಗೆ</span>
               <p class="pw-sub-line">ಈ ಸಂಚಿಕೆಯ ನಿಮ್ಮ ೩ ಉಚಿತ ಓದು ಮುಗಿದಿದೆ. ಪೂರ್ಣ ಸಂಚಿಕೆ ಚಂದಾದಾರರಿಗೆ.</p>
             </div>
+            <!-- cross-sell: the reader subscribes to the OTHER title (holdsOther) —
+                 lead with that, and the offer/CTA below read "ಸುಧಾ ಸೇರಿಸಿ". Documentary
+                 variant from Paywall.tsx; not wired to the mockbar's five reader states. -->
+            <div id="pw-head-crosssell" hidden>
+              <span class="pw-h">ನೀವು ಮಯೂರ ಚಂದಾದಾರರು</span>
+              <p class="pw-sub-line">ಸುಧಾ ಸಹ ಸೇರಿಸಿ — ಒಂದೇ ಖಾತೆ, ಒಂದೇ ಅವಧಿ, ಪೂರ್ಣ ಪ್ರವೇಶ.</p>
+            </div>
           </div>
 
           <div class="pw-offer">
@@ -190,9 +215,10 @@
             <a class="pw-single-link" href="#">ಅಥವಾ ಈ ಸಂಚಿಕೆ ಮಾತ್ರ ₹25</a>
           </div>
 
-          <!-- PV Premium sign-in (gold-and-Nandi row). -->
+          <!-- §3.2 [New] PV Premium sign-in (gold-and-Nandi row). The gold circle is
+               .pw-pv-nandi (a placeholder for the Prajavani Nandi mark) inside .pw-pv-mark. -->
           <div class="pw-pv">
-            <span class="pw-pv-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 7.7l5.4-.8z"/></svg></span>
+            <span class="pw-pv-mark"><span class="pw-pv-nandi" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 8.7l5.4-.8z"/></svg></span></span>
             <span class="pw-pv-body">
               <span class="pw-pv-t1">ಪ್ರಜಾವಾಣಿ ಪ್ರೀಮಿಯಂ ಸದಸ್ಯರೇ?</span>
               <span class="pw-pv-t2">ಸುಧಾ ನಿಮ್ಮ ಚಂದಾದಲ್ಲಿ ಸೇರಿದೆ. ಮತ್ತೆ ಪಾವತಿಸಬೇಕಿಲ್ಲ.</span>
@@ -305,7 +331,7 @@
     <aside class="pw-endfree" id="pw-endfree" aria-label="ಚಂದಾದಾರರಾಗಿ" hidden>
       <div class="pw-endfree-banner">
         <div class="pw-endfree-txt">
-          <span class="pw-endfree-h">ಇಷ್ಟವಾಯಿತೇ? ಈ ಸಂಚಿಕೆಯಲ್ಲಿ ಇನ್ನೂ 14 ಲೇಖನಗಳಿವೆ</span>
+          <span class="pw-endfree-h">ಇಷ್ಟವಾಯಿತೇ? ಈ ಸಂಚಿಕೆಯಲ್ಲಿ ಇನ್ನೂ 32 ಲೇಖನಗಳಿವೆ</span>
           <span class="pw-endfree-sub">ವರ್ಷಕ್ಕೆ ₹599 · ಸಂಚಿಕೆಗೆ ಕೇವಲ ₹11.5</span>
         </div>
         <div class="pw-endfree-cta">
@@ -314,6 +340,145 @@
         </div>
       </div>
     </aside>
+
+    <!-- ===================================================================== -->
+    <!-- §4.4 CONTINUOUS-SCROLL END-CAPS (InfiniteReader stream).               -->
+    <!-- Production appends the next stories here as the reader scrolls; each    -->
+    <!-- gated teaser carries the slim bar (AppendedWall .pw-mini), and after    -->
+    <!-- every 2–3 teasers the slim bar is swapped for the FULL priced card      -->
+    <!-- (.pw-wall.pw-wall--appended). When the chain is exhausted the           -->
+    <!-- end-of-issue card (EndOfIssueCard .pw-endissue) is revealed. Shown      -->
+    <!-- statically here so the product team can review the whole chain.         -->
+    <!-- ===================================================================== -->
+    <div id="reader-stream">
+
+      <!-- appended gated story #1 → slim bar -->
+      <div class="reader-divider"><span>ಮುಂದಿನ ಲೇಖನ</span></div>
+      <article class="art">
+        <header class="art-head">
+          <div class="su-headpanel">
+            <span class="eyebrow-row"><span class="eyebrow">ಲೇಖನಗಳು</span></span>
+            <h1 class="art-hl">ದಾಟಲು ಕರೆಯುವ ಹಂಪ್ಟಾ ಪಾಸ್‌</h1>
+            <span class="art-byline">
+              <span class="art-byline-name">ಎಸ್‌. ನಟರಾಜ ಬೂದಾಳು</span>
+              <span class="art-byline-meta">ಡಿಸೆಂಬರ್ 10, 2026 · 5 ನಿಮಿಷ</span>
+              <span class="art-byline-lock">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>
+                ಚಂದಾದಾರರಿಗೆ
+              </span>
+            </span>
+          </div>
+        </header>
+        <div class="article-body gated">
+          <p>ಹಿಮಾಚಲ ಪ್ರದೇಶದ ಕುಲ್ಲು ಕಣಿವೆಯಿಂದ ಲಾಹೌಲ್‌ ಕಣಿವೆಗೆ ದಾಟಿಸುವ ಹಂಪ್ಟಾ ಪಾಸ್‌ ಚಾರಣಿಗರ ನೆಚ್ಚಿನ ಹಾದಿ.</p>
+        </div>
+        <div class="pw-frag" data-gated="1">
+          <div class="pw-mini" data-slim>
+            <div class="pw-mini-txt">
+              <span class="pw-mini-h">ಪೂರ್ಣ ಲೇಖನ ಚಂದಾದಾರರಿಗೆ</span>
+              <span class="pw-mini-sub">ಈ ಸಂಚಿಕೆಯ ಎಲ್ಲಾ ಲೇಖನಗಳು ಮತ್ತು ಇ-ಮ್ಯಾಗಜಿನ್</span>
+            </div>
+            <a class="pw-mini-cta" href="#">ಚಂದಾದಾರರಾಗಿ</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- appended gated story #2 → slim bar -->
+      <div class="reader-divider"><span>ಮುಂದಿನ ಲೇಖನ</span></div>
+      <article class="art">
+        <header class="art-head">
+          <div class="su-headpanel">
+            <span class="eyebrow-row"><span class="eyebrow">ಸಮಾಜ</span></span>
+            <h1 class="art-hl">ಸಮತೆ ಸಾರುವ ಮದುವೆ</h1>
+            <span class="art-byline">
+              <span class="art-byline-name">ಶಶಿಕುಮಾರ್ ಸಿ.</span>
+              <span class="art-byline-meta">ಡಿಸೆಂಬರ್ 10, 2026 · 5 ನಿಮಿಷ</span>
+              <span class="art-byline-lock">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>
+                ಚಂದಾದಾರರಿಗೆ
+              </span>
+            </span>
+          </div>
+        </header>
+        <div class="article-body gated">
+          <p>ವರದಕ್ಷಿಣೆ, ಆಡಂಬರವಿಲ್ಲದ ಸರಳ ಮದುವೆಗಳತ್ತ ಹೊರಳುತ್ತಿರುವ ಯುವ ಜೋಡಿಗಳ ಕಥನ.</p>
+        </div>
+        <div class="pw-frag" data-gated="1">
+          <div class="pw-mini" data-slim>
+            <div class="pw-mini-txt">
+              <span class="pw-mini-h">ಪೂರ್ಣ ಲೇಖನ ಚಂದಾದಾರರಿಗೆ</span>
+              <span class="pw-mini-sub">ಈ ಸಂಚಿಕೆಯ ಎಲ್ಲಾ ಲೇಖನಗಳು ಮತ್ತು ಇ-ಮ್ಯಾಗಜಿನ್</span>
+            </div>
+            <a class="pw-mini-cta" href="#">ಚಂದಾದಾರರಾಗಿ</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- appended gated story #3 → the FULL priced card (every 2–3 teasers) -->
+      <div class="reader-divider"><span>ಮುಂದಿನ ಲೇಖನ</span></div>
+      <article class="art">
+        <header class="art-head">
+          <div class="su-headpanel">
+            <span class="eyebrow-row"><span class="eyebrow">ಲೇಖನಗಳು</span></span>
+            <h1 class="art-hl">ಆಟದೊಳಗಿನ ಕಲಾ ಜಗತ್ತು ‘ಗಂಜೀಫಾ’</h1>
+            <span class="art-byline">
+              <span class="art-byline-name">ಶಿವಪ್ರಸಾದ್‌ ರೈ</span>
+              <span class="art-byline-meta">ಡಿಸೆಂಬರ್ 10, 2026 · 4 ನಿಮಿಷ</span>
+              <span class="art-byline-lock">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>
+                ಚಂದಾದಾರರಿಗೆ
+              </span>
+            </span>
+          </div>
+        </header>
+        <div class="article-body gated">
+          <p>ಕೈಯಲ್ಲೇ ಬಿಡಿಸಿದ ವೃತ್ತಾಕಾರದ ಆಟದ ಎಲೆಗಳು — ಗಂಜೀಫಾ ಕಲೆಯ ಹಿಂದಿನ ತಾಳ್ಮೆಯ ಕಥೆ.</p>
+        </div>
+        <div class="pw-frag" data-gated="1">
+          <div class="pw-wall pw-wall--appended" data-full>
+            <div class="pw-lockrule" aria-hidden="true">
+              <span class="pw-lockrule-line"></span>
+              <span class="pw-lockrule-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>
+              <span class="pw-lockrule-line"></span>
+            </div>
+            <div class="pw-head">
+              <span class="pw-h">ಪೂರ್ಣ ಲೇಖನ ಚಂದಾದಾರರಿಗೆ</span>
+              <p class="pw-sub-line">ಈ ವಾರದ <a class="pw-free-inline" href="#">ಉಚಿತ ಲೇಖನ</a> ಬೇರೆ. ಈ ಸಂಚಿಕೆಯ ಉಳಿದ ಲೇಖನಗಳು ಚಂದಾದಾರರಿಗೆ.</p>
+            </div>
+            <div class="pw-offer">
+              <div class="pw-offer-top">
+                <span class="pw-offer-name">ಡಿಜಿಟಲ್ ಚಂದಾ · 1 ವರ್ಷ</span>
+                <span class="pw-offer-priceblock">
+                  <span class="pw-offer-price">₹599</span>
+                  <span class="pw-offer-per">ವಾರಕ್ಕೆ ಕೇವಲ ₹11.5</span>
+                </span>
+              </div>
+              <span class="pw-offer-note">ಒಂದು ಬಾರಿ ಪಾವತಿ · ಸ್ವಯಂ ನವೀಕರಣ ಇಲ್ಲ</span>
+              <div class="pw-bullets">
+                <span><i class="pw-ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></i>1965ರಿಂದ ಎಲ್ಲಾ ಸಂಚಿಕೆಗಳು</span>
+                <span><i class="pw-ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></i>ವೆಬ್ ಮತ್ತು ಇ-ಮ್ಯಾಗಜಿನ್ ಎರಡರಲ್ಲೂ</span>
+                <span><i class="pw-ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></i>ಗ್ರಂಥಾಲಯದ ಸಂಪೂರ್ಣ ಸಂಗ್ರಹ</span>
+              </div>
+              <a class="pw-cta" href="#">ಚಂದಾದಾರರಾಗಿ</a>
+              <a class="pw-single-link" href="#">ಅಥವಾ ಈ ಸಂಚಿಕೆ ಮಾತ್ರ ₹25</a>
+            </div>
+            <a class="pw-signin" href="#">ಈಗಾಗಲೇ ಚಂದಾದಾರರೇ? <b>ಪ್ರವೇಶಿಸಿ</b></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- end-of-issue card (EndOfIssueCard) — the chain's deliberate full stop -->
+      <div class="pw-endissue">
+        <span class="pw-endissue-rule" aria-hidden="true"></span>
+        <span class="pw-endissue-h">ಈ ಸಂಚಿಕೆ ಮುಗಿಯಿತು</span>
+        <span class="pw-endissue-sub">ಮುಂದಿನ ವಾರದ ಸಂಚಿಕೆ · ಡಿಸೆಂಬರ್ 17, 2026</span>
+        <div class="pw-endissue-cta">
+          <a class="pw-endissue-btn" href="#">ಚಂದಾದಾರರಾಗಿ</a>
+          <a class="pw-endissue-link" href="#">ಗ್ರಂಥಾಲಯ ನೋಡಿ →</a>
+        </div>
+      </div>
+
+    </div>
 
   </div>
 

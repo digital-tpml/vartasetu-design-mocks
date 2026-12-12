@@ -9,6 +9,23 @@
    the themed .mockfoot (from mock.css) sits inside the .home scroll container.
    ============================================================================ */
 
+/* app = the global dark util strip (desktop) + the landing, which fills the rest
+   and scrolls. Production renders <div class="app">{utilBar}<Home/></div> on the
+   bare slug, so the landing carries the same shared top strip as the reader. */
+.app { height: 100%; display: flex; flex-direction: column; }
+.app > .home { flex: 1 1 auto; min-height: 0; }
+
+/* ── Global dark utility strip (shared with the reader + the web edition). The
+   util-bar grounds stay as production hardcodes (DESIGN-STANDARDS §7). Desktop
+   only — hidden on a phone, exactly as production hides it on touch. */
+.util { flex: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 7px 22px; font-family: var(--font); font-size: 12px; background: #2B1014; color: #EBD9AE; }
+:root[data-pub="my"] .util { background: #0A2C3C; color: #CFE6EF; }
+.util-brand { opacity: .8; letter-spacing: .04em; }
+.util-links { display: flex; gap: 20px; }
+.util-links a { color: inherit; font-weight: 600; opacity: .9; text-decoration: none; }
+.util-links a:hover { opacity: 1; }
+@media (max-width: 640px) { .util { display: none; } }
+
 /* ── Landing cover wall (bare slug) ─────────────────────── */
 .home { height: 100%; overflow-y: auto; background: var(--surround); color: var(--ink); -webkit-overflow-scrolling: touch; }
 .home-top {

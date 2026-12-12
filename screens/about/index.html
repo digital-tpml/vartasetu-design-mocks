@@ -42,11 +42,11 @@
       <a href="../library/">ಗ್ರಂಥಾಲಯ</a>
       <a href="../search/">ಹುಡುಕಿ</a>
       <a href="../tags/">ವಿಷಯಗಳು</a>
-      <a href="../account/">ನನ್ನ ಖಾತೆ</a>
+      <a href="#">ಪ್ರವೇಶ</a>
     </nav>
   </div></div>
 
-  <!-- Masthead -->
+  <!-- Masthead — brand row + global section nav (su/my cadence differs) -->
   <header class="bar">
     <div class="bar-top">
       <a class="brand" href="../home/" aria-label="ಮುಖಪುಟ">
@@ -58,16 +58,32 @@
       </a>
       <a class="subscribe" href="../subscribe-sumy/">ಚಂದಾದಾರರಾಗಿ</a>
     </div>
+    <!-- Sudha: issue-first nav (ends with ಲೇಖಕರು). Mayura: its 4 form sections. -->
+    <nav class="secnav secnav-su" aria-label="ವಿಭಾಗಗಳು">
+      <a class="secnav-link" href="../home/">ಮುಖಪುಟ</a>
+      <a class="secnav-link" href="#">ಈ ಸಂಚಿಕೆ</a>
+      <a class="secnav-link" href="../library/">ಗ್ರಂಥಾಲಯ</a>
+      <a class="secnav-link" href="../authors/">ಲೇಖಕರು</a>
+    </nav>
+    <nav class="secnav secnav-my" aria-label="ವಿಭಾಗಗಳು">
+      <a class="secnav-link" href="../home/">ಮುಖಪುಟ</a>
+      <a class="secnav-link" href="#">ಕಥೆ</a>
+      <a class="secnav-link" href="#">ಕವನ</a>
+      <a class="secnav-link" href="#">ಪ್ರಬಂಧ</a>
+      <a class="secnav-link" href="#">ವಿಮರ್ಶೆ</a>
+    </nav>
   </header>
 
   <main class="wrap">
-    <!-- ComingSoon card — production state for /[pub]/about -->
+    <!-- ComingSoon card — the production state for /[pub]/about
+         (web-edition ComingSoon.astro). Blurb = `${label} — ${since} ${tagline}.
+         ಈ ಪುಟ ಶೀಘ್ರದಲ್ಲೇ ಬರಲಿದೆ.` — Western digits (house rule / Article Review 7e). -->
     <section class="soon">
       <span class="soon-badge">ಶೀಘ್ರದಲ್ಲೇ · Coming soon</span>
       <h1 class="soon-title">ನಮ್ಮ ಬಗ್ಗೆ</h1>
       <p class="soon-blurb">
-        <span class="pv pv-su">Sudha — ೧೯೬೫ರಿಂದ ಕನ್ನಡದ ಸಾಪ್ತಾಹಿಕ. ಈ ಪುಟ ಶೀಘ್ರದಲ್ಲೇ ಬರಲಿದೆ.</span>
-        <span class="pv pv-my">Mayura — ೧೯೬೮ರಿಂದ ಕನ್ನಡದ ಸಾಹಿತ್ಯ ಮಾಸಿಕ. ಈ ಪುಟ ಶೀಘ್ರದಲ್ಲೇ ಬರಲಿದೆ.</span>
+        <span class="pv pv-su">Sudha — 1965ರಿಂದ ಕನ್ನಡದ ಸಾಪ್ತಾಹಿಕ. ಈ ಪುಟ ಶೀಘ್ರದಲ್ಲೇ ಬರಲಿದೆ.</span>
+        <span class="pv pv-my">Mayura — 1968ರಿಂದ ಕನ್ನಡದ ಸಾಹಿತ್ಯ ಮಾಸಿಕ. ಈ ಪುಟ ಶೀಘ್ರದಲ್ಲೇ ಬರಲಿದೆ.</span>
       </p>
       <a class="soon-back" href="../home/">← ಮುಖಪುಟಕ್ಕೆ</a>
     </section>
@@ -82,7 +98,7 @@
           <img class="foot-logo mh-my" src="img/logo-my.png" alt="ಮಯೂರ" />
         </a>
         <p class="foot-blurb">
-          <span class="pv pv-su">೧೯೬೫ರಿಂದ ಕನ್ನಡದ ಸಾಪ್ತಾಹಿಕ. ಕಥೆ, ವರದಿ, ಸಂದರ್ಶನ ಮತ್ತು ವಿಶ್ಲೇಷಣೆ.</span>
+          <span class="pv pv-su">1965ರಿಂದ ಕನ್ನಡದ ಸಾಪ್ತಾಹಿಕ. ಕಥೆ, ವರದಿ, ಸಂದರ್ಶನ ಮತ್ತು ವಿಶ್ಲೇಷಣೆ.</span>
           <span class="pv pv-my">ಕನ್ನಡದ ಸಾಹಿತ್ಯ ಮಾಸಿಕ. ಕಥೆ, ಕವನ, ಪ್ರಬಂಧ ಮತ್ತು ವಿಮರ್ಶೆ.</span>
         </p>
       </div>
@@ -96,7 +112,8 @@
         <h2 class="foot-h">ಸಂಪರ್ಕ</h2>
         <a class="foot-link" href="./">ನಮ್ಮ ಬಗ್ಗೆ</a>
         <a class="foot-link" href="../advertise/">ಜಾಹೀರಾತು</a>
-        <a class="foot-link" href="../privacy/">ಗೌಪ್ಯತೆ</a>
+        <a class="foot-link" href="#">ಗೌಪ್ಯತೆ</a>
+        <a class="foot-link" href="../privacy/">ಗೌಪ್ಯತೆ ಆಯ್ಕೆಗಳು</a>
       </nav>
       <nav class="foot-col" aria-label="ಸಹೋದರ ಪ್ರಕಟಣೆಗಳು">
         <h2 class="foot-h">ಸಹೋದರ ಪ್ರಕಟಣೆಗಳು</h2>
@@ -107,8 +124,10 @@
     </div>
     <div class="foot-legal">
       <div class="foot-legal-in">
-        <span class="foot-copy">© ೨೦೨೬ ದ ಪ್ರಿಂಟರ್ಸ್ (ಮೈಸೂರು) ಪ್ರೈವೇಟ್ ಲಿಮಿಟೆಡ್</span>
-        <a class="foot-back" href="../../index.html">← All mocks</a>
+        <span class="foot-copy">© 2026 ದ ಪ್ರಿಂಟರ್ಸ್ (ಮೈಸೂರು) ಪ್ರೈವೇಟ್ ಲಿಮಿಟೆಡ್</span>
+        <span class="foot-sisters">
+          <a href="../home/">ಸುಧಾ</a> · <a href="../home/">ಮಯೂರ</a> · <a href="#">ಪ್ರಜಾವಾಣಿ</a> · <a class="foot-back" href="../../index.html">← All mocks</a>
+        </span>
       </div>
     </div>
   </footer>

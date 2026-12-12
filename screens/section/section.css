@@ -119,8 +119,36 @@
 .sec-promo-cta { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px; background: var(--fill); color: var(--on-fill); font-family: var(--sans); font-size: 14px; font-weight: 600; white-space: nowrap; text-decoration: none; }
 .sec-promo-cta:hover { filter: brightness(1.08); }
 
+/* ── ಸಂಪಾದಕರ ಆಯ್ಕೆ — editor's-choice showcase (default 'auto' = three 16:10
+   cards). Ported from src/pages/[pub]/section/[key].astro. A featured card with
+   no photo gets the maroon date-fallback panel (not shown here — all three carry
+   art, the common case). ──────────────────────────────────────────────────── */
+.feat3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 20px; }
+@media (max-width: 720px) { .feat3 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .feat3 { grid-template-columns: 1fr; } }
+.fcard { display: flex; flex-direction: column; }
+.fcard-thumb { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 3px; background: var(--surface); margin-bottom: 10px; }
+.fcard-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
+.fcard:hover .fcard-thumb img { transform: scale(1.03); }
+.fcard-hl { font-family: var(--serif); font-weight: 600; font-size: 17px; line-height: 1.34; color: var(--ink); text-wrap: pretty; margin-bottom: 4px; }
+.fcard:hover .fcard-hl { color: var(--accent); }
+.fcard-meta { font-family: var(--sans); font-size: 12px; color: var(--muted); }
+
+/* FreeBadge (web-edition FreeBadge.astro) — gold "ಉಚಿತ" float on free art. */
+.freebadge { display: inline-flex; align-items: center; gap: 4px; height: 21px; padding: 0 9px; border-radius: 999px; font-family: var(--sans); font-size: 11.5px; font-weight: 700; letter-spacing: .02em; white-space: nowrap; background: var(--gold); color: var(--ink); }
+.freebadge--free { background: var(--gold); color: var(--ink); }
+.freebadge-float { position: absolute; top: 8px; left: 8px; z-index: 2; box-shadow: 0 1px 5px rgba(0,0,0,.28); }
+
 .sec-others { margin: 0 0 12px; }
-.su-section-head { font-family: var(--sans); font-size: 13px; font-weight: 700; color: var(--accent); }
+/* Section heading — left title + single gold rule (global .su-section-head,
+   from Shell.astro): 17px Anek maroon, .02em tracking so conjuncts stay tight. */
+.su-section-head { display: flex; align-items: center; gap: 16px; margin: 34px 0 15px; }
+.su-section-head > span { font-family: var(--display); font-weight: 700; font-size: 17px; line-height: 1; letter-spacing: .02em; color: var(--accent); white-space: nowrap; }
+.su-section-head::after { content: ''; flex: 1; height: 1px; background: var(--gold); }
+
+/* Mock reader-state convention (home parity): guest- vs subscriber-only chrome. */
+body[data-reader="sub"] .only-guest { display: none !important; }
+body[data-reader="guest"] .only-sub { display: none !important; }
 .sec-chips { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 12px; }
 .sec-chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 15px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2); font-family: var(--sans); font-size: 13.5px; color: var(--body); text-decoration: none; }
 .sec-chip:hover { border-color: var(--accent); color: var(--accent); }

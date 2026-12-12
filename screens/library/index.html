@@ -68,6 +68,13 @@
       <p class="arch-sub">Sudha — ಎಲ್ಲಾ ಸಂಚಿಕೆಗಳ ಸಂಗ್ರಹ · 21 ಸಂಚಿಕೆಗಳು</p>
     </header>
 
+    <!-- Archive search (audit #01) — a plain GET form → /su/search, above the
+         year filter; works without JS. Ported from issues.astro. -->
+    <form class="arch-search" method="get" action="../search/" role="search">
+      <input class="arch-search-in" type="search" name="q" placeholder="ಲೇಖನ, ಲೇಖಕ ಅಥವಾ ಸಂಚಿಕೆ ಹುಡುಕಿ…" aria-label="ಹುಡುಕಿ" autocomplete="off" />
+      <button class="arch-search-go" type="submit">ಹುಡುಕಿ</button>
+    </form>
+
     <div class="arch-filter" role="group" aria-label="ವರ್ಷದ ಪ್ರಕಾರ ಸೋಸಿ">
       <button class="arch-chip is-on" type="button" data-year="all" aria-pressed="true">ಎಲ್ಲಾ</button>
       <button class="arch-chip" type="button" data-year="2026" aria-pressed="false">2026</button>
@@ -176,7 +183,7 @@
     <div class="foot-main">
       <div class="foot-brand">
         <a class="foot-logo-link" href="../home/" aria-label="ಸುಧಾ"><img class="foot-logo" src="img/logo-su.png" alt="ಸುಧಾ" /></a>
-        <p class="foot-blurb">ಕನ್ನಡದ ಹೆಮ್ಮೆಯ ವಾರಪತ್ರಿಕೆ — ಸಾಹಿತ್ಯ, ಸಂಸ್ಕೃತಿ, ಸಮಾಜ ಮತ್ತು ಸಿನಿಮಾ, ಪ್ರತಿ ವಾರ.</p>
+        <p class="foot-blurb">1965ರಿಂದ ಕನ್ನಡದ ಸಾಪ್ತಾಹಿಕ. ಕಥೆ, ವರದಿ, ಸಂದರ್ಶನ ಮತ್ತು ವಿಶ್ಲೇಷಣೆ.</p>
       </div>
       <nav class="foot-col" aria-label="ಇ-ಮ್ಯಾಗಜಿನ್">
         <h2 class="foot-h">ಇ-ಮ್ಯಾಗಜಿನ್</h2>
@@ -186,9 +193,10 @@
       </nav>
       <nav class="foot-col" aria-label="ಸಂಪರ್ಕ">
         <h2 class="foot-h">ಸಂಪರ್ಕ</h2>
-        <a class="foot-link" href="#">ನಮ್ಮ ಬಗ್ಗೆ</a>
-        <a class="foot-link" href="#">ಜಾಹೀರಾತು</a>
+        <a class="foot-link" href="../about/">ನಮ್ಮ ಬಗ್ಗೆ</a>
+        <a class="foot-link" href="../advertise/">ಜಾಹೀರಾತು</a>
         <a class="foot-link" href="#">ಗೌಪ್ಯತೆ</a>
+        <a class="foot-link" href="../privacy/">ಗೌಪ್ಯತೆ ಆಯ್ಕೆಗಳು</a>
       </nav>
       <nav class="foot-col" aria-label="ಸಹೋದರ ಪ್ರಕಟಣೆಗಳು">
         <h2 class="foot-h">ಸಹೋದರ ಪ್ರಕಟಣೆಗಳು</h2>
@@ -198,7 +206,7 @@
       </nav>
     </div>
     <div class="foot-legal"><div class="foot-legal-in">
-      <span class="foot-copy">© ೨೦೨೬ ದ ಪ್ರಿಂಟರ್ಸ್ (ಮೈಸೂರು) ಪ್ರೈವೇಟ್ ಲಿಮಿಟೆಡ್</span>
+      <span class="foot-copy">© 2026 ದ ಪ್ರಿಂಟರ್ಸ್ (ಮೈಸೂರು) ಪ್ರೈವೇಟ್ ಲಿಮಿಟೆಡ್</span>
       <span class="foot-sisters"><a href="../home/">ಸುಧಾ</a> · <a href="#">ಮಯೂರ</a> · <a href="#">ಪ್ರಜಾವಾಣಿ</a> · <a class="foot-back" href="../../index.html">← All mocks</a></span>
     </div></div>
   </footer>

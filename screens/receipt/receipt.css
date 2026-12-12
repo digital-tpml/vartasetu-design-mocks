@@ -5,9 +5,17 @@
 
 .rd-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 16px; }
 .rd-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-.rd-title { font-family: var(--display); font-weight: 700; font-size: 18px; line-height: 1; }
+/* Production colours the masthead in the receipt's OWN title accent (inline
+   style={color:rAccent}); data-pub resolves that per brand here. */
+.rd-title { font-family: var(--display); font-weight: 700; font-size: 18px; line-height: 1; color: var(--accent); }
 .rd-ok { font-family: var(--sans); font-size: 11.5px; font-weight: 700; color: #1E6B3A; }
 .rd-hr { height: 1px; background: var(--line); }
+
+/* annual shows the term period (ಅವಧಿ); a single-issue receipt shows the issue
+   label (ಸಂಚಿಕೆ) instead — the mock's Title toggle also swaps the receipt kind. */
+.rd-only-su, .rd-only-my { display: none; }
+[data-pub="su"] .rd-only-su { display: flex; }
+[data-pub="my"] .rd-only-my { display: flex; }
 .rd-rows { display: flex; flex-direction: column; gap: 9px; }
 .rd-row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; font-family: var(--sans); font-size: 13.5px; }
 .rd-row span { color: var(--muted); flex: none; }

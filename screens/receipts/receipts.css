@@ -16,3 +16,13 @@
 .rc-row-go { font-family: var(--sans); font-size: 11.5px; font-weight: 600; color: var(--accent); }
 
 .rc-note { font-family: var(--sans); font-size: 12px; line-height: 1.6; color: var(--muted); margin: 14px 2px 0; }
+
+/* Empty state — a signed-in reader with no purchases yet (production rc-empty). */
+.rc-empty { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 28px 22px; text-align: center; }
+.rc-empty p { font-family: var(--sans); font-size: 14px; color: var(--body); margin: 0 0 16px; }
+.rc-empty-cta { display: inline-block; min-height: 44px; line-height: 44px; padding: 0 22px; border-radius: 8px; background: var(--fill); color: var(--on-fill); font-family: var(--sans); font-size: 14px; font-weight: 700; text-decoration: none; }
+
+/* ── MOCK-ONLY: History toggle swaps the list for the empty state. ────────── */
+.rc-empty { display: none; }
+body[data-state="empty"] .rc-full { display: none; }
+body[data-state="empty"] .rc-empty { display: block; }

@@ -3,70 +3,78 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Flipbook reader + paywall — mock</title>
+  <title>Flipbook reader + unified header + paywall — mock</title>
 
-  <!-- Kannada typefaces. The production CSS names these families exactly
-       ("Anek Kannada", "Noto Sans Kannada", "Noto Serif Kannada"); loading them
-       from Google Fonts here fills in the glyphs the self-hosted /fonts/*.woff2
-       would serve in the real app. "Prajavani Text" has no web equivalent and
-       falls back to Noto Serif Kannada, as the production stack already does. -->
+  <!-- Kannada typefaces. Production names these families exactly ("Anek Kannada",
+       "Noto Sans Kannada", "Noto Serif Kannada"); Google Fonts fills in the glyphs
+       the self-hosted /fonts/*.woff2 serve in the real app. "Prajavani Text" has
+       no web equivalent and falls back to Noto Serif Kannada, as production does. -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Kannada:wght@400;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Load order matters: TOKENS → BASE → SCREEN → MOCK. -->
-  <!-- 1) Shared design tokens (THE source of truth). Edit for any colour/type/
-          spacing change — it moves every screen at once. -->
+  <!-- Load order: TOKENS → BASE → SCREEN → MOCK. The screen CSS is a fresh port of
+       the shared unified-header stylesheet + emagazine/src/styles.css (tokens +
+       @font-face stripped; flipbook-only token names bridged to the canonical set). -->
   <link rel="stylesheet" href="../../tokens.css" />
-  <!-- 2) Shared primitives (reset, Kannada type rules, buttons). -->
   <link rel="stylesheet" href="../../base.css" />
-  <!-- 3) This screen's component styles (emagazine/src/styles.css minus its
-          tokens). Edit for look-and-feel of THIS screen's components. -->
   <link rel="stylesheet" href="flipbook-reader.css" />
-  <!-- 4) MOCK-only styling (height reset + the dev state switcher). Not production. -->
   <link rel="stylesheet" href="../../mock.css" />
 </head>
 <body>
 
   <!-- ===================================================================== -->
-  <!-- MOCK STATE SWITCHER — not production chrome. Lets the designer flip     -->
-  <!-- between the paywall states this one screen can show. Delete on port.    -->
+  <!-- MOCK STATE SWITCHER — not production chrome. Delete on port.          -->
   <!-- ===================================================================== -->
   <div class="mockbar" role="toolbar" aria-label="Mock state switcher">
-    <strong>Flipbook + Paywall</strong>
+    <strong>Flipbook reader · F1</strong>
     <span class="mockbar-tag">mock</span>
     <span class="mockbar-group">
+      <span class="lbl">Theme:</span>
+      <button data-theme="system" class="on" onclick="setTheme('system')">System</button>
+      <button data-theme="light" onclick="setTheme('light')">Light</button>
+      <button data-theme="dark" onclick="setTheme('dark')">Dark</button>
+    </span>
+    <span class="mockbar-group">
+      <span class="lbl">Viewport:</span>
+      <button data-vp="desktop" class="on" onclick="setVp('desktop')">Desktop</button>
+      <button data-vp="mobile" onclick="setVp('mobile')">Mobile</button>
+    </span>
+    <span class="mockbar-group">
       <span class="lbl">Page state:</span>
-      <button data-state="free" class="on">Free page (image)</button>
+      <button data-state="free" class="on">Free spread</button>
       <button data-state="subscriber">Subscriber wall</button>
-      <button data-state="register">Register (metered guest)</button>
+      <button data-state="register">Register (metered)</button>
       <button data-state="metering">Metering…</button>
     </span>
     <span class="mockbar-group">
-      <span class="lbl">Contents:</span>
-      <button data-toc="toggle">Toggle ಪರಿವಿಡಿ</button>
+      <span class="lbl">Overlays:</span>
+      <button data-toc="toggle">ಪರಿವಿಡಿ (contents)</button>
+      <button data-sheet="toggle">⋯ drawer (mobile)</button>
     </span>
     <span class="spacer"></span>
-    <a href="../../README.md">README / design contract →</a>
+    <a href="../flipbook-grid/">All-pages grid →</a>
+    <a href="../flipbook-zoom/">HD zoom →</a>
+    <a href="../../index.html">← All mocks</a>
   </div>
 
-  <div id="root">
+  <!-- #root carries the mock viewport switch (production uses isTouch in JS). -->
+  <div id="root" data-vp="desktop">
     <!-- .app mirrors the production reader root (class toggles live on it). -->
     <div class="app" id="app">
 
-      <!-- Dark utility strip (shared with the web edition + Home). -->
+      <!-- Global dark utility strip — the SAME top bar the web edition carries so
+           the magazine + web read as one product. Desktop only. -->
       <div class="util">
         <span class="util-brand">ಸುಧಾ · ಇ-ಮ್ಯಾಗಜಿನ್</span>
         <nav class="util-links" aria-label="ಇ-ಸೇವೆಗಳು">
           <a href="#">ವೆಬ್ ಆವೃತ್ತಿ</a>
           <a href="#">ಗ್ರಂಥಾಲಯ</a>
-      <a href="../search/">ಹುಡುಕಿ</a>
-      <a href="../tags/">ವಿಷಯಗಳು</a>
           <a href="#">ಪ್ರವೇಶ</a>
         </nav>
       </div>
 
-      <!-- Desktop toolbar. -->
+      <!-- ░░ DESKTOP toolbar (three zones) ░░ -->
       <header class="topbar">
         <div class="bar-left">
           <a class="back-link" href="#" title="ವೆಬ್ ಆವೃತ್ತಿ">
@@ -84,17 +92,17 @@
         </div>
 
         <a class="masthead" href="#" title="ಸುಧಾ ವೆಬ್ ಆವೃತ್ತಿ">
-          <span class="mast-title">ಸುಧಾ</span>
+          <img class="mast-logo" src="assets/masthead-su-dark.png" alt="ಸುಧಾ" />
           <span class="mast-date">ಡಿಸೆಂಬರ್ 10, 2026</span>
         </a>
 
         <div class="bar-right">
           <div class="seg" role="group" aria-label="ಓದುವ ಕ್ರಮ">
-            <button class="on" title="ಒಂದು ಪುಟ">
+            <button title="ಒಂದು ಪುಟ">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="3" width="12" height="18" rx="1.5"/></svg>
               <span class="ic-label">ಒಂದು</span>
             </button>
-            <button class="mode-spread" title="ಜೋಡಿ ಪುಟ">
+            <button class="mode-spread on" title="ಜೋಡಿ ಪುಟ">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="8" height="16" rx="1"/><rect x="13" y="4" width="8" height="16" rx="1"/></svg>
               <span class="ic-label">ಜೋಡಿ</span>
             </button>
@@ -108,22 +116,41 @@
             <button class="z-level" title="ಝೂಮ್ ಮರುಹೊಂದಿಸಿ">100%</button>
             <button title="ದೊಡ್ಡದು">+</button>
           </div>
-          <button class="icon-btn" title="ಎಲ್ಲಾ ಪುಟ">
+          <button class="icon-btn" title="ಎಲ್ಲಾ ಪುಟ" onclick="location.href='../flipbook-grid/'">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
             <span class="ic-label">ಎಲ್ಲಾ ಪುಟ</span>
           </button>
-          <button class="icon-btn btn-fullscreen" title="ಪೂರ್ಣ ಪರದೆ">
+          <button class="icon-btn btn-fullscreen" title="ಪೂರ್ಣ ಪರದೆ" aria-label="ಪೂರ್ಣ ಪರದೆ">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
           </button>
-          <button class="icon-btn btn-more-d" title="ಇನ್ನಷ್ಟು">
+          <button class="icon-btn btn-more-d" title="ಇನ್ನಷ್ಟು" aria-label="ಇನ್ನಷ್ಟು" data-sheet="toggle">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- ░░ MOBILE unified header (.mtop) — the SHARED /shared/magazine-header.css
+           header both the web edition and the flipbook now render: ← back · centred
+           logo · ಚಂದಾ pill (guest) + ⋯ overflow. Desktop-hidden by the mock viewport
+           harness; in production shown by isTouch. ░░ -->
+      <header class="mtop">
+        <a class="mtop-back" href="#" aria-label="ವೆಬ್ ಆವೃತ್ತಿ">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </a>
+        <a class="mtop-brand" href="#" aria-label="ಸುಧಾ ವೆಬ್ ಆವೃತ್ತಿ">
+          <img src="assets/masthead-su-dark.png" alt="ಸುಧಾ" />
+        </a>
+        <div class="mtop-right">
+          <a class="mtop-cta" href="#">ಚಂದಾ</a>
+          <button class="mtop-more" aria-label="ಇನ್ನಷ್ಟು" data-sheet="toggle">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
           </button>
         </div>
       </header>
 
       <div class="workspace">
-        <!-- Desktop contents panel (ಪರಿವಿಡಿ). Toggle with the toolbar button or the
-             mock switcher. Rows carry the ಉಚಿತ (free) pill or the lock glyph. -->
+        <!-- Desktop ಪರಿವಿಡಿ (Contents) side panel — real titles + jump pages, open by
+             default, collapsible. Rows carry the ಉಚಿತ (free) pill or the lock glyph. -->
         <aside class="emag-toc-panel" id="tocPanel" aria-label="ಪರಿವಿಡಿ" hidden>
           <div class="emag-toc-head">
             <span>ಪರಿವಿಡಿ</span>
@@ -132,33 +159,27 @@
             </button>
           </div>
           <div class="emag-toc-list">
-            <button class="emag-contents-row emag-toc-row">
-              <span class="ecr-section">ಲೇಖನಗಳು</span>
-              <span class="ecr-title">ಗಾರ್ಡನಿಂಗ್ ಜಗತ್ತಿನಲ್ಲಿ ಅಗೇವ್</span>
-              <span class="ecr-lock" aria-label="ಚಂದಾದಾರರಿಗೆ"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
-              <span class="ecr-page" translate="no">೪</span>
-            </button>
-            <button class="emag-contents-row emag-toc-row">
-              <span class="ecr-section">ಲೇಖನಗಳು</span>
-              <span class="ecr-title">ವಾವ್ ವೊಂಬಾಟ್!</span>
-              <span class="ecr-lock" aria-label="ಚಂದಾದಾರರಿಗೆ"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
-              <span class="ecr-page" translate="no">೫</span>
-            </button>
-            <button class="emag-contents-row emag-toc-row">
+            <button class="emag-contents-row emag-toc-row on">
               <span class="ecr-section">ಮುಖ್ಯಪುಟ</span>
               <span class="ecr-title">ಗಜವು ಅಜವಲ್ಲ!</span>
-              <span class="ecr-lock" aria-label="ಚಂದಾದಾರರಿಗೆ"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+              <span class="ecr-free">ಉಚಿತ</span>
               <span class="ecr-page" translate="no">೮</span>
             </button>
-            <button class="emag-contents-row emag-toc-row on">
-              <span class="ecr-section">ಸ್ಥಿರ ಶೀರ್ಷಿಕೆಗಳು</span>
+            <button class="emag-contents-row emag-toc-row">
+              <span class="ecr-section">ಲೇಖನಗಳು</span>
               <span class="ecr-title">ನಿಮ್ಮ ಮಾತನ್ನು ಆಲಿಸುವ ಟೆಲಿಮನಸ್‌</span>
-              <span class="ecr-free">ಉಚಿತ</span>
+              <span class="ecr-lock" aria-label="ಚಂದಾದಾರರಿಗೆ"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
               <span class="ecr-page" translate="no">೫೦</span>
             </button>
             <button class="emag-contents-row emag-toc-row">
+              <span class="ecr-section">ಧಾರಾವಾಹಿ</span>
+              <span class="ecr-title">ಸೌಂದರ್ಯ ಹೆಣ್ಣಿಗೆ ಶಾಪವೇ?</span>
+              <span class="ecr-lock" aria-label="ಚಂದಾದಾರರಿಗೆ"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+              <span class="ecr-page" translate="no">೧೬</span>
+            </button>
+            <button class="emag-contents-row emag-toc-row">
               <span class="ecr-section">ಲೇಖನಗಳು</span>
-              <span class="ecr-title">ಚಳಿಗಾಲದ ಪ್ರವಾಸ</span>
+              <span class="ecr-title">ದಾಟಲು ಕರೆಯುವ ಹಂಪ್ಟಾ ಪಾಸ್‌</span>
               <span class="ecr-lock" aria-label="ಚಂದಾದಾರರಿಗೆ"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
               <span class="ecr-page" translate="no">೫೬</span>
             </button>
@@ -172,125 +193,132 @@
             </button>
 
             <div class="zoomwrap">
-              <div class="spread">
-                <!-- The leaf. In production it holds EITHER the page image (readable)
-                     OR the gate (locked). The mock swaps between them per state. -->
-                <div class="leaf" id="leaf">
-                  <!-- FREE: the page. The real page SCAN is the paywalled asset
-                       (gated 403 for guests), so this mock shows a REPRESENTATIVE
-                       page composed from already-public content — the real page-50
-                       article (headline / byline / photo / body) — clearly tagged. -->
-                  <div class="page-img rep-page" id="pageImg" role="img" aria-label="ಪುಟ ೫೦ — ಪ್ರಾತಿನಿಧಿಕ ನೋಟ">
-                    <div class="rp-folio"><span class="rp-sec">ಲೇಖನ</span><span class="rp-mast">ಸುಧಾ</span><span class="rp-pno">೫೦</span></div>
-                    <h2 class="rp-hl">ನಿಮ್ಮ ಮಾತನ್ನು ಆಲಿಸುವ ಟೆಲಿಮನಸ್‌</h2>
-                    <div class="rp-byline">ವಾಸುದೇವ ಶರ್ಮಾ ಎನ್‌.ವಿ.</div>
-                    <p class="rp-dek">ಇಂದಿನ ಮಕ್ಕಳಲ್ಲಿ ಹೆಚ್ಚುತ್ತಿರುವ ಮಾನಸಿಕ ಒತ್ತಡ ನಿವಾರಿಸಲು ಹಾಗೂ ಪೋಷಕರೊಂದಿಗೆ ಉತ್ತಮ ಬಾಂಧವ್ಯ ಬೆಳೆಸಲು ಟೆಲಿಮನಸ್ ಸಹಾಯವಾಣಿ ನೆರವಾಗಲಿದೆ ಎಂದು ಮಾಹಿತಿ.</p>
-                    <figure class="rp-fig"><img src="assets/hero.jpg" alt="" loading="lazy" /></figure>
+              <!-- FREE: the two-page spread (jodi / double mode). The real page SCANS
+                   are the paywalled asset (403 for guests), so each leaf shows a
+                   REPRESENTATIVE page composed from already-public content, tagged. -->
+              <div class="spread" id="spreadFree">
+                <div class="leaf">
+                  <div class="rep-page" role="img" aria-label="ಪುಟ ೮ — ಪ್ರಾತಿನಿಧಿಕ ನೋಟ">
+                    <div class="rp-folio"><span class="rp-sec">ಮುಖ್ಯಪುಟ</span><span class="rp-mast">ಸುಧಾ</span><span class="rp-pno">೮</span></div>
+                    <h2 class="rp-hl">ಗಜವು ಅಜವಲ್ಲ!</h2>
+                    <div class="rp-byline">ಅಖಿಲೇಶ್ ಚಿಪ್ಪಳಿ</div>
+                    <p class="rp-dek">ಆನೆ ಮತ್ತು ಮನುಷ್ಯನ ನಡುವಿನ ಸಂಘರ್ಷ ಹೆಚ್ಚುತ್ತಿದೆ; ಕಾಡಂಚಿನ ಊರುಗಳಲ್ಲಿ ಬದುಕು ಬದಲಾಗಿದೆ. ಆನೆಗಳ ಹಾದಿ ಕಾಯುವುದು ಹೇಗೆ?</p>
+                    <figure class="rp-fig"><img src="assets/rel1.jpg" alt="" loading="eager" /></figure>
                     <div class="rp-cols">
-                      <p>‘ಮೊಬೈಲ್‌ನಲ್ಲೇ ಇರಬೇಡ ಎಂದಿದ್ದಕ್ಕೆ ಸಿಟ್ಟಾದ ಮಗು. ಪರೀಕ್ಷೆಯಲ್ಲಿ ಹೆಚ್ಚು ಅಂಕ ಪಡೆಯಲಿಲ್ಲ ಎಂದು ಪೋಷಕರು ಬೈದ ಕಾರಣ ಆತ್ಮಹತ್ಯೆಗೆ ಯತ್ನಿಸಿದ ಮಗು’ - ಮಕ್ಕಳೇ, ಇತ್ತೀಚೆಗೆ ನೀವು ಪತ್ರಿಕೆಗಳಲ್ಲಿ ಇಂತಹ ಸುದ್ದಿಗಳನ್ನು ಓದಿರುತ್ತೀರಿ.</p>
-                      <p>ಇಂದಿನ ಅನೇಕ ಮಕ್ಕಳಿಗೆ ಏಕತಾನ, ಬೇಸರ, ಒಂಟಿತನ ಕಾಡುತ್ತಿದೆ ಎಂದು ಹೇಳುತ್ತಾರೆ. ಆಟ, ಕತೆ, ನೃತ್ಯ, ನಾಟಕ, ಚಿತ್ರಕಲೆ ಬಿಟ್ಟು ಕೇವಲ ಮೊಬೈಲ್‌ನಲ್ಲೇ ಕಾಲ ಕಳೆಯುವ ಮಕ್ಕಳಿದ್ದಾರೆ. ಇನ್ನು ಕೆಲವರು ದೊಡ್ಡ ಮೊಬೈಲ್, ಇಷ್ಟದ ಬಟ್ಟೆ, ಆಟದ ಸಾಮಾನು ಸಿಗಲಿಲ್ಲ ಎಂದು ಗೊಣಗುತ್ತಾ ಕಾಲ ಕಳೆಯುತ್ತಾರೆ.</p>
-                      <p>ಹಾಗೆಯೇ ಪೋಷಕರೂ ಮಕ್ಕಳ ಸಾಮರ್ಥ್ಯ ತಿಳಿಯದೆ, ಸೂಕ್ತ ವ್ಯವಸ್ಥೆ ಮಾಡದೆ ಆಟ, ಸಾಂಸ್ಕೃತಿಕ ಸ್ಪರ್ಧೆ, ಪಾಠ ಎಲ್ಲದರಲ್ಲೂ ಮೊದಲ ಸ್ಥಾನವನ್ನೇ ಬಯಸುತ್ತಾರೆ.</p>
-                      <p>ಈ ಎರಡೂ ರೀತಿಯ ಒತ್ತಡಗಳು ಮಕ್ಕಳ ಮೇಲೆ, ಪೋಷಕರ ಮೇಲೆ ಋಣಾತ್ಮಕ ಪರಿಣಾಮಗಳನ್ನು ಬೀರುತ್ತವೆ.</p>
+                      <p>ಕಾಡಂಚಿನ ಹಳ್ಳಿಗಳಲ್ಲಿ ಆನೆಗಳ ದಾಳಿ ಈಗ ಮಾಮೂಲಿ ಸುದ್ದಿ. ಬೆಳೆ ನಾಶ, ಪ್ರಾಣಹಾನಿ, ರಾತ್ರಿ ನಿದ್ದೆ ಇಲ್ಲದ ಕಾವಲು — ಇವೆಲ್ಲ ಕಾಡಂಚಿನ ಜನರ ನಿತ್ಯದ ಕಥೆ.</p>
+                      <p>ಆನೆ ಕಾರಿಡಾರ್‌ಗಳು ಮುಚ್ಚಿಹೋಗಿರುವುದೇ ಈ ಸಂಘರ್ಷದ ಮೂಲ ಎನ್ನುತ್ತಾರೆ ತಜ್ಞರು. ಹಿಂದೆ ಆನೆಗಳು ಸಾಗುತ್ತಿದ್ದ ದಾರಿಗಳಲ್ಲಿ ಈಗ ತೋಟ, ರಸ್ತೆ, ಊರು.</p>
+                      <p>ಸಮಸ್ಯೆಗೆ ಪರಿಹಾರ ಸುಲಭವಲ್ಲ. ಆದರೆ ಕಾರಿಡಾರ್‌ ಪುನಃ ತೆರೆಯುವುದು, ಸೌರ ಬೇಲಿ, ಮುಂಜಾಗ್ರತಾ ಎಚ್ಚರಿಕೆ ವ್ಯವಸ್ಥೆ — ಇವು ನೆರವಾಗಬಹುದು.</p>
                     </div>
                     <span class="rp-tag">ಪ್ರಾತಿನಿಧಿಕ ನೋಟ · representative</span>
                   </div>
-
-                  <!-- LOCKED: the paywall gate overlay (hidden when free). All three
-                       tiers live here; the mock shows one at a time. -->
-                  <div class="pagegate" id="gate" hidden>
-                    <div class="pg-behind" aria-hidden="true">
-                      <div class="rep-page rep-page--behind">
-                        <div class="rp-folio"><span class="rp-sec">ಲೇಖನ</span><span class="rp-mast">ಸುಧಾ</span><span class="rp-pno">೫೦</span></div>
-                        <h2 class="rp-hl">ನಿಮ್ಮ ಮಾತನ್ನು ಆಲಿಸುವ ಟೆಲಿಮನಸ್‌</h2>
-                        <div class="rp-byline">ವಾಸುದೇವ ಶರ್ಮಾ ಎನ್‌.ವಿ.</div>
-                        <p class="rp-dek">ಇಂದಿನ ಮಕ್ಕಳಲ್ಲಿ ಹೆಚ್ಚುತ್ತಿರುವ ಮಾನಸಿಕ ಒತ್ತಡ ನಿವಾರಿಸಲು ಟೆಲಿಮನಸ್ ಸಹಾಯವಾಣಿ ನೆರವಾಗಲಿದೆ.</p>
-                        <figure class="rp-fig"><img src="assets/hero.jpg" alt="" loading="lazy" /></figure>
-                        <div class="rp-cols">
-                          <p>‘ಮೊಬೈಲ್‌ನಲ್ಲೇ ಇರಬೇಡ ಎಂದಿದ್ದಕ್ಕೆ ಸಿಟ್ಟಾದ ಮಗು. ಪರೀಕ್ಷೆಯಲ್ಲಿ ಹೆಚ್ಚು ಅಂಕ ಪಡೆಯಲಿಲ್ಲ ಎಂದು ಪೋಷಕರು ಬೈದ ಕಾರಣ ಆತ್ಮಹತ್ಯೆಗೆ ಯತ್ನಿಸಿದ ಮಗು’ - ಮಕ್ಕಳೇ, ಇತ್ತೀಚೆಗೆ ನೀವು ಪತ್ರಿಕೆಗಳಲ್ಲಿ ಇಂತಹ ಸುದ್ದಿಗಳನ್ನು ಓದಿರುತ್ತೀರಿ.</p>
-                          <p>ಇಂದಿನ ಅನೇಕ ಮಕ್ಕಳಿಗೆ ಏಕತಾನ, ಬೇಸರ, ಒಂಟಿತನ ಕಾಡುತ್ತಿದೆ. ಆಟ, ಕತೆ, ನೃತ್ಯ, ನಾಟಕ ಬಿಟ್ಟು ಕೇವಲ ಮೊಬೈಲ್‌ನಲ್ಲೇ ಕಾಲ ಕಳೆಯುವ ಮಕ್ಕಳಿದ್ದಾರೆ.</p>
-                          <p>ಹಾಗೆಯೇ ಪೋಷಕರೂ ಮಕ್ಕಳ ಸಾಮರ್ಥ್ಯ ತಿಳಿಯದೆ ಎಲ್ಲದರಲ್ಲೂ ಮೊದಲ ಸ್ಥಾನವನ್ನೇ ಬಯಸುತ್ತಾರೆ.</p>
-                        </div>
-                      </div>
+                </div>
+                <div class="leaf">
+                  <div class="rep-page" role="img" aria-label="ಪುಟ ೯ — ಪ್ರಾತಿನಿಧಿಕ ನೋಟ">
+                    <div class="rp-folio"><span class="rp-sec">ಮುಖ್ಯಪುಟ</span><span class="rp-mast">ಸುಧಾ</span><span class="rp-pno">೯</span></div>
+                    <h2 class="rp-hl">ಕಾಡಂಚಿನ ಬದುಕು</h2>
+                    <div class="rp-byline">ಅಖಿಲೇಶ್ ಚಿಪ್ಪಳಿ</div>
+                    <figure class="rp-fig"><img src="assets/hero.jpg" alt="" loading="eager" /></figure>
+                    <div class="rp-cols">
+                      <p>ಬೆಳಗಿನ ಜಾವ ಆನೆಗಳ ಘೀಂಕಾರ ಕೇಳಿದರೆ ಊರಿಗೆ ಊರೇ ಎಚ್ಚರ. ದೀಪ, ಪಟಾಕಿ, ಡೋಲು — ಆನೆ ಓಡಿಸಲು ಏನೆಲ್ಲ ಮಾಡಬೇಕು.</p>
+                      <p>ಕೃಷಿಕರಿಗೆ ಬೆಳೆ ವಿಮೆ ಇದ್ದರೂ ಪರಿಹಾರ ತಡವಾಗಿ ಬರುತ್ತದೆ ಎಂಬ ದೂರು. ಆನೆ ದಾಳಿಯಿಂದ ಮಡಿದವರ ಕುಟುಂಬಗಳಿಗೆ ಸಿಗುವ ನೆರವೂ ಕಡಿಮೆ.</p>
+                      <p>ಅರಣ್ಯ ಇಲಾಖೆ ಮತ್ತು ಗ್ರಾಮಸ್ಥರ ನಡುವೆ ವಿಶ್ವಾಸ ಬೆಳೆದರೆ ಮಾತ್ರ ಸಹಬಾಳ್ವೆ ಸಾಧ್ಯ ಎಂಬುದು ಈ ವರದಿಯ ತಿರುಳು.</p>
                     </div>
-                    <div class="pg-scrim" aria-hidden="true"></div>
+                    <span class="rp-tag">ಪ್ರಾತಿನಿಧಿಕ ನೋಟ · representative</span>
+                  </div>
+                </div>
+              </div>
 
-                    <!-- ===== TIER: subscriber (the §4.6 priced wall) ===== -->
-                    <div class="gate-variant" data-tier="subscriber">
-                      <div class="pw-stack">
-                        <div class="pw-wall">
-                          <div class="pw-lockrule" aria-hidden="true">
-                            <span class="pw-lockrule-line"></span>
-                            <span class="pw-lockrule-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
-                            <span class="pw-lockrule-line"></span>
-                          </div>
-                          <div class="pw-head">
-                            <span class="pw-h">ಉಳಿದ ೫೮ ಪುಟಗಳು ಚಂದಾದಾರರಿಗೆ</span>
-                            <p class="pw-sub-line">ಉಚಿತ ಲೇಖನ ಮತ್ತು ಮುಖಪುಟಗಳು ವೆಬ್‌ನಂತೆಯೇ ತೆರೆದಿವೆ. ಉಳಿದ ಪುಟಗಳನ್ನೂ ತಿರುವಿ ನೋಡಬಹುದು.</p>
-                          </div>
-                          <div class="pw-offer">
-                            <div class="pw-offer-top">
-                              <span class="pw-offer-name">ಡಿಜಿಟಲ್ ಚಂದಾ · 1 ವರ್ಷ</span>
-                              <span class="pw-offer-priceblock">
-                                <span class="pw-offer-price">₹599</span>
-                                <span class="pw-offer-per">ವಾರಕ್ಕೆ ಕೇವಲ ₹11.5</span>
-                              </span>
-                            </div>
-                            <span class="pw-offer-note">ಒಂದು ಬಾರಿ ಪಾವತಿ · ಸ್ವಯಂ ನವೀಕರಣ ಇಲ್ಲ</span>
-                            <div class="pw-bullets">
-                              <span><i class="pw-ck"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></i>1965ರಿಂದ ಎಲ್ಲಾ ಸಂಚಿಕೆಗಳು</span>
-                              <span><i class="pw-ck"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></i>ವೆಬ್ ಮತ್ತು ಇ-ಮ್ಯಾಗಜಿನ್ ಎರಡರಲ್ಲೂ</span>
-                              <span><i class="pw-ck"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></i>ಗ್ರಂಥಾಲಯದ ಸಂಪೂರ್ಣ ಸಂಗ್ರಹ</span>
-                            </div>
-                            <a class="pw-cta" href="#">ಚಂದಾದಾರರಾಗಿ</a>
-                            <a class="pw-single-link" href="#">ಅಥವಾ ಈ ಸಂಚಿಕೆ ಮಾತ್ರ ₹25</a>
-                          </div>
-                          <a class="pw-pv" href="#">
-                            <span class="pw-pv-mark"><span class="pw-pv-nandi" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 8.7l5.4-.8z"/></svg></span></span>
-                            <span class="pw-pv-body">
-                              <span class="pw-pv-t1">ಪ್ರಜಾವಾಣಿ ಪ್ರೀಮಿಯಂ ಸದಸ್ಯರೇ?</span>
-                              <span class="pw-pv-t2">ಸುಧಾ ನಿಮ್ಮ ಚಂದಾದಲ್ಲಿ ಸೇರಿದೆ. ಮತ್ತೆ ಪಾವತಿಸಬೇಕಿಲ್ಲ.</span>
+              <!-- LOCKED: the page gate (design §4.6/§4.7). All three tiers live here;
+                   the mock shows one at a time. A single centred card rides over the
+                   blurred page (.spread-gate), the real "one card per spread" rule. -->
+              <div class="spread spread-gate" id="spreadGate" hidden>
+                <div class="pagegate" id="gate">
+                  <div class="pg-behind" aria-hidden="true">
+                    <div class="rep-page rep-page--behind">
+                      <div class="rp-folio"><span class="rp-sec">ಲೇಖನ</span><span class="rp-mast">ಸುಧಾ</span><span class="rp-pno">೫೦</span></div>
+                      <h2 class="rp-hl">ನಿಮ್ಮ ಮಾತನ್ನು ಆಲಿಸುವ ಟೆಲಿಮನಸ್‌</h2>
+                      <div class="rp-byline">ವಾಸುದೇವ ಶರ್ಮಾ ಎನ್‌.ವಿ.</div>
+                      <figure class="rp-fig"><img src="assets/hero.jpg" alt="" loading="lazy" /></figure>
+                      <div class="rp-cols"><p>ಇಂದಿನ ಮಕ್ಕಳಲ್ಲಿ ಹೆಚ್ಚುತ್ತಿರುವ ಮಾನಸಿಕ ಒತ್ತಡ ನಿವಾರಿಸಲು ಟೆಲಿಮನಸ್ ಸಹಾಯವಾಣಿ ನೆರವಾಗಲಿದೆ.</p></div>
+                    </div>
+                  </div>
+                  <div class="pg-scrim" aria-hidden="true"></div>
+
+                  <!-- ===== TIER: subscriber (the §4.6 priced wall; web-parity pw-*) ===== -->
+                  <div class="gate-variant" data-tier="subscriber">
+                    <div class="pw-stack">
+                      <div class="pw-wall">
+                        <div class="pw-lockrule" aria-hidden="true">
+                          <span class="pw-lockrule-line"></span>
+                          <span class="pw-lockrule-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+                          <span class="pw-lockrule-line"></span>
+                        </div>
+                        <div class="pw-head">
+                          <span class="pw-h">ಉಳಿದ ೫೮ ಪುಟಗಳು ಚಂದಾದಾರರಿಗೆ</span>
+                          <p class="pw-sub-line">ಉಚಿತ ಲೇಖನ ಮತ್ತು ಮುಖಪುಟಗಳು ವೆಬ್‌ನಂತೆಯೇ ತೆರೆದಿವೆ. ಉಳಿದ ಪುಟಗಳನ್ನೂ ತಿರುವಿ ನೋಡಬಹುದು.</p>
+                        </div>
+                        <div class="pw-offer">
+                          <div class="pw-offer-top">
+                            <span class="pw-offer-name">ಡಿಜಿಟಲ್ ಚಂದಾ · 1 ವರ್ಷ</span>
+                            <span class="pw-offer-priceblock">
+                              <span class="pw-offer-price">₹599</span>
+                              <span class="pw-offer-per">ವಾರಕ್ಕೆ ಕೇವಲ ₹11.5</span>
                             </span>
-                            <span class="pw-pv-cta">ಪ್ರವೇಶಿಸಿ</span>
-                          </a>
-                          <a class="pw-signin" href="#">ಈಗಾಗಲೇ ಚಂದಾದಾರರೇ? <b>ಪ್ರವೇಶಿಸಿ</b></a>
+                          </div>
+                          <span class="pw-offer-note">ಒಂದು ಬಾರಿ ಪಾವತಿ · ಸ್ವಯಂ ನವೀಕರಣ ಇಲ್ಲ</span>
+                          <div class="pw-bullets">
+                            <span><i class="pw-ck"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></i>1965ರಿಂದ ಎಲ್ಲಾ ಸಂಚಿಕೆಗಳು</span>
+                            <span><i class="pw-ck"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></i>ವೆಬ್ ಮತ್ತು ಇ-ಮ್ಯಾಗಜಿನ್ ಎರಡರಲ್ಲೂ</span>
+                            <span><i class="pw-ck"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></i>ಗ್ರಂಥಾಲಯದ ಸಂಪೂರ್ಣ ಸಂಗ್ರಹ</span>
+                          </div>
+                          <a class="pw-cta" href="#">ಚಂದಾದಾರರಾಗಿ</a>
+                          <a class="pw-single-link" href="#">ಅಥವಾ ಈ ಸಂಚಿಕೆ ಮಾತ್ರ ₹25</a>
                         </div>
-                        <a class="pw-exitrow" href="#">
-                          <span class="pw-freestrip-l">
-                            <span class="pw-freestrip-k">ಈ ಸಂಚಿಕೆಯ ಉಚಿತ ಲೇಖನ</span>
-                            <span class="pw-freestrip-t">ನಿಮ್ಮ ಮಾತನ್ನು ಆಲಿಸುವ ಟೆಲಿಮನಸ್‌</span>
+                        <a class="pw-pv" href="#">
+                          <span class="pw-pv-mark"><span class="pw-pv-nandi" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 8.7l5.4-.8z"/></svg></span></span>
+                          <span class="pw-pv-body">
+                            <span class="pw-pv-t1">ಪ್ರಜಾವಾಣಿ ಪ್ರೀಮಿಯಂ ಸದಸ್ಯರೇ?</span>
+                            <span class="pw-pv-t2">ಸುಧಾ ನಿಮ್ಮ ಚಂದಾದಲ್ಲಿ ಸೇರಿದೆ. ಮತ್ತೆ ಪಾವತಿಸಬೇಕಿಲ್ಲ.</span>
                           </span>
-                          <span class="pw-freestrip-go">ಓದಿ <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                          <span class="pw-pv-cta">ಪ್ರವೇಶಿಸಿ</span>
                         </a>
+                        <a class="pw-signin" href="#">ಈಗಾಗಲೇ ಚಂದಾದಾರರೇ? <b>ಪ್ರವೇಶಿಸಿ</b></a>
                       </div>
+                      <a class="pw-exitrow" href="#">
+                        <span class="pw-freestrip-l">
+                          <span class="pw-freestrip-k">ಈ ವಾರದ ಉಚಿತ ಲೇಖನ</span>
+                          <span class="pw-freestrip-t">ಗಜವು ಅಜವಲ್ಲ!</span>
+                        </span>
+                        <span class="pw-freestrip-go">ಓದಿ <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                      </a>
                     </div>
+                  </div>
 
-                    <!-- ===== TIER: register (guest on a metered article) ===== -->
-                    <div class="gate-variant" data-tier="register" hidden>
-                      <div class="pg-card pg-card--signup">
-                        <span class="pg-su-badge">ನೋಂದಣಿಯೊಂದಿಗೆ ಉಚಿತ</span>
-                        <h2 class="pg-su-h">‘ಗಜವು ಅಜವಲ್ಲ!’ ಉಚಿತವಾಗಿ ಓದಿ</h2>
-                        <p class="pg-su-p">ನೋಂದಣಿ ಮಾಡಿ ಈ ಸಂಚಿಕೆಯ ಯಾವುದೇ ೩ ಲೇಖನ ಉಚಿತವಾಗಿ ಓದಿ. ಉಚಿತ ಖಾತೆ ತೆರೆದು ಈಗಲೇ ಆರಂಭಿಸಿ.</p>
-                        <!-- In production this slot mounts the real <tpml-auth> sign-in
-                             component. The mock shows the fallback button so the layout
-                             reads; don't restyle the component's internals here. -->
-                        <a class="pg-cta" href="#">ಉಚಿತ ಖಾತೆ ತೆರೆಯಿರಿ</a>
-                        <p class="pg-su-note">ನೋಂದಣಿಯಾದ ತಕ್ಷಣ ಇದೇ ಪುಟ ತೆರೆಯುತ್ತದೆ. ಪಾವತಿ ಇಲ್ಲ.</p>
-                        <a class="pg-su-plans" href="#">
-                          <span>ಪೂರ್ಣ ಸಂಚಿಕೆ ಬೇಕೇ? ಯೋಜನೆಗಳು</span>
-                          <span class="pg-exit-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-                        </a>
-                      </div>
+                  <!-- ===== TIER: register (guest on a metered article) ===== -->
+                  <div class="gate-variant" data-tier="register" hidden>
+                    <div class="pg-card pg-card--signup">
+                      <span class="pg-su-badge">ನೋಂದಣಿಯೊಂದಿಗೆ ಉಚಿತ</span>
+                      <h2 class="pg-su-h">‘ಗಜವು ಅಜವಲ್ಲ!’ ಉಚಿತವಾಗಿ ಓದಿ</h2>
+                      <p class="pg-su-p">ನೋಂದಣಿ ಮಾಡಿ ಈ ಸಂಚಿಕೆಯ ಯಾವುದೇ ೩ ಲೇಖನ ಉಚಿತವಾಗಿ ಓದಿ. ಉಚಿತ ಖಾತೆ ತೆರೆದು ಈಗಲೇ ಆರಂಭಿಸಿ.</p>
+                      <!-- In production this slot mounts the real <tpml-auth> sign-in
+                           component. The mock shows the fallback button so the layout
+                           reads; the component's internals are off-limits to restyle. -->
+                      <a class="pg-cta" href="#">ಉಚಿತ ಖಾತೆ ತೆರೆಯಿರಿ</a>
+                      <p class="pg-su-note">ನೋಂದಣಿಯಾದ ತಕ್ಷಣ ಇದೇ ಪುಟ ತೆರೆಯುತ್ತದೆ. ಪಾವತಿ ಇಲ್ಲ.</p>
+                      <a class="pg-su-plans" href="#">
+                        <span>ಪೂರ್ಣ ಸಂಚಿಕೆ ಬೇಕೇ? ಯೋಜನೆಗಳು</span>
+                        <span class="pg-exit-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                      </a>
                     </div>
+                  </div>
 
-                    <!-- ===== TIER: metering (free read being spent) ===== -->
-                    <div class="gate-variant" data-tier="metering" hidden>
-                      <div class="pg-card pg-card--signup">
-                        <span class="flipauth-spin" aria-hidden="true"></span>
-                        <h2 class="pg-su-h">ಉಚಿತ ಓದು ತೆರೆಯುತ್ತಿದೆ…</h2>
-                        <p class="pg-su-p">‘ಗಜವು ಅಜವಲ್ಲ!’ ನಿಮ್ಮ ಉಚಿತ ಓದಿಗೆ ಸೇರಿಸಲಾಗುತ್ತಿದೆ. ಈ ಸಂಚಿಕೆಯಲ್ಲಿ ೩ ಲೇಖನ ಉಚಿತ.</p>
-                      </div>
+                  <!-- ===== TIER: metering (free read being spent) ===== -->
+                  <div class="gate-variant" data-tier="metering" hidden>
+                    <div class="pg-card pg-card--signup">
+                      <span class="flipauth-spin" aria-hidden="true"></span>
+                      <h2 class="pg-su-h">ಉಚಿತ ಓದು ತೆರೆಯುತ್ತಿದೆ…</h2>
+                      <p class="pg-su-p">‘ಗಜವು ಅಜವಲ್ಲ!’ ನಿಮ್ಮ ಉಚಿತ ಓದಿಗೆ ಸೇರಿಸಲಾಗುತ್ತಿದೆ. ಈ ಸಂಚಿಕೆಯಲ್ಲಿ ೩ ಲೇಖನ ಉಚಿತ.</p>
                     </div>
-
                   </div>
                 </div>
               </div>
@@ -302,12 +330,113 @@
           </div>
         </main>
       </div>
+
+      <!-- ░░ DESKTOP collapsible thumbnail filmstrip (D4) — collapsed tab. ░░ -->
+      <div class="filmstrip">
+        <button class="filmstrip-tab" aria-expanded="false" title="Show thumbnails">
+          <span class="filmstrip-caret">▴</span>
+          <span class="filmstrip-count" translate="no">8/64</span>
+          <span class="filmstrip-word">ಪುಟ</span>
+        </button>
+      </div>
+
+      <!-- ░░ MOBILE bottom bar (Phase 3) — four labelled destinations: ಪುಟಗಳು ·
+           ಪರಿವಿಡಿ · ಪಠ್ಯ · {p}/{n} page chip. Desktop-hidden by the harness. ░░ -->
+      <nav class="mobile-bar" aria-label="ಇ-ಮ್ಯಾಗಜಿನ್ ಪರಿಕರ">
+        <button class="mbar-item" aria-label="ಎಲ್ಲಾ ಪುಟ" onclick="location.href='../flipbook-grid/'">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>ಪುಟಗಳು</span>
+        </button>
+        <button class="mbar-item" aria-label="ಪರಿವಿಡಿ" data-contents="toggle">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          <span>ಪರಿವಿಡಿ</span>
+        </button>
+        <button class="mbar-item" aria-label="ಪಠ್ಯ ನೋಟ">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5h16v2M9 19h6M12 5v14"/></svg>
+          <span>ಪಠ್ಯ</span>
+        </button>
+        <button class="mbar-chip" aria-label="ಪುಟ ೮ / ೬೪ — ಪುಟ ಆಯ್ಕೆ" onclick="location.href='../flipbook-grid/'">
+          <span class="mbar-chip-n" translate="no">೮ / ೬೪</span>
+          <span class="mbar-chip-l">ಪುಟ</span>
+        </button>
+      </nav>
+
+      <!-- ░░ MOBILE overflow drawer (Sudha bottom sheet, Sheet.tsx / .su-sheet).
+           Rises from ⋯. A deduped list (never a grid), 48px rows, 18px icon +
+           Kannada label; the download row is locked for guests. ░░ -->
+      <div class="su-sheet-backdrop" id="sheetBackdrop" hidden>
+        <div class="su-sheet" role="dialog" aria-modal="true" aria-label="ಇನ್ನಷ್ಟು">
+          <div class="su-sheet__grab" aria-hidden="true"><span></span></div>
+          <button class="su-sheet__row" type="button">
+            <span class="su-sheet__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="16" rx="1"/><rect x="13" y="4" width="7" height="16" rx="1"/></svg></span>
+            <span class="su-sheet__label">ಎರಡು ಪುಟ</span>
+          </button>
+          <button class="su-sheet__row" type="button">
+            <span class="su-sheet__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+            <span class="su-sheet__label">ಸಂಚಿಕೆ ಬದಲಿಸಿ</span>
+          </button>
+          <button class="su-sheet__row" type="button">
+            <span class="su-sheet__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span>
+            <span class="su-sheet__label">ಹಂಚಿಕೊಳ್ಳಿ</span>
+          </button>
+          <button class="su-sheet__row is-locked" type="button">
+            <span class="su-sheet__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 11l4 4 4-4M4 21h16"/></svg></span>
+            <span class="su-sheet__label">ಡೌನ್‌ಲೋಡ್<span class="su-sheet__sublabel">ಚಂದಾದಾರರಿಗೆ</span></span>
+            <span class="su-sheet__lock" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+          </button>
+          <button class="su-sheet__row" type="button">
+            <span class="su-sheet__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+            <span class="su-sheet__label">ಹತ್ತಿರದಿಂದ ನೋಡಿ</span>
+          </button>
+          <button class="su-sheet__row" type="button">
+            <span class="su-sheet__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></span>
+            <span class="su-sheet__label">ಪೂರ್ಣ ಪರದೆ</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ░░ MOBILE ಪರಿವಿಡಿ contents bottom sheet (emag-contents). Each row jumps to
+           its article page; rows carry the ಉಚಿತ pill or the lock glyph. ░░ -->
+      <div class="emag-contents-backdrop" id="contentsBackdrop" hidden>
+        <div class="emag-contents" role="dialog" aria-label="ಪರಿವಿಡಿ">
+          <div class="emag-contents-head">
+            <span>ಪರಿವಿಡಿ</span>
+            <button id="contentsClose" aria-label="ಮುಚ್ಚಿ"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+          </div>
+          <div class="emag-contents-list">
+            <button class="emag-contents-row">
+              <span class="ecr-section">ಮುಖ್ಯಪುಟ</span>
+              <span class="ecr-title">ಗಜವು ಅಜವಲ್ಲ!</span>
+              <span class="ecr-free">ಉಚಿತ</span>
+              <span class="ecr-page" translate="no">೮</span>
+            </button>
+            <button class="emag-contents-row">
+              <span class="ecr-section">ಲೇಖನಗಳು</span>
+              <span class="ecr-title">ನಿಮ್ಮ ಮಾತನ್ನು ಆಲಿಸುವ ಟೆಲಿಮನಸ್‌</span>
+              <span class="ecr-lock" aria-label="ಚಂದಾದಾರರಿಗೆ"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+              <span class="ecr-page" translate="no">೫೦</span>
+            </button>
+            <button class="emag-contents-row">
+              <span class="ecr-section">ಧಾರಾವಾಹಿ</span>
+              <span class="ecr-title">ಸೌಂದರ್ಯ ಹೆಣ್ಣಿಗೆ ಶಾಪವೇ?</span>
+              <span class="ecr-lock" aria-label="ಚಂದಾದಾರರಿಗೆ"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+              <span class="ecr-page" translate="no">೧೬</span>
+            </button>
+            <button class="emag-contents-row">
+              <span class="ecr-section">ಲೇಖನಗಳು</span>
+              <span class="ecr-title">ದಾಟಲು ಕರೆಯುವ ಹಂಪ್ಟಾ ಪಾಸ್‌</span>
+              <span class="ecr-lock" aria-label="ಚಂದಾದಾರರಿಗೆ"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+              <span class="ecr-page" translate="no">೫೬</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
     </div>
   </div>
 
-  <!-- No site footer here: the flipbook reader is a full-viewport immersive app
-       (matches the real product — no page footer). Back-to-index lives in the
-       mock dock's "← index"/CATALOG link instead. -->
+  <!-- No site footer: the flipbook reader is a full-viewport immersive app (matches
+       the real product). Navigation back lives in the mock dock. -->
 
   <script src="mock.js"></script>
 </body>
