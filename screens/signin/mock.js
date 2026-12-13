@@ -11,11 +11,20 @@ function setStep(step) {
   document.body.setAttribute('data-step', step);
 }
 
-// data-methods: full (email·mobile·WhatsApp·Google) | phone (mobile-OTP only)
+// data-methods: full (email·mobile·Google) | phone (mobile-OTP only)
 function setMethods(m) {
   document.querySelectorAll('.mockbar [data-methods]').forEach((b) =>
     b.classList.toggle('on', b.dataset.methods === m));
   document.body.setAttribute('data-methods', m);
+}
+
+// data-google: returning (live Google session → personalised "continue as" chip)
+// | new (no session → plain "continue with Google"). Sample persona, never a real
+// account — the live chip's name/email/photo come from GSI, which we don't embed.
+function setGoogle(state) {
+  document.querySelectorAll('.mockbar [data-google]').forEach((b) =>
+    b.classList.toggle('on', b.dataset.google === state));
+  document.body.setAttribute('data-google', state);
 }
 
 // Simulated Google One Tap bubble — on | off (shown once per session in production)

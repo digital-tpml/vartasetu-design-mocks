@@ -71,6 +71,9 @@ body { margin: 0; min-height: 100vh; font-family: var(--sans); background: var(-
 .ta-field { display: flex; flex-direction: column; gap: 6px; }
 .ta-label { font-size: 12.5px; font-weight: 600; color: var(--_ta-muted); }
 .ta-input { height: 52px; padding: 0 16px; border: 1px solid var(--_ta-field); border-radius: calc(var(--_ta-r) - 2px); font-family: var(--sans); font-size: 16px; color: var(--_ta-muted); background: var(--surface); outline: none; display: flex; align-items: center; }
+.ta-input--icon { gap: 10px; }
+.ta-ic { flex: none; color: color-mix(in srgb, var(--_ta-muted) 85%, transparent); }
+.ta-ph { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ta-input.is-focus { border-color: var(--_ta-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--_ta-accent) 18%, transparent); }
 .ta-hint { font-size: 12px; color: var(--_ta-muted); }
 
@@ -80,15 +83,26 @@ body { margin: 0; min-height: 100vh; font-family: var(--sans); background: var(-
 .ta-dv { display: flex; align-items: center; gap: 12px; color: var(--_ta-muted); font-size: 12px; }
 .ta-dv::before, .ta-dv::after { content: ""; flex: 1; height: 1px; background: var(--_ta-line); }
 
-.ta-google { height: 52px; border: 1px solid var(--_ta-field); border-radius: calc(var(--_ta-r) - 2px); background: var(--surface); color: var(--_ta-ink); font-family: var(--sans); font-weight: 600; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; }
-.ta-google:hover { background: var(--surface-2); }
-
-/* WhatsApp OTP channel (1.4.3, offered on the full surface) */
-.ta-wa { align-self: center; background: none; border: 0; cursor: pointer; font-family: var(--sans); font-size: 12.5px; font-weight: 600; color: var(--_ta-accent); display: inline-flex; align-items: center; gap: 6px; }
+/* Google sign-in (GSI / FedCM). Two renders, chosen by data-google:
+   returning → the personalised "continue as" account chip; new → plain button. */
+.ta-gbtn { height: 52px; border: 1px solid var(--_ta-field); border-radius: calc(var(--_ta-r) - 2px); background: var(--surface); cursor: pointer; display: flex; align-items: center; }
+.ta-gbtn:hover { background: var(--surface-2); }
+/* plain "continue with Google" (no Google session) */
+.ta-gbtn--plain { justify-content: center; gap: 10px; color: var(--_ta-ink); font-family: var(--sans); font-weight: 600; font-size: 15px; }
+/* personalised account chip (a live Google session) */
+.ta-gbtn--acct { gap: 12px; padding: 0 14px; text-align: left; }
+.ta-gav { flex: none; width: 32px; height: 32px; border-radius: 999px; background: linear-gradient(135deg, #4285F4, #34A853); color: #fff; display: flex; align-items: center; justify-content: center; font-family: var(--sans); font-size: 14px; font-weight: 700; }
+.ta-gtxt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.ta-gl1 { font-family: var(--sans); font-size: 14px; font-weight: 600; color: var(--_ta-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ta-gl2 { display: flex; align-items: center; gap: 4px; min-width: 0; color: var(--_ta-muted); }
+.ta-gem { font-family: var(--sans); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ta-gl2 svg { flex: none; }
+.ta-glogo { flex: none; display: flex; align-items: center; }
+/* state swap */
+body[data-google="returning"] .g-new { display: none; }
+body[data-google="new"]       .g-ret { display: none; }
 
 .ta-foot { display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 11.5px; color: var(--_ta-muted); padding-top: 2px; }
-/* subtle version tag in the card's bottom-right (1.4.4) */
-.ta-ver { position: absolute; right: 2px; bottom: 0; font-family: var(--sans); font-size: 10.5px; letter-spacing: .02em; color: color-mix(in srgb, var(--_ta-muted) 70%, transparent); }
 
 /* ── OTP step ──────────────────────────────────────────────────────────────── */
 .ta-sent { font-size: 13px; color: var(--_ta-muted); }
@@ -112,6 +126,7 @@ body[data-onetap="on"] .onetap { display: block; }
 .onetap-title { padding: 0 14px; font-size: 15px; font-weight: 600; color: #202124; }
 .onetap-acct { display: flex; align-items: center; gap: 12px; padding: 12px 14px; }
 .onetap-av { flex: none; width: 36px; height: 36px; border-radius: 999px; background: #e8eaed; display: grid; place-items: center; color: #9aa0a6; font-size: 16px; }
+.onetap-av--initial { background: linear-gradient(135deg, #4285F4, #34A853); color: #fff; font-family: var(--sans); font-weight: 700; font-size: 15px; }
 .onetap-who { display: flex; flex-direction: column; min-width: 0; }
 .onetap-nm { font-size: 13.5px; font-weight: 600; color: #202124; }
 .onetap-em { font-size: 12px; color: #5f6368; }
