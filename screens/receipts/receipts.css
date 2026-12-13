@@ -26,3 +26,11 @@
 .rc-empty { display: none; }
 body[data-state="empty"] .rc-full { display: none; }
 body[data-state="empty"] .rc-empty { display: block; }
+
+/* Signed-out gate — receipts are private to the account. */
+.rc-gate { display: none; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 30px 22px; text-align: center; }
+.rc-gate-ico { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 999px; margin-bottom: 4px; background: var(--accent-soft); color: var(--accent); }
+.rc-gate p { font-family: var(--sans); font-size: 14px; color: var(--body); margin: 10px 0 16px; }
+body[data-state="anon"] .rc-full  { display: none; }
+body[data-state="anon"] .rc-empty { display: none; }
+body[data-state="anon"] .rc-gate  { display: block; }

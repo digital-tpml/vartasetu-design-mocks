@@ -33,3 +33,11 @@
   .mockbar, .util, .bar, .foot, .rd-back, .rd-pdf { display: none !important; }
   .rd-card { border: 0; padding: 0; }
 }
+
+/* Signed-out gate — a receipt is private to the account that bought it. */
+.rd-gate { display: none; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 32px 22px; text-align: center; max-width: 440px; margin: 0 auto; }
+.rd-gate-ico { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 999px; margin-bottom: 4px; background: var(--accent-soft); color: var(--accent); }
+.rd-gate p { font-family: var(--sans); font-size: 14px; line-height: 1.55; color: var(--body); margin: 12px auto 16px; max-width: 32ch; }
+.rd-gate-cta { display: inline-block; min-height: 44px; line-height: 44px; padding: 0 22px; border-radius: 8px; background: var(--fill); color: var(--on-fill); font-family: var(--sans); font-size: 14px; font-weight: 700; text-decoration: none; }
+body[data-auth="anon"] .rd-card, body[data-auth="anon"] .rd-pdf { display: none; }
+body[data-auth="anon"] .rd-gate { display: block; }

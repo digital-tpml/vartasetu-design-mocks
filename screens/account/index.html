@@ -23,6 +23,7 @@
     <span class="mockbar-group">
       <span class="lbl">Reader:</span>
       <button data-reader="sub" class="on" onclick="setReader('sub')">Subscriber</button>
+      <button data-reader="expiring" onclick="setReader('expiring')">Expiring</button>
       <button data-reader="lapsed" onclick="setReader('lapsed')">Expired</button>
       <button data-reader="free" onclick="setReader('free')">Free/reg</button>
       <button data-reader="guest" onclick="setReader('guest')">Guest</button>
@@ -137,9 +138,27 @@
             <a class="sub-cta" href="../subscribe-sumy/">ಚಂದಾ ನೋಡಿ →</a>
           </section>
 
-          <!-- Renew payment (AccountPay · review step) — auto-shown when lapsed (and on
-               ?renew=1 for an active subscriber). Server re-prices; display only. -->
-          <section class="dash-card only-lapsed" id="renew">
+          <!-- Subscription panel — expiring soon (single title, T-7 warning) -->
+          <section class="sub-card sub-card--expiring only-expiring">
+            <div class="sub-top">
+              <div class="sub-id">
+                <span class="sub-k">ನಿಮ್ಮ ಚಂದಾ</span>
+                <p class="sub-t"><span class="pv pv-su">ಸುಧಾ</span><span class="pv pv-my">ಮಯೂರ</span></p>
+                <span class="sub-expchip">ಅವಧಿ ಮುಗಿಯುತ್ತಿದೆ</span>
+              </div>
+              <div class="sub-days"><b>7</b><span>ದಿನ ಬಾಕಿ</span></div>
+            </div>
+            <div class="sub-bar sub-bar--warn" role="img" aria-label="7 ದಿನ ಬಾಕಿ"><i style="width:9%"></i></div>
+            <div class="sub-until">
+              <span>ಜನವರಿ 4, 2027ರಂದು ಮುಗಿಯುತ್ತದೆ · ಸ್ವಯಂ-ನವೀಕರಣ ಇಲ್ಲ</span>
+            </div>
+            <a class="sub-renew-btn" href="#renew">ಈಗ ನವೀಕರಿಸಿ <span aria-hidden="true">→</span></a>
+            <p class="sub-remind">ಅವಧಿ ಮುಗಿಯಲು 7 ದಿನ — ಸಂದೇಶ ಮತ್ತು ಇಮೇಲ್ ಮೂಲಕ ನೆನಪಿಸಿದ್ದೇವೆ. ಈಗ ನವೀಕರಿಸಿದರೆ 7 ದಿನ ಸೇರುತ್ತದೆ, ನಷ್ಟವಿಲ್ಲ.</p>
+          </section>
+
+          <!-- Renew payment (AccountPay · review step) — auto-shown when lapsed or
+               expiring (and on ?renew=1 for an active subscriber). Server re-prices. -->
+          <section class="dash-card only-lapsed only-expiring" id="renew">
             <div class="dc-head"><h2 class="dc-h">ನವೀಕರಿಸಿ</h2></div>
             <div class="mp-review">
               <div class="ck-promo">

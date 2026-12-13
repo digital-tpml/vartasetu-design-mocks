@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="../../mock.css" />
   <link rel="stylesheet" href="../../mobile-chrome.css" />
 </head>
-<body data-auth="sub">
+<body data-auth="sub" data-pcstate="ready">
 
   <div class="mockbar" role="toolbar" aria-label="Mock state switcher">
     <strong>Privacy · /[pub]/account/privacy</strong>
@@ -28,6 +28,12 @@
       <span class="lbl">Reader:</span>
       <button data-auth="sub" class="on" onclick="setAuth('sub')">Signed in</button>
       <button data-auth="anon" onclick="setAuth('anon')">Signed out</button>
+    </span>
+    <span class="mockbar-group">
+      <span class="lbl">State:</span>
+      <button data-pcstate="ready" class="on" onclick="setPcState('ready')">Ready</button>
+      <button data-pcstate="loading" onclick="setPcState('loading')">Loading</button>
+      <button data-pcstate="error" onclick="setPcState('error')">Save error</button>
     </span>
     <span class="mockbar-group">
       <span class="lbl">Theme:</span>
@@ -99,7 +105,19 @@
          row is a service title + optional note + a switch keyed on its recorded
          value. A per-service note renders as .pc-row-note (the component emits no
          per-group subtitle). -->
+    <!-- Loading skeleton (PrivacyCenter `loading`): consent config is being fetched. -->
+    <div class="pc-loading" aria-hidden="true">
+      <div class="pc-skel-card"><span class="pc-skel-h"></span><span class="pc-skel-row"></span><span class="pc-skel-row"></span></div>
+      <div class="pc-skel-card"><span class="pc-skel-h"></span><span class="pc-skel-row"></span><span class="pc-skel-row"></span></div>
+    </div>
+
     <div class="pc">
+      <!-- Save-error banner (a consent write failed; production retries on tap). -->
+      <div class="pc-saveerror" role="alert">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.4v.01"/></svg>
+        <span class="pc-se-txt">ಬದಲಾವಣೆ ಉಳಿಸಲಾಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</span>
+        <button class="pc-se-retry" type="button">ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</button>
+      </div>
       <!-- newsletters → ಇಮೇಲ್ ಸುದ್ದಿಪತ್ರ -->
       <section class="acct-card pc-group">
         <h2 class="pc-h">ಇಮೇಲ್ ಸುದ್ದಿಪತ್ರ</h2>
@@ -217,6 +235,11 @@
     function setAuth(state) {
       document.querySelectorAll('.mockbar [data-auth]').forEach((b) => b.classList.toggle('on', b.dataset.auth === state));
       document.body.setAttribute('data-auth', state);
+    }
+    // Consent-center fetch/save state: ready (groups) / loading (skeleton) / error (save failed).
+    function setPcState(state) {
+      document.querySelectorAll('.mockbar [data-pcstate]').forEach((b) => b.classList.toggle('on', b.dataset.pcstate === state));
+      document.body.setAttribute('data-pcstate', state);
     }
     // Three-state theme toggle
     function setTheme(mode) {
