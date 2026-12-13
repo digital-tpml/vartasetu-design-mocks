@@ -11,3 +11,7 @@ Thumbs.db
 # Local static-server / build scratch
 .cache/
 dist/
+
+# Internal review artifacts — keep local, do not publish to Pages
+audit-coverage.html
+AUDIT-mock-vs-live.md
