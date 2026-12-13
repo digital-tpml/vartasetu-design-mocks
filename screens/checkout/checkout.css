@@ -158,8 +158,69 @@ body[data-plan="bundle"] .pv-bundle,
 body[data-plan="pv"]     .pv-prem { display: inline; }
 
 /* Add-on row: Mayura for su & bundle, Sudha for my. Never on Prajavani Premium
-   (both magazines already included at the flat price). */
+   (both magazines already included at the flat price) or a single issue. */
 .ck-addon { display: none; }
 body[data-plan="su"]     .addon-my,
 body[data-plan="bundle"] .addon-my,
 body[data-plan="my"]     .addon-su { display: grid; }
+
+/* ── Single-issue plan (₹25 buy-this-issue) — no add-on, no promo, + upsell ── */
+body[data-plan="issue"] .pv-issue { display: inline; }
+body[data-plan="issue"] .ck-promo { display: none; }
+.ck-upsell { display: none; grid-template-columns: 1fr auto; gap: 10px 14px; align-items: center; margin-top: 16px; padding: 13px 14px; border: 1.5px solid color-mix(in srgb, var(--accent) 38%, var(--line)); border-radius: 9px; background: var(--accent-soft); text-decoration: none; }
+body[data-plan="issue"] .ck-upsell { display: grid; }
+.ck-upsell-l { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ck-upsell-k { font-family: var(--sans); font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.ck-upsell-h { font-family: var(--sans); font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.35; }
+.ck-upsell-sub { font-family: var(--sans); font-size: 11.5px; color: var(--muted); }
+.ck-upsell-btn { flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 16px; border-radius: 999px; background: var(--fill); color: var(--on-fill); font-family: var(--sans); font-size: 13px; font-weight: 700; white-space: nowrap; }
+.ck-upsell:hover .ck-upsell-btn { filter: brightness(1.08); }
+
+/* ── Outcome states (paying · success · failed · owned) ───────────────────── */
+body[data-ck="paying"]  .step--review, body[data-ck="paying"]  .step--signin,
+body[data-ck="success"] .step--review, body[data-ck="success"] .step--signin,
+body[data-ck="failed"]  .step--review, body[data-ck="failed"]  .step--signin,
+body[data-ck="owned"]   .step--review, body[data-ck="owned"]   .step--signin { display: none !important; }
+body[data-ck="paying"]  .step--paying  { display: flex; }
+body[data-ck="success"] .step--success { display: flex; }
+body[data-ck="failed"]  .step--failed  { display: flex; }
+body[data-ck="owned"]   .step--owned   { display: flex; }
+body[data-ck="paying"] .ck-plans, body[data-ck="success"] .ck-plans, body[data-ck="owned"] .ck-plans { display: none; }
+
+.ck-outcome { flex-direction: column; align-items: center; text-align: center; gap: 2px; padding: 10px 2px 4px; }
+.ck-outcome-ico { display: inline-flex; align-items: center; justify-content: center; width: 58px; height: 58px; border-radius: 999px; margin-bottom: 10px; }
+.ck-outcome-ico--ok { background: color-mix(in srgb, #1A7F4B 14%, transparent); color: #1A7F4B; }
+.ck-outcome-ico--err { background: color-mix(in srgb, #B3261E 13%, transparent); color: #B3261E; }
+.ck-outcome-h { font-family: var(--display); font-weight: 700; font-size: 22px; margin: 0; color: var(--ink); }
+.ck-outcome-sub { font-family: var(--sans); font-size: 13.5px; line-height: 1.6; color: var(--body); margin: 6px auto 0; max-width: 36ch; }
+.ck-outcome-sub b { color: var(--ink); font-weight: 700; }
+.ck-outcome-meta { font-family: var(--sans); font-size: 12px; color: var(--muted); margin-top: 12px; }
+.ck-outcome-meta b { color: var(--ink); font-weight: 700; }
+.ck-outcome-acts { display: flex; flex-direction: column; gap: 10px; width: 100%; margin-top: 20px; }
+.ck-obtn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 18px; border-radius: 8px; font-family: var(--sans); font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; border: 1.5px solid transparent; box-sizing: border-box; }
+.ck-obtn--primary { background: var(--fill); color: var(--on-fill); }
+.ck-obtn--primary:hover { filter: brightness(1.06); }
+.ck-obtn--ghost { background: transparent; color: var(--accent); border-color: var(--accent); }
+.ck-obtn--ghost:hover { background: var(--accent-soft); }
+.ck-outcome-note { font-family: var(--sans); font-size: 11.5px; line-height: 1.5; color: var(--muted); margin-top: 14px; }
+.ck-outcome-note a { color: var(--accent); font-weight: 700; text-decoration: none; }
+.ck-outcome-note a:hover { text-decoration: underline; }
+
+/* Paying spinner */
+.ck-spinner { width: 34px; height: 34px; border-radius: 999px; border: 3px solid var(--line); border-top-color: var(--accent); animation: ck-spin .8s linear infinite; margin-bottom: 14px; }
+@keyframes ck-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ck-spinner { animation-duration: 2.4s; } }
+
+/* Owned → add-the-other-title (prorated). Mirrors live /su/subscribe for a sub. */
+.ck-addother { display: none; grid-template-columns: 1fr auto; column-gap: 12px; row-gap: 4px; width: 100%; margin-top: 18px; padding: 14px; border: 1.5px solid color-mix(in srgb, #0E6FA0 40%, var(--line)); border-radius: 9px; background: color-mix(in srgb, #0E6FA0 7%, transparent); text-align: left; box-sizing: border-box; }
+body[data-plan="su"] .step--owned .ck-addother--my { display: grid; }
+body[data-plan="my"] .step--owned .ck-addother--su { display: grid; }
+.ck-addother-k { grid-column: 1 / -1; font-family: var(--sans); font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #0E6FA0; }
+.ck-addother-name { grid-column: 1; align-self: baseline; font-family: var(--sans); font-size: 14px; font-weight: 700; color: var(--ink); }
+.ck-addother-price { grid-column: 2; grid-row: 2; justify-self: end; align-self: baseline; font-family: var(--display); font-weight: 700; font-size: 18px; color: #0E6FA0; }
+.ck-addother-sub { grid-column: 1 / -1; font-family: var(--sans); font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+.ck-addother-btn { grid-column: 1 / -1; display: inline-flex; align-items: center; justify-content: center; min-height: 42px; margin-top: 6px; border-radius: 999px; background: #0E6FA0; color: #fff; font-family: var(--sans); font-size: 13px; font-weight: 700; text-decoration: none; }
+.ck-addother-btn:hover { filter: brightness(1.06); }
+.ck-owned-both { display: none; font-family: var(--sans); font-size: 13px; color: var(--body); margin: 16px 0 0; padding: 12px 14px; border-radius: 9px; background: var(--surface); border: 1px solid var(--line); }
+body[data-plan="bundle"] .step--owned .ck-owned-both,
+body[data-plan="pv"]     .step--owned .ck-owned-both { display: block; }

@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="../../mock.css" />
   <link rel="stylesheet" href="../../mobile-chrome.css" />
 </head>
-<body data-account="signed" data-plan="su">
+<body data-account="signed" data-plan="su" data-ck="review">
 
   <!-- MOCK STATE SWITCHER — not production chrome. Delete on port. -->
   <div class="mockbar" role="toolbar" aria-label="Mock state switcher">
@@ -25,11 +25,20 @@
       <button data-plan="my" onclick="setPlan('my')">Mayura</button>
       <button data-plan="bundle" onclick="setPlan('bundle')">Bundle</button>
       <button data-plan="pv" onclick="setPlan('pv')">PV ಪ್ರೀಮಿಯಂ</button>
+      <button data-plan="issue" onclick="setPlan('issue')">Single issue</button>
     </span>
     <span class="mockbar-group">
       <span class="lbl">Account:</span>
       <button data-account="signed" class="on" onclick="setAccount('signed')">Signed-in</button>
       <button data-account="guest" onclick="setAccount('guest')">Guest</button>
+    </span>
+    <span class="mockbar-group">
+      <span class="lbl">State:</span>
+      <button data-ck="review" class="on" onclick="setCk('review')">Review</button>
+      <button data-ck="paying" onclick="setCk('paying')">Paying</button>
+      <button data-ck="success" onclick="setCk('success')">Success</button>
+      <button data-ck="failed" onclick="setCk('failed')">Failed</button>
+      <button data-ck="owned" onclick="setCk('owned')">Already sub</button>
     </span>
     <span class="mockbar-group">
       <span class="lbl">Theme:</span>
@@ -87,10 +96,10 @@
         <div class="step step--review ck-review">
           <div class="ck-line ck-line-main">
             <div class="ck-line-l">
-              <span class="ck-line-name"><span class="pv pv-su pv-my pv-bundle">ಡಿಜಿಟಲ್ ಚಂದಾ · 1 ವರ್ಷ</span><span class="pv pv-prem">ಪ್ರಜಾವಾಣಿ ಪ್ರೀಮಿಯಂ · 1 ವರ್ಷ</span></span>
-              <span class="ck-line-sub"><span class="pv pv-su pv-my pv-bundle">ವೆಬ್ ಮತ್ತು ಇ-ಮ್ಯಾಗಜಿನ್ · ಡಿಸೆಂಬರ್ 11, 2027ರವರೆಗೆ</span><span class="pv pv-prem">ಇ-ಪೇಪರ್ + ಸುಧಾ + ಮಯೂರ · ಡಿಸೆಂಬರ್ 11, 2027ರವರೆಗೆ</span></span>
+              <span class="ck-line-name"><span class="pv pv-su pv-my pv-bundle">ಡಿಜಿಟಲ್ ಚಂದಾ · 1 ವರ್ಷ</span><span class="pv pv-prem">ಪ್ರಜಾವಾಣಿ ಪ್ರೀಮಿಯಂ · 1 ವರ್ಷ</span><span class="pv pv-issue">ಈ ಸಂಚಿಕೆ · ಡಿಸೆಂಬರ್ 17, 2026</span></span>
+              <span class="ck-line-sub"><span class="pv pv-su pv-my pv-bundle">ವೆಬ್ ಮತ್ತು ಇ-ಮ್ಯಾಗಜಿನ್ · ಡಿಸೆಂಬರ್ 11, 2027ರವರೆಗೆ</span><span class="pv pv-prem">ಇ-ಪೇಪರ್ + ಸುಧಾ + ಮಯೂರ · ಡಿಸೆಂಬರ್ 11, 2027ರವರೆಗೆ</span><span class="pv pv-issue">ಸುಧಾ · ವೆಬ್ + ಇ-ಮ್ಯಾಗಜಿನ್ · ಕಾಯಂ ಪ್ರವೇಶ</span></span>
             </div>
-            <span class="ck-line-price"><span class="pv pv-su pv-bundle">₹599</span><span class="pv pv-my">₹399</span><span class="pv pv-prem">₹999</span></span>
+            <span class="ck-line-price"><span class="pv pv-su pv-bundle">₹599</span><span class="pv pv-my">₹399</span><span class="pv pv-prem">₹999</span><span class="pv pv-issue">₹25</span></span>
           </div>
 
           <!-- Add-on: Mayura (shown for Sudha & Bundle; checked on Bundle) -->
@@ -119,6 +128,16 @@
             </span>
           </label>
 
+          <!-- Single-issue upsell — nudge from a ₹25 one-off to the ₹599 year. -->
+          <a class="ck-upsell" href="#" onclick="setPlan('su');return false;">
+            <span class="ck-upsell-l">
+              <span class="ck-upsell-k">ಹೆಚ್ಚು ಉಳಿಸಿ</span>
+              <span class="ck-upsell-h">ಇಡೀ ವರ್ಷ ₹599ಕ್ಕೆ — 52 ಸಂಚಿಕೆ</span>
+              <span class="ck-upsell-sub">ಪ್ರತಿ ಸಂಚಿಕೆ ₹11.5 · ಈ ಒಂದು ಸಂಚಿಕೆ ₹25</span>
+            </span>
+            <span class="ck-upsell-btn">ಚಂದಾ ಆಗಿ</span>
+          </a>
+
           <!-- Promo -->
           <div class="ck-promo">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M20.59 13.41 11 3.83A2 2 0 0 0 9.59 3.24L4 3a1 1 0 0 0-1 1l.24 5.59a2 2 0 0 0 .59 1.41l9.58 9.58a2 2 0 0 0 2.83 0l4.35-4.35a2 2 0 0 0 0-2.82z"/><circle cx="7.5" cy="7.5" r="1.2" fill="currentColor" stroke="none"/></svg>
@@ -128,14 +147,14 @@
 
           <!-- Breakdown -->
           <div class="ck-breakdown">
-            <div class="ck-bd-row"><span>ಉಪಮೊತ್ತ</span><span><span class="pv pv-su">₹599</span><span class="pv pv-my">₹399</span><span class="pv pv-bundle">₹799</span><span class="pv pv-prem">₹999</span></span></div>
+            <div class="ck-bd-row"><span>ಉಪಮೊತ್ತ</span><span><span class="pv pv-su">₹599</span><span class="pv pv-my">₹399</span><span class="pv pv-bundle">₹799</span><span class="pv pv-prem">₹999</span><span class="pv pv-issue">₹25</span></span></div>
             <div class="ck-bd-rule" aria-hidden="true"></div>
-            <div class="ck-bd-total"><span>ಒಟ್ಟು</span><b><span class="pv pv-su">₹599</span><span class="pv pv-my">₹399</span><span class="pv pv-bundle">₹799</span><span class="pv pv-prem">₹999</span></b></div>
+            <div class="ck-bd-total"><span>ಒಟ್ಟು</span><b><span class="pv pv-su">₹599</span><span class="pv pv-my">₹399</span><span class="pv pv-bundle">₹799</span><span class="pv pv-prem">₹999</span><span class="pv pv-issue">₹25</span></b></div>
           </div>
 
           <p class="ck-terms ck-terms-lead">ಒಂದು ಬಾರಿ ಪಾವತಿ · ಸ್ವಯಂ ನವೀಕರಣ ಇಲ್ಲ</p>
 
-          <button class="ck-pay-cta" type="button"><span class="pv pv-su">₹599</span><span class="pv pv-my">₹399</span><span class="pv pv-bundle">₹799</span><span class="pv pv-prem">₹999</span>&nbsp;ಪಾವತಿಸಿ</button>
+          <button class="ck-pay-cta" type="button" onclick="setCk('paying')"><span class="pv pv-su">₹599</span><span class="pv pv-my">₹399</span><span class="pv pv-bundle">₹799</span><span class="pv pv-prem">₹999</span><span class="pv pv-issue">₹25</span>&nbsp;ಪಾವತಿಸಿ</button>
         </div>
 
         <!-- ── SIGN IN (guest: plan chosen, prove identity before pay) ──────── -->
@@ -162,6 +181,69 @@
           <a class="ck-email-btn" href="#">ಇಮೇಲ್ ಅಥವಾ ಮೊಬೈಲ್ ಮೂಲಕ ಮುಂದುವರಿಯಿರಿ</a>
 
           <p class="ck-signin-hint">ಪ್ರವೇಶಿಸಿದ ನಂತರ ಇದೇ ಪುಟಕ್ಕೆ ಮರಳುತ್ತೀರಿ — ಆಯ್ಕೆ ಉಳಿಯುತ್ತದೆ.</p>
+        </div>
+
+        <!-- ── PAYING (Razorpay window open; this page waits) ───────────────── -->
+        <div class="step step--paying ck-outcome">
+          <span class="ck-spinner" aria-hidden="true"></span>
+          <h2 class="ck-outcome-h">ಪಾವತಿ ಪ್ರಕ್ರಿಯೆಯಲ್ಲಿದೆ…</h2>
+          <p class="ck-outcome-sub">ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಅಥವಾ UPI ವಿಂಡೋದಲ್ಲಿ ಪಾವತಿ ಪೂರ್ಣಗೊಳಿಸಿ. ಈ ಪುಟವನ್ನು ಮುಚ್ಚಬೇಡಿ ಅಥವಾ ಹಿಂತಿರುಗಬೇಡಿ.</p>
+          <p class="ck-outcome-meta"><span class="pv pv-su pv-bundle">ಸುಧಾ ಡಿಜಿಟಲ್ ಚಂದಾ</span><span class="pv pv-my">ಮಯೂರ ಡಿಜಿಟಲ್ ಚಂದಾ</span><span class="pv pv-prem">ಪ್ರಜಾವಾಣಿ ಪ್ರೀಮಿಯಂ</span><span class="pv pv-issue">ಈ ಸಂಚಿಕೆ</span> · <b><span class="pv pv-su">₹599</span><span class="pv pv-my">₹399</span><span class="pv pv-bundle">₹799</span><span class="pv pv-prem">₹999</span><span class="pv pv-issue">₹25</span></b></p>
+        </div>
+
+        <!-- ── SUCCESS (payment captured; entitlement granted) ──────────────── -->
+        <div class="step step--success ck-outcome">
+          <span class="ck-outcome-ico ck-outcome-ico--ok" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <h2 class="ck-outcome-h">ಪಾವತಿ ಯಶಸ್ವಿ</h2>
+          <p class="ck-outcome-sub"><span class="pv pv-su pv-my pv-bundle pv-prem">ನಿಮ್ಮ ಚಂದಾ ಸಕ್ರಿಯವಾಗಿದೆ — ಡಿಸೆಂಬರ್ 11, 2027ರವರೆಗೆ ಎಲ್ಲಾ ಲೇಖನ ಓದಿ.</span><span class="pv pv-issue">ಈ ಸಂಚಿಕೆ ಈಗ ನಿಮ್ಮ ಬಳಿ ಇದೆ — ಎಲ್ಲಾ ಲೇಖನ ಓದಿ.</span></p>
+          <p class="ck-outcome-meta">ಆರ್ಡರ್ <b>#VS-2026-0M4T9K</b> · <span class="pv pv-su">₹599</span><span class="pv pv-my">₹399</span><span class="pv pv-bundle">₹799</span><span class="pv pv-prem">₹999</span><span class="pv pv-issue">₹25</span> ಪಾವತಿ</p>
+          <div class="ck-outcome-acts">
+            <a class="ck-obtn ck-obtn--primary" href="../home/">ಓದಲು ಆರಂಭಿಸಿ</a>
+            <a class="ck-obtn ck-obtn--ghost" href="../receipt/">ರಸೀದಿ ನೋಡಿ</a>
+          </div>
+          <p class="ck-outcome-note">ರಸೀದಿಯನ್ನು ನಿಮ್ಮ ಇಮೇಲ್‌ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ.</p>
+        </div>
+
+        <!-- ── FAILED (declined; no charge) ─────────────────────────────────── -->
+        <div class="step step--failed ck-outcome">
+          <span class="ck-outcome-ico ck-outcome-ico--err" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.4v.01"/></svg></span>
+          <h2 class="ck-outcome-h">ಪಾವತಿ ಪೂರ್ಣಗೊಳ್ಳಲಿಲ್ಲ</h2>
+          <p class="ck-outcome-sub">ವಹಿವಾಟು ತಿರಸ್ಕೃತವಾಗಿದೆ. <b>ನಿಮ್ಮ ಖಾತೆಯಿಂದ ಹಣ ಕಡಿತವಾಗಿಲ್ಲ.</b> ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ ಅಥವಾ ಬೇರೆ ವಿಧಾನ ಬಳಸಿ.</p>
+          <p class="ck-outcome-meta">ಕಾರಣ: ಬ್ಯಾಂಕ್ ದೃಢೀಕರಣ ವಿಫಲ · ಉಲ್ಲೇಖ <b>#VS-ERR-5521</b></p>
+          <div class="ck-outcome-acts">
+            <button class="ck-obtn ck-obtn--primary" type="button" onclick="setCk('review')">ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</button>
+            <a class="ck-obtn ck-obtn--ghost" href="../subscribe-sumy/">ಬೇರೆ ಯೋಜನೆ ನೋಡಿ</a>
+          </div>
+          <p class="ck-outcome-note">ಹಣ ಕಡಿತವಾಗಿಯೂ ಚಂದಾ ಬಂದಿಲ್ಲವೆ? <a href="#">ನಮಗೆ ಬರೆಯಿರಿ</a> — ಪೂರ್ಣ ಹಿಂಪಾವತಿ.</p>
+        </div>
+
+        <!-- ── OWNED / already subscribed — add the OTHER title (prorated).
+             Grounded in live /su/subscribe shown to a Sudha subscriber. ────── -->
+        <div class="step step--owned ck-outcome">
+          <span class="ck-outcome-ico ck-outcome-ico--ok" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <h2 class="ck-outcome-h">ನೀವು ಈಗಾಗಲೇ ಚಂದಾದಾರರು</h2>
+          <p class="ck-outcome-sub"><span class="pv pv-su">ಸುಧಾ ಚಂದಾ</span><span class="pv pv-my">ಮಯೂರ ಚಂದಾ</span><span class="pv pv-bundle pv-prem">ನಿಮ್ಮ ಚಂದಾ</span> ಡಿಸೆಂಬರ್ 11, 2027ರವರೆಗೆ ಸಕ್ರಿಯ. ಅದೇ ಅವಧಿಗೆ ಮತ್ತೆ ಪಾವತಿ ಬೇಡ.</p>
+
+          <div class="ck-addother ck-addother--my">
+            <span class="ck-addother-k">ಶಿಫಾರಸು · ಒಂದೇ ಅವಧಿ</span>
+            <span class="ck-addother-name">ಮಯೂರವನ್ನೂ ಸೇರಿಸಿ</span>
+            <span class="ck-addother-price">₹117</span>
+            <span class="ck-addother-sub">ನಿಮ್ಮ ಸುಧಾ ಅವಧಿಗೇ ಸೇರಿಸಿ · ಪ್ರೊರೇಟ್ ಬೆಲೆ · ಒಂದೇ ನವೀಕರಣ</span>
+            <a class="ck-addother-btn" href="../account/">ಖಾತೆಯಲ್ಲಿ ಸೇರಿಸಿ</a>
+          </div>
+          <div class="ck-addother ck-addother--su">
+            <span class="ck-addother-k">ಶಿಫಾರಸು · ಒಂದೇ ಅವಧಿ</span>
+            <span class="ck-addother-name">ಸುಧಾವನ್ನೂ ಸೇರಿಸಿ</span>
+            <span class="ck-addother-price">₹350</span>
+            <span class="ck-addother-sub">ನಿಮ್ಮ ಮಯೂರ ಅವಧಿಗೇ ಸೇರಿಸಿ · ಪ್ರೊರೇಟ್ ಬೆಲೆ · ಒಂದೇ ನವೀಕರಣ</span>
+            <a class="ck-addother-btn" href="../account/">ಖಾತೆಯಲ್ಲಿ ಸೇರಿಸಿ</a>
+          </div>
+          <p class="ck-owned-both">ಸುಧಾ ಮತ್ತು ಮಯೂರ ಎರಡೂ ನಿಮ್ಮ ಚಂದಾದಲ್ಲಿ ಸೇರಿವೆ.</p>
+
+          <div class="ck-outcome-acts">
+            <a class="ck-obtn ck-obtn--primary" href="../account/">ಖಾತೆ ನೋಡಿ</a>
+            <a class="ck-obtn ck-obtn--ghost" href="../home/">ಓದಲು ಹೋಗಿ</a>
+          </div>
         </div>
 
       </div>
@@ -215,6 +297,10 @@
     function setAccount(which) {
       document.querySelectorAll('.mockbar [data-account]').forEach((b) => b.classList.toggle('on', b.dataset.account === which));
       document.body.setAttribute('data-account', which);
+    }
+    function setCk(state) {
+      document.querySelectorAll('.mockbar [data-ck]').forEach((b) => b.classList.toggle('on', b.dataset.ck === state));
+      document.body.setAttribute('data-ck', state);
     }
     function setTheme(mode) {
       document.querySelectorAll('.mockbar [data-theme]').forEach((b) => b.classList.toggle('on', b.dataset.theme === mode));
