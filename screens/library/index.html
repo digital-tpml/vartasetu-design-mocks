@@ -11,8 +11,9 @@
   <link rel="stylesheet" href="../../base.css" />
   <link rel="stylesheet" href="library.css" />
   <link rel="stylesheet" href="../../mock.css" />
+  <link rel="stylesheet" href="../../mobile-chrome.css" />
 </head>
-<body>
+<body data-nav="library">
 
   <!-- MOCK STATE SWITCHER — not production chrome. Delete on port. -->
   <div class="mockbar" role="toolbar" aria-label="Mock state switcher">
@@ -239,5 +240,6 @@
       sections.forEach((s) => { s.hidden = year !== 'all' && s.dataset.year !== year; });
     });
   </script>
+  <script src="../../mobile-chrome.js" defer></script>
 </body>
 </html>

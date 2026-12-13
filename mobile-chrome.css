@@ -21,8 +21,10 @@
 .mnav-top, .mnav, .mnav-scrim { display: none; }
 
 @media (max-width: 720px) {
-  /* ---- hide the desktop chrome (whether inlined per-screen or from chrome.css) */
-  .util, .bar, .secnav { display: none !important; }
+  /* ---- hide the desktop chrome (whether inlined per-screen or from chrome.css)
+     .util/.bar/.secnav = the shared masthead; .ahead = the reading screens'
+     top bar (article-paywall); .whead = the subscribe page's wordmark bar. */
+  .util, .bar, .secnav, .ahead, .whead { display: none !important; }
 
   /* ---- fixed phone top bar ------------------------------------------------ */
   .mnav-top {
@@ -105,14 +107,17 @@
   body.mnav-open .mnav { transform: translateX(0); }
   body.mnav-open .mnav-scrim { opacity: 1; pointer-events: auto; }
 
-  /* ---- reader-aware account/sign-in line (publication convention) --------- */
-  body[data-reader="guest"] .mnav .m-only-sub { display: none; }
-  body[data-reader="sub"]   .mnav .m-only-guest { display: none; }
-  /* account-cluster convention (data-auth): anon = sign-in, else = account */
-  body[data-auth="guest"] .mnav .m-only-guest,
-  body[data-auth="sub"]   .mnav .m-only-guest { display: none; }
+  /* ---- reader-aware account/sign-in line ---------------------------------
+     Default = signed-out → ಪ್ರವೇಶ. Logged-in states (publication data-reader=
+     sub, or account-cluster data-auth=guest|sub, both "logged in") → ನನ್ನ ಖಾತೆ. */
+  .mnav .m-only-sub { display: none; }
+  .mnav .m-only-guest { display: block; }
+  body[data-reader="sub"] .mnav .m-only-sub,
   body[data-auth="guest"] .mnav .m-only-sub,
   body[data-auth="sub"]   .mnav .m-only-sub { display: block; }
+  body[data-reader="sub"] .mnav .m-only-guest,
+  body[data-auth="guest"] .mnav .m-only-guest,
+  body[data-auth="sub"]   .mnav .m-only-guest { display: none; }
 }
 
 /* Effective-dark glyph swap must live OUTSIDE the width query so it tracks the

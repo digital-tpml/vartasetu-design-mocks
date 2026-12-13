@@ -11,8 +11,9 @@
   <link rel="stylesheet" href="../../base.css" />
   <link rel="stylesheet" href="flipbook-landing.css" />
   <link rel="stylesheet" href="../../mock.css" />
+  <link rel="stylesheet" href="../../mobile-chrome.css" />
 </head>
-<body>
+<body data-nav="emag">
 
   <!-- MOCK STATE SWITCHER — not production chrome. Delete on port. -->
   <div class="mockbar" role="toolbar" aria-label="Mock state switcher">
@@ -184,5 +185,6 @@
       if (mode === 'system') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', mode);
     }
   </script>
+  <script src="../../mobile-chrome.js" defer></script>
 </body>
 </html>

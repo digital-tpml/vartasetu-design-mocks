@@ -11,8 +11,9 @@
   <link rel="stylesheet" href="../../base.css" />
   <link rel="stylesheet" href="edition.css" />
   <link rel="stylesheet" href="../../mock.css" />
+  <link rel="stylesheet" href="../../mobile-chrome.css" />
 </head>
-<body data-reader="guest">
+<body data-reader="guest" data-nav="edition">
 
   <!-- MOCK STATE SWITCHER — not production chrome. Delete on port. -->
   <div class="mockbar" role="toolbar" aria-label="Mock state switcher">
@@ -234,5 +235,6 @@
       if (mode === 'system') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', mode);
     }
   </script>
+  <script src="../../mobile-chrome.js" defer></script>
 </body>
 </html>

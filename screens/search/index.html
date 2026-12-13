@@ -12,8 +12,9 @@
   <link rel="stylesheet" href="../../chrome.css" />
   <link rel="stylesheet" href="search.css" />
   <link rel="stylesheet" href="../../mock.css" />
+  <link rel="stylesheet" href="../../mobile-chrome.css" />
 </head>
-<body data-auth="anon">
+<body data-auth="anon" data-nav="search">
 
   <!-- MOCK CONTROL DOCK — not production chrome. Delete on port. -->
   <div class="mockbar" role="toolbar" aria-label="Mock state switcher">
@@ -325,5 +326,6 @@
       document.querySelectorAll('.sr .sb[data-state]').forEach((p) => { p.hidden = p.dataset.state !== s; });
     }
   </script>
+  <script src="../../mobile-chrome.js" defer></script>
 </body>
 </html>
