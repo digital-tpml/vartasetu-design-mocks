@@ -1631,3 +1631,80 @@ body .mtop {
 #spreadFree .leaf { flex: 0 0 auto; height: 94%; width: auto; }
 #spreadFree .rep-page { height: 100%; width: auto; max-width: none; max-height: 100%; }
 #root[data-vp="mobile"] #spreadFree .rep-page { margin: 0 auto; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   READING MODES · ISSUE PICKER · PAGE DRAWER  (added to ground the mock in the
+   live reader: ಒಂದು ಪುಟ / ಜೋಡಿ ಪುಟ / ಸ್ಕ್ರಾಲ್, the centred ಸಂಚಿಕೆಗಳు modal, and
+   the "Show thumbnails" bottom strip). Mode layouts are scoped to #deck[data-mode];
+   the default double-spread is untouched.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── ಒಂದು ಪುಟ (single): one page, centred ── */
+#deck[data-mode="single"] #spreadFree .leaf + .leaf { display: none; }
+
+/* ── ಸ್ಕ್ರಾಲ್ (scroll): a vertical reel of pages the stage scrolls through ── */
+#deck[data-mode="scroll"] .zoomwrap { align-items: flex-start; justify-content: center; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; }
+#deck[data-mode="scroll"] #spreadFree {
+  flex-direction: column; height: auto; max-height: none; align-items: center;
+  gap: 20px; padding: 20px 0 36px; width: min(66%, 440px);
+}
+#deck[data-mode="scroll"] #spreadFree .leaf { height: auto; width: 100%; box-shadow: 0 6px 22px rgba(var(--accent-rgb),.18); }
+#deck[data-mode="scroll"] #spreadFree .rep-page { height: auto; width: 100%; max-width: none; max-height: none; }
+
+/* The "62 more pages continue below" rail — scroll-mode only. */
+.scroll-only { display: none; }
+#deck[data-mode="scroll"] .scroll-only { display: flex; }
+.scroll-more { align-items: center; gap: 12px; width: 100%; padding: 2px 4px; }
+.scroll-more-rule { flex: 1; height: 1px; background: rgba(var(--accent-rgb),.3); }
+.scroll-more-txt { font-size: 12.5px; color: var(--ink); opacity: .7; white-space: nowrap; }
+
+/* ── ಸಂಚಿಕೆಗಳು — centred issue-picker modal (desktop + mobile) ── */
+.emag-issues-backdrop { position: fixed; inset: 0; z-index: 56; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; padding: 24px; }
+.emag-issues {
+  width: 100%; max-width: 680px; max-height: 84vh; display: flex; flex-direction: column; overflow: hidden;
+  background: var(--surround-2); color: var(--ink); border-radius: 14px; box-shadow: 0 24px 64px rgba(0,0,0,.42);
+}
+.emag-issues-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 10px 14px 20px; border-bottom: 1px solid rgba(var(--accent-rgb),.16);
+  font-family: var(--serif, inherit); font-weight: 700; font-size: 18px; color: var(--accent);
+}
+.emag-issues-head button { display: inline-flex; width: 40px; height: 40px; align-items: center; justify-content: center; border: 0; background: none; color: var(--ink); cursor: pointer; opacity: .85; }
+.emag-issues-head button:hover { opacity: 1; }
+.emag-issues-grid { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding: 18px 20px; scrollbar-width: thin; }
+.issue-cell { border: 0; background: none; cursor: pointer; padding: 0; display: flex; flex-direction: column; gap: 7px; align-items: stretch; }
+.issue-cover {
+  position: relative; aspect-ratio: 3 / 4; border-radius: 6px; overflow: hidden;
+  display: flex; align-items: flex-start; justify-content: center; padding-top: 16%;
+  background: linear-gradient(160deg, #7A1320, #5E0F18);
+  box-shadow: 0 4px 14px rgba(var(--accent-rgb),.22); border: 1px solid rgba(0,0,0,.06);
+  transition: transform .14s ease, box-shadow .14s ease;
+}
+.issue-cover--b { background: linear-gradient(160deg, #2E5B4F, #1C3B33); }
+.issue-cover--c { background: linear-gradient(160deg, #6A4A86, #4A2F63); }
+.issue-cover--d { background: linear-gradient(160deg, #A85A24, #7A3E16); }
+.issue-cell:hover .issue-cover { transform: translateY(-2px); box-shadow: 0 9px 22px rgba(var(--accent-rgb),.32); }
+.ic-mast { font-family: var(--display); font-weight: 800; font-size: 22px; color: #fff; letter-spacing: .02em; text-shadow: 0 1px 4px rgba(0,0,0,.35); }
+.ic-badge { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); white-space: nowrap; background: var(--gold); color: #14100E; font-size: 11.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px; }
+.issue-cell.is-current .issue-cover { outline: 2.5px solid var(--gold); outline-offset: 2px; }
+.issue-date { font-size: 12.5px; font-weight: 600; color: var(--ink); text-align: center; }
+.issue-cell.is-current .issue-date { color: var(--accent); font-weight: 700; }
+.emag-issues-foot { display: flex; align-items: center; gap: 10px; padding: 12px 20px; border-top: 1px solid rgba(var(--accent-rgb),.16); font-size: 13px; color: var(--ink); }
+.emag-issues-foot label { font-weight: 600; }
+.emag-issues-foot input[type="date"] { font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surround-2); color: var(--ink); }
+
+/* ── Page drawer — composed filmstrip tiles (real scans are 403-gated) ──
+   The page-number span keeps the shared .filmstrip-cell span styling; .fc-mini is
+   reset to a static composed leaf (higher specificity than that span rule). */
+.filmstrip-list[hidden] { display: none; }
+.filmstrip-cell { width: 40px; }
+.filmstrip-cell .fc-mini {
+  position: static; display: block; width: 40px; height: 56px; padding: 0; color: inherit;
+  background: #FAF5EC; border: 1px solid rgba(0,0,0,.14); border-radius: 3px; box-sizing: border-box; overflow: hidden;
+}
+:root[data-theme="dark"] .filmstrip-cell .fc-mini,
+:root:not([data-theme="light"]) .filmstrip-cell .fc-mini { background: #EFE7D8; }
+.filmstrip-cell .fc-mini.fc-photo { background: linear-gradient(#FAF5EC 54%, #C9BBA4 54%); }
+.filmstrip-cell .fc-mini.fc-cover { position: relative; background: linear-gradient(160deg, #7A1320, #5E0F18); border-color: rgba(0,0,0,.2); }
+.filmstrip-cell .fc-mini.fc-cover::before { content: ""; position: absolute; left: 50%; top: 10px; transform: translateX(-50%); width: 60%; height: 4px; border-radius: 2px; background: var(--gold); }
+.filmstrip-cell.is-current .fc-mini { box-shadow: inset 0 0 0 2px var(--gold); }

@@ -89,11 +89,66 @@
   if (contentsClose) contentsClose.addEventListener("click", function () { toggleContents(false); });
   contentsBackdrop.addEventListener("click", function (e) { if (e.target === contentsBackdrop) toggleContents(false); });
 
+  // ── Reading mode (ಒಂದು / ಜೋಡಿ / ಸ್ಕ್ರಾಲ್) — sets data-mode on #deck; the CSS
+  //    swaps the stage layout. Production decides this in the Viewer; here the
+  //    toolbar seg + the mock switcher both drive it. ──
+  var deck      = document.getElementById("deck");
+  var modeBtns  = [].slice.call(document.querySelectorAll(".topbar .mode-btn"));
+  var modeMock  = [].slice.call(document.querySelectorAll(".mockbar [data-setmode]"));
+  function setMode(mode) {
+    if (deck) deck.setAttribute("data-mode", mode);
+    modeBtns.forEach(function (b) {
+      var on = b.getAttribute("data-mode") === mode;
+      b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on));
+    });
+    modeMock.forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-setmode") === mode); });
+  }
+  modeBtns.forEach(function (b) { b.addEventListener("click", function () { setMode(b.getAttribute("data-mode")); }); });
+  modeMock.forEach(function (b) { b.addEventListener("click", function () { setMode(b.getAttribute("data-setmode")); }); });
+
+  // ── ಸಂಚಿಕೆಗಳು issue picker (centred modal) — toolbar button, mock switcher,
+  //    close button + backdrop/Esc dismiss. ──
+  var issuesBackdrop = document.getElementById("issuesBackdrop");
+  var issuesBtn      = document.getElementById("issuesBtn");
+  var issuesClose    = document.getElementById("issuesClose");
+  function toggleIssues(force) {
+    var show = typeof force === "boolean" ? force : issuesBackdrop.hidden;
+    issuesBackdrop.hidden = !show;
+    if (issuesBtn) issuesBtn.classList.toggle("on", show);
+  }
+  if (issuesBtn) issuesBtn.addEventListener("click", function () { toggleIssues(); });
+  [].slice.call(document.querySelectorAll('[data-issues="toggle"]')).forEach(function (b) {
+    b.addEventListener("click", function () { toggleIssues(); });
+  });
+  if (issuesClose) issuesClose.addEventListener("click", function () { toggleIssues(false); });
+  issuesBackdrop.addEventListener("click", function (e) { if (e.target === issuesBackdrop) toggleIssues(false); });
+
+  // ── Page drawer (the "Show thumbnails" filmstrip) — the tab + the mock switcher
+  //    expand/collapse the horizontal reel. ──
+  var filmTab  = document.getElementById("filmstripTab");
+  var filmList = document.getElementById("filmstripList");
+  var filmCaret = filmTab ? filmTab.querySelector(".filmstrip-caret") : null;
+  function toggleFilm(force) {
+    var show = typeof force === "boolean" ? force : filmList.hidden;
+    filmList.hidden = !show;
+    if (filmTab) {
+      filmTab.setAttribute("aria-expanded", String(show));
+      filmTab.title = show ? "Hide thumbnails" : "Show thumbnails";
+    }
+    if (filmCaret) filmCaret.textContent = show ? "▾" : "▴";
+  }
+  if (filmTab) filmTab.addEventListener("click", function () { toggleFilm(); });
+  [].slice.call(document.querySelectorAll('[data-film="toggle"]')).forEach(function (b) {
+    b.addEventListener("click", function () { toggleFilm(); });
+  });
+
   // Esc closes whichever overlay is open.
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
-    if (!sheetBackdrop.hidden) toggleSheet(false);
+    if (!issuesBackdrop.hidden) toggleIssues(false);
+    else if (!sheetBackdrop.hidden) toggleSheet(false);
     else if (!contentsBackdrop.hidden) toggleContents(false);
+    else if (filmList && !filmList.hidden) toggleFilm(false);
   });
 
   // ── Gutter arrows cycle the demo states so the reviewer can click through. ──
