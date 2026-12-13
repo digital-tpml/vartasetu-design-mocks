@@ -168,10 +168,7 @@ body:not([data-reader="owner"])  .r-owner   { display: none !important; }
 body:not([data-reader="lapsed"]) .r-lapsed  { display: none !important; }
 body[data-reader="lapsed"]       .r-convert { display: none !important; }
 
-/* owner access chip — "you own this single issue" + quiet upsell to full sub */
-.ed-cm-have--owner { flex-wrap: wrap; justify-content: center; row-gap: 3px; }
-.ed-cm-have-note { flex: 1 0 100%; font-weight: 600; color: var(--muted); font-size: 11px; text-align: center; }
-.ed-cm-have-up { flex: 1 0 100%; text-align: center; font-size: 11px; font-weight: 700; color: var(--accent); text-decoration: none; }
-.ed-cm-have-up:hover { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 2px; }
+/* owner access chip ("you own this single issue") reuses the one-line .ed-cm-have
+   pill; the full-sub upsell below it reuses .ed-cm-buy-note--link. */
 /* renewal buy block — lapsed subscriber */
 .ed-cm-buy--renew .ed-cm-buy-lead { color: var(--accent); }
