@@ -275,6 +275,43 @@
    Guest sees the free pages note, offer price, free card, subscribe pill and
    subscribe band; a subscriber sees the "ನೀವು ಚಂದಾದಾರರು" status line and none of
    the conversion chrome, and the "ಚಂದಾದಾರರಿಗೆ" lock clauses fall away. */
-body[data-reader="sub"] .only-guest { display: none !important; }
-body[data-reader="guest"] .only-sub { display: none !important; }
-body[data-reader="sub"] .lock { display: none; }
+/* Four states: guest = anonymous · reg = signed-in, no active sub ·
+   sub = active subscriber · lapsed = expired. Hide the non-matching state so
+   each element keeps its own display. Single-state helpers r-anon/r-reg/r-sub/
+   r-lapsed; composites r-in (any signed-in) and r-convert (can still subscribe
+   = guest + reg). Legacy .only-guest = "not an active subscriber" (the lock
+   clauses), .only-sub = active subscriber. */
+body:not([data-reader="guest"])  .r-anon   { display: none !important; }
+body:not([data-reader="reg"])    .r-reg    { display: none !important; }
+body:not([data-reader="sub"])    .r-sub    { display: none !important; }
+body:not([data-reader="lapsed"]) .r-lapsed { display: none !important; }
+body[data-reader="guest"]  .r-in      { display: none !important; }
+body[data-reader="sub"]    .r-convert { display: none !important; }
+body[data-reader="lapsed"] .r-convert { display: none !important; }
+body[data-reader="sub"]       .only-guest { display: none !important; }
+body:not([data-reader="sub"]) .only-sub   { display: none !important; }
+body[data-reader="sub"]       .lock       { display: none; }
+
+/* renewal (lapsed) + member (registered) state lines in the cover column */
+.hero3-state--renew { display: block; text-align: center; margin-top: 2px; color: var(--accent); font-weight: 600; }
+.hero3-state--renew a { color: var(--accent); font-weight: 800; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 2px; white-space: nowrap; }
+.hero3-state--member { display: inline-flex; align-items: center; justify-content: center; gap: 6px; color: var(--muted); font-weight: 600; }
+.hero3-state--member svg { flex: none; color: var(--accent); }
+
+/* ── Your-reading shelves — Continue reading + Saved (signed-in readers) ────
+   Grounded in the live /su/account "ಓದುತ್ತಿರುವುದು" + "ಉಳಿಸಿದ ಲೇಖನಗಳು" cards. */
+.hshelf { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 26px; margin: 0 0 40px; padding: 18px 0 0; border-top: 1px solid var(--line); }
+.hshelf-col { display: flex; flex-direction: column; min-width: 0; }
+.hshelf-h { font-family: var(--sans); font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; display: inline-flex; align-items: center; gap: 7px; }
+.hshelf-h svg { flex: none; }
+.hshelf-row { display: grid; grid-template-columns: 1fr auto; gap: 3px 12px; align-items: start; padding: 11px 0; border-top: 1px solid var(--line); text-decoration: none; }
+.hshelf-col > .hshelf-row:first-of-type { border-top: 0; }
+.hshelf-hl { font-family: var(--serif); font-weight: 600; font-size: 15px; line-height: 1.4; color: var(--ink); }
+.hshelf-row:hover .hshelf-hl { color: var(--accent); }
+.hshelf-meta { font-family: var(--sans); font-size: 11.5px; color: var(--muted); grid-column: 1 / -1; }
+.hshelf-pct { font-family: var(--sans); font-size: 12px; font-weight: 800; color: var(--accent); white-space: nowrap; }
+.hshelf-bar { grid-column: 1 / -1; height: 4px; border-radius: 999px; background: var(--line); overflow: hidden; margin-top: 3px; }
+.hshelf-bar i { display: block; height: 100%; background: var(--accent); border-radius: inherit; }
+.hshelf-all { margin-top: 10px; font-family: var(--sans); font-size: 13px; font-weight: 700; color: var(--accent); text-decoration: none; }
+.hshelf-all:hover { text-decoration: underline; }
+@media (max-width: 620px) { .hshelf { grid-template-columns: 1fr; gap: 20px; } }

@@ -28,7 +28,9 @@
     <span class="mockbar-group">
       <span class="lbl">Reader:</span>
       <button data-reader="guest" class="on" onclick="setReader('guest')">Guest</button>
+      <button data-reader="reg" onclick="setReader('reg')">Registered</button>
       <button data-reader="sub" onclick="setReader('sub')">Subscriber</button>
+      <button data-reader="lapsed" onclick="setReader('lapsed')">Lapsed</button>
     </span>
     <span class="mockbar-group">
       <span class="lbl">Theme:</span>
@@ -103,9 +105,11 @@
         <nav class="hero3-browse" aria-label="ಜಾಲಾಡಿ">
           <a class="hero3-browse-link" href="#">ಗ್ರಂಥಾಲಯ →</a>
         </nav>
-        <!-- One state line — the ONLY difference between a member and a guest home. -->
-        <p class="hero3-state hero3-state--sub only-sub"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>ನೀವು ಚಂದಾದಾರರು · ಜುಲೈ 12, 2027 ದವರೆಗೆ</p>
-        <div class="hero3-state hero3-state--offer only-guest">
+        <!-- State line — one per reader state (sub · registered · lapsed · guest). -->
+        <p class="hero3-state hero3-state--sub r-sub"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>ನೀವು ಚಂದಾದಾರರು · ಜುಲೈ 12, 2027 ದವರೆಗೆ</p>
+        <p class="hero3-state hero3-state--renew r-lapsed">ನಿಮ್ಮ ಚಂದಾ ಮುಗಿದಿದೆ · <a href="../subscribe-sumy/">ಈಗ ನವೀಕರಿಸಿ →</a></p>
+        <p class="hero3-state hero3-state--member r-reg"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>ಸೈನ್ ಇನ್ ಆಗಿದ್ದೀರಿ · ಈ ಸಂಚಿಕೆಗೆ 2 ಲೇಖನ ಉಚಿತ</p>
+        <div class="hero3-state hero3-state--offer r-anon">
           <!-- Audit #02 — one quiet pricing line only; the single-issue ₹25 CTA was
                removed from the front door (it now lives at the paywall). -->
           <p class="hero3-price">
@@ -181,12 +185,44 @@
       </aside>
     </section>
 
+    <!-- ── Your reading — Continue + Saved shelves. Shown to any signed-in reader
+         (registered, subscriber, lapsed); mirrors the live /su/account shelves. ── -->
+    <section class="hshelf r-in" aria-label="ನಿಮ್ಮ ಓದು">
+      <div class="hshelf-col">
+        <h2 class="hshelf-h">ಓದು ಮುಂದುವರಿಸಿ</h2>
+        <a class="hshelf-row" href="../article-paywall/">
+          <span class="hshelf-hl">ನಲವತ್ತರ ಮನ್ವಂತರ</span>
+          <span class="hshelf-pct">62%</span>
+          <span class="hshelf-bar"><i style="width:62%"></i></span>
+          <span class="hshelf-meta">ಸುಧಾ · ಡಿಸೆಂಬರ್ 17 · ಪುಟ 18</span>
+        </a>
+        <a class="hshelf-row" href="#">
+          <span class="hshelf-hl">ಮತ್ತೆ ಬಂತು ಚಳಿಗಾಲ! ಸೂರ್ಯ ಹತ್ತಿರವಿದ್ದರೂ ನಾವೇಕೆ ನಡುಗುತ್ತೇವೆ?</span>
+          <span class="hshelf-pct">31%</span>
+          <span class="hshelf-bar"><i style="width:31%"></i></span>
+          <span class="hshelf-meta">ಸುಧಾ · ಡಿಸೆಂಬರ್ 17 · ಪುಟ 24</span>
+        </a>
+      </div>
+      <div class="hshelf-col">
+        <h2 class="hshelf-h"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>ಉಳಿಸಿದ ಲೇಖನಗಳು</h2>
+        <a class="hshelf-row" href="#">
+          <span class="hshelf-hl">ಕಲಾಡಿಯ ಪುನರುತ್ಥಾನದ ಮಿಡಿಯುವ ಕಥನ</span>
+          <span class="hshelf-meta">ಸುಧಾ · ಡಿಸೆಂಬರ್ 17 · ಪುಟ 6</span>
+        </a>
+        <a class="hshelf-row" href="#">
+          <span class="hshelf-hl">ಶುದ್ಧ ಆಹಾರ ಅರಿವಿನ 'ಲೆಮನ್ ಫಾರ್ಮ್'</span>
+          <span class="hshelf-meta">ಸುಧಾ · ಡಿಸೆಂಬರ್ 17 · ಪುಟ 32</span>
+        </a>
+        <a class="hshelf-all" href="../account/">ಖಾತೆಯಲ್ಲಿ ಎಲ್ಲಾ →</a>
+      </div>
+    </section>
+
     <!-- ── #07 member engagement — cross-title discovery + new-issue email opt-in.
          Shown to a signed-in reader (subscriber) only; the guest subscribe band below
          handles signed-out cross-sell. The cross-title band promotes the SIBLING
          magazine's latest issue (Sudha ↔ Mayura); the opt-in is NewIssueOptIn.tsx
          rendered as a static checkbox row. ── -->
-    <section class="hmine only-sub" aria-label="ನಿಮಗಾಗಿ">
+    <section class="hmine r-in" aria-label="ನಿಮಗಾಗಿ">
       <a class="xtitle" href="#">
         <img class="xtitle-cov" src="img/back2.jpg" alt="ಮಯೂರ ಮುಖಪುಟ" />
         <span class="xtitle-body">
@@ -201,8 +237,8 @@
       </label>
     </section>
 
-    <!-- ── Subscribe band — guest only ── -->
-    <section class="hsub only-guest" aria-label="ಚಂದಾ">
+    <!-- ── Subscribe band — anyone who can still subscribe (guest + registered) ── -->
+    <section class="hsub r-convert" aria-label="ಚಂದಾ">
       <div class="hsub-main">
         <span class="hsub-kicker">ಚಂದಾ</span>
         <h2 class="hsub-h">ಪ್ರತಿ ವಾರ ಸುಧಾ, ಮುದ್ರಿತ ಪ್ರತಿಯಂತೆಯೇ</h2>
@@ -214,6 +250,19 @@
       <div class="hsub-act">
         <a class="hsub-cta" href="../subscribe-sumy/">ಯೋಜನೆಗಳನ್ನು ನೋಡಿ <span aria-hidden="true">→</span></a>
         <a class="hsub-pv" href="#">ಪ್ರಜಾವಾಣಿ ಪ್ರೀಮಿಯಂ ಸದಸ್ಯರೇ? <strong>ಪ್ರವೇಶಿಸಿ</strong></a>
+      </div>
+    </section>
+
+    <!-- ── Renewal band — lapsed subscriber. The "renew" voice, same price line. ── -->
+    <section class="hsub hsub--renew r-lapsed" aria-label="ನವೀಕರಣ">
+      <div class="hsub-main">
+        <span class="hsub-kicker">ನವೀಕರಣ</span>
+        <h2 class="hsub-h">ನಿಮ್ಮ ಸುಧಾ ಚಂದಾ ಮುಗಿದಿದೆ</h2>
+        <p class="hsub-price"><strong>ವರ್ಷಕ್ಕೆ ₹599</strong> · ಕೇವಲ ₹11.5 ವಾರಕ್ಕೆ</p>
+      </div>
+      <div class="hsub-act">
+        <a class="hsub-cta" href="../subscribe-sumy/">ಈಗ ನವೀಕರಿಸಿ <span aria-hidden="true">→</span></a>
+        <a class="hsub-pv" href="../account/">ಖಾತೆಯಲ್ಲಿ ವಿವರ ನೋಡಿ</a>
       </div>
     </section>
 

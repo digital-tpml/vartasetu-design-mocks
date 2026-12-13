@@ -22,7 +22,10 @@
     <span class="mockbar-group">
       <span class="lbl">Reader:</span>
       <button data-reader="guest" class="on" onclick="setReader('guest')">Guest</button>
+      <button data-reader="reg" onclick="setReader('reg')">Registered</button>
       <button data-reader="sub" onclick="setReader('sub')">Subscriber</button>
+      <button data-reader="owner" onclick="setReader('owner')">Issue owner</button>
+      <button data-reader="lapsed" onclick="setReader('lapsed')">Lapsed</button>
     </span>
     <span class="mockbar-group">
       <span class="lbl">Theme:</span>
@@ -42,8 +45,8 @@
       <a href="../library/">ಗ್ರಂಥಾಲಯ</a>
       <a href="../search/">ಹುಡುಕಿ</a>
       <a href="../tags/">ವಿಷಯಗಳು</a>
-      <a class="only-guest" href="#">ಪ್ರವೇಶ</a>
-      <a class="only-sub" href="#">ನನ್ನ ಖಾತೆ</a>
+      <a class="a-out" href="#">ಪ್ರವೇಶ</a>
+      <a class="a-in" href="#">ನನ್ನ ಖಾತೆ</a>
     </nav>
   </div></div>
 
@@ -95,17 +98,32 @@
         </a>
         <div class="ed-cm-cover-meta">
           <span class="ed-cm-cap">62 ಪುಟ · ಮುದ್ರಿತ ಸಂಚಿಕೆ</span>
-          <!-- Guest / registered / lapsed: buy block -->
-          <div class="ed-cm-buy only-guest">
+          <!-- Guest / registered: buy block (subscribe · buy this issue · 1 free).
+               only-guest hides it for sub/owner; r-convert also hides it for lapsed. -->
+          <div class="ed-cm-buy only-guest r-convert">
             <span class="ed-cm-buy-lead">ಈ ಸಂಚಿಕೆಯ ಎಲ್ಲಾ ಲೇಖನಗಳನ್ನು ಓದಿ</span>
             <a class="ed-cm-buy-btn ed-cm-buy-btn--primary" href="../subscribe-sumy/">ಚಂದಾದಾರರಾಗಿ</a>
-            <a class="ed-cm-buy-btn ed-cm-buy-btn--ghost" href="../subscribe-sumy/">ಈ ಸಂಚಿಕೆ ಖರೀದಿಸಿ</a>
+            <a class="ed-cm-buy-btn ed-cm-buy-btn--ghost" href="../subscribe-sumy/">ಈ ಸಂಚಿಕೆ ₹25ಕ್ಕೆ ಖರೀದಿಸಿ</a>
             <a class="ed-cm-buy-note ed-cm-buy-note--link" href="#">ಒಂದು ಲೇಖನ ಉಚಿತ — ಓದಿ <span aria-hidden="true">→</span></a>
           </div>
-          <!-- Subscriber / issue-owner: access chip -->
-          <span class="ed-cm-have only-sub">
+          <!-- Lapsed subscriber: renewal-framed buy block. -->
+          <div class="ed-cm-buy ed-cm-buy--renew r-lapsed">
+            <span class="ed-cm-buy-lead">ನಿಮ್ಮ ಚಂದಾ ಮುಗಿದಿದೆ — ಈ ಸಂಚಿಕೆ ಲಾಕ್ ಆಗಿದೆ</span>
+            <a class="ed-cm-buy-btn ed-cm-buy-btn--primary" href="../subscribe-sumy/">ಈಗ ನವೀಕರಿಸಿ</a>
+            <a class="ed-cm-buy-btn ed-cm-buy-btn--ghost" href="../subscribe-sumy/">ಈ ಸಂಚಿಕೆ ₹25ಕ್ಕೆ ಖರೀದಿಸಿ</a>
+            <a class="ed-cm-buy-note ed-cm-buy-note--link" href="../account/">ಖಾತೆಯಲ್ಲಿ ವಿವರ ನೋಡಿ <span aria-hidden="true">→</span></a>
+          </div>
+          <!-- Subscriber: access chip. -->
+          <span class="ed-cm-have r-sub">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
             ನೀವು ಚಂದಾದಾರರು
+          </span>
+          <!-- Issue owner: bought THIS single issue — access chip + upsell. -->
+          <span class="ed-cm-have ed-cm-have--owner r-owner">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            ಈ ಸಂಚಿಕೆ ನಿಮ್ಮ ಬಳಿ ಇದೆ
+            <span class="ed-cm-have-note">ಒಂದೇ ಸಂಚಿಕೆ ಖರೀದಿ</span>
+            <a class="ed-cm-have-up" href="../subscribe-sumy/">ಪೂರ್ಣ ಚಂದಾ ₹599 →</a>
           </span>
         </div>
       </div>

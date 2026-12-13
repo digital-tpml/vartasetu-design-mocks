@@ -112,12 +112,18 @@
      sub, or account-cluster data-auth=guest|sub, both "logged in") → ನನ್ನ ಖಾತೆ. */
   .mnav .m-only-sub { display: none; }
   .mnav .m-only-guest { display: block; }
-  body[data-reader="sub"] .mnav .m-only-sub,
-  body[data-auth="guest"] .mnav .m-only-sub,
-  body[data-auth="sub"]   .mnav .m-only-sub { display: block; }
-  body[data-reader="sub"] .mnav .m-only-guest,
-  body[data-auth="guest"] .mnav .m-only-guest,
-  body[data-auth="sub"]   .mnav .m-only-guest { display: none; }
+  body[data-reader="sub"]    .mnav .m-only-sub,
+  body[data-reader="reg"]    .mnav .m-only-sub,
+  body[data-reader="owner"]  .mnav .m-only-sub,
+  body[data-reader="lapsed"] .mnav .m-only-sub,
+  body[data-auth="guest"]    .mnav .m-only-sub,
+  body[data-auth="sub"]      .mnav .m-only-sub { display: block; }
+  body[data-reader="sub"]    .mnav .m-only-guest,
+  body[data-reader="reg"]    .mnav .m-only-guest,
+  body[data-reader="owner"]  .mnav .m-only-guest,
+  body[data-reader="lapsed"] .mnav .m-only-guest,
+  body[data-auth="guest"]    .mnav .m-only-guest,
+  body[data-auth="sub"]      .mnav .m-only-guest { display: none; }
 }
 
 /* Effective-dark glyph swap must live OUTSIDE the width query so it tracks the

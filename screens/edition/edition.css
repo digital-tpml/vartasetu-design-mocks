@@ -153,5 +153,25 @@
 /* ── MOCK-ONLY reader-state switch (stands in for canReadIssue) ─────────────
    Guest sees the buy block beside the cover and the ಉಚಿತ/ಚಂದಾದಾರರಿಗೆ row badges;
    a subscriber sees the "ನೀವು ಚಂದಾದಾರರು" access chip and no row badges. */
-body[data-reader="sub"] .only-guest { display: none !important; }
-body[data-reader="guest"] .only-sub { display: none !important; }
+/* Five states: guest = anonymous · reg = signed-in, no sub · sub = active
+   subscriber · owner = bought THIS single issue · lapsed = subscription expired.
+   Two independent axes —
+     • signed in?       a-out (guest) vs a-in (reg/sub/owner/lapsed) — util links.
+     • read THIS issue? .only-guest (guest/reg/lapsed → locks + buy block) vs
+                        .only-sub (sub/owner → access chip). */
+body[data-reader="guest"] .a-in  { display: none !important; }
+body:not([data-reader="guest"]) .a-out { display: none !important; }
+body[data-reader="sub"] .only-guest, body[data-reader="owner"] .only-guest { display: none !important; }
+body:not([data-reader="sub"]):not([data-reader="owner"]) .only-sub { display: none !important; }
+body:not([data-reader="sub"])    .r-sub     { display: none !important; }
+body:not([data-reader="owner"])  .r-owner   { display: none !important; }
+body:not([data-reader="lapsed"]) .r-lapsed  { display: none !important; }
+body[data-reader="lapsed"]       .r-convert { display: none !important; }
+
+/* owner access chip — "you own this single issue" + quiet upsell to full sub */
+.ed-cm-have--owner { flex-wrap: wrap; justify-content: center; row-gap: 3px; }
+.ed-cm-have-note { flex: 1 0 100%; font-weight: 600; color: var(--muted); font-size: 11px; text-align: center; }
+.ed-cm-have-up { flex: 1 0 100%; text-align: center; font-size: 11px; font-weight: 700; color: var(--accent); text-decoration: none; }
+.ed-cm-have-up:hover { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 2px; }
+/* renewal buy block — lapsed subscriber */
+.ed-cm-buy--renew .ed-cm-buy-lead { color: var(--accent); }
