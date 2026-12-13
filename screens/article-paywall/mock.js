@@ -13,8 +13,11 @@ const STATES = {
   // spent-quota wall head in one place.
   subscriber: { gated: false, lock: false, badge: false, show: ['pw-sub'],            endfree: false, pageOpen: true,  wallUp: false, meter: false },
   free:       { gated: false, lock: false, badge: true,  show: ['pw-free'],           endfree: true,  pageOpen: false, wallUp: false, meter: false },
+  // metering: a GRANTED metered read — article open, counter at the top, NO wall.
+  metering:   { gated: false, lock: false, badge: false, show: [],                    endfree: false, su3: false, pageOpen: false, wallUp: false, meter: true  },
   gated:      { gated: true,  lock: true,  badge: false, show: ['pw-wall-wrap'],      endfree: false, head: 'default', su3: true,  pageOpen: false, wallUp: true,  meter: false },
-  metered:    { gated: true,  lock: true,  badge: false, show: ['pw-wall-wrap'],      endfree: false, head: 'metered', su3: false, pageOpen: false, wallUp: true,  meter: true  },
+  // metered: the SPENT wall — this issue's free reads are used up, so no counter.
+  metered:    { gated: true,  lock: true,  badge: false, show: ['pw-wall-wrap'],      endfree: false, head: 'metered', su3: false, pageOpen: false, wallUp: true,  meter: false },
   lapsed:     { gated: true,  lock: true,  badge: false, show: ['pw-lapsed'],         endfree: false, pageOpen: false, wallUp: true,  meter: false },
 };
 

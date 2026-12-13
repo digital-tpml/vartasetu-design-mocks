@@ -46,6 +46,7 @@
       <button data-state="subscriber" onclick="setState('subscriber')">Subscriber</button>
       <button data-state="free" class="on" onclick="setState('free')">Free article</button>
       <button data-state="gated" onclick="setState('gated')">Gated · guest</button>
+      <button data-state="metering" onclick="setState('metering')">Metered · reading</button>
       <button data-state="metered" onclick="setState('metered')">Metered · spent</button>
       <button data-state="lapsed" onclick="setState('lapsed')">Lapsed</button>
     </span>
@@ -87,9 +88,9 @@
            within this issue's free quota); the countdown makes the allowance visible
            so the next article's wall isn't a surprise. The state switcher reveals it
            in the "metered" view (where the wall below then names the spent quota). -->
-      <aside class="art-meter" id="art-meter" data-last="1" aria-label="ಉಚಿತ ಓದುಗಳ ಲೆಕ್ಕ" hidden>
-        <span class="art-meter-txt">ಈ ಸಂಚಿಕೆಯ <b>ಕೊನೆಯ</b> ಉಚಿತ ಲೇಖನ</span>
-        <span class="art-meter-track" aria-hidden="true"><i style="width:100%"></i></span>
+      <aside class="art-meter" id="art-meter" aria-label="ಉಚಿತ ಓದುಗಳ ಲೆಕ್ಕ" hidden>
+        <span class="art-meter-txt">ಈ ಸಂಚಿಕೆಯ 3 ಉಚಿತ ಓದುಗಳಲ್ಲಿ <b>2</b> ಉಳಿದಿವೆ</span>
+        <span class="art-meter-track" aria-hidden="true"><i style="width:66%"></i></span>
         <a class="art-meter-cta" href="#">ಅನಿಯಮಿತ ಓದಲು ಚಂದಾದಾರರಾಗಿ →</a>
       </aside>
 
