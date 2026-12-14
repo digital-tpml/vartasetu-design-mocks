@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="kn" data-pub="su">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Receipts — /[pub]/account/receipts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wght@400;500;600;700&family=Baloo+Tamma+2:wght@500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Kannada:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../tokens.css" />
+  <link rel="stylesheet" href="../../base.css" />
+    <link rel="stylesheet" href="../../chrome.css" />
+  <link rel="stylesheet" href="receipts.css" />
+  <link rel="stylesheet" href="../../mock.css" />
+  <link rel="stylesheet" href="../../mobile-chrome.css" />
+</head>
+<body data-state="has">
+
+  <div class="mockbar" role="toolbar" aria-label="Mock state switcher">
+    <strong>Receipts · /[pub]/account/receipts</strong>
+    <span class="mockbar-tag">mock</span>
+    <span class="mockbar-group">
+      <span class="lbl">Title:</span>
+      <button data-pub="su" class="on" onclick="setPub('su')">Sudha</button>
+      <button data-pub="my" onclick="setPub('my')">Mayura</button>
+    </span>
+    <span class="mockbar-group">
+      <span class="lbl">History:</span>
+      <button data-state="has" class="on" onclick="setState('has')">Has purchases</button>
+      <button data-state="empty" onclick="setState('empty')">Empty</button>
+      <button data-state="anon" onclick="setState('anon')">Signed out</button>
+    </span>
+    <span class="mockbar-group">
+      <span class="lbl">Theme:</span>
+      <button data-theme="system" class="on" onclick="setTheme('system')">System</button>
+      <button data-theme="light" onclick="setTheme('light')">Light</button>
+      <button data-theme="dark" onclick="setTheme('dark')">Dark</button>
+    </span>
+    <span class="spacer"></span>
+    <a href="../../index.html">← All mocks</a>
+    <a href="../../README.md">README →</a>
+  </div>
+
+  <div class="util"><div class="util-in">
+    <span class="util-brand"><span class="pv pv-su">ಸುಧಾ · ವೆಬ್ ಆವೃತ್ತಿ</span><span class="pv pv-my">ಮಯೂರ · ವೆಬ್ ಆವೃತ್ತಿ</span></span>
+    <nav class="util-links" aria-label="ಇ-ಸೇವೆಗಳು">
+      <a href="../flipbook-reader/">ಇ-ಮ್ಯಾಗಜಿನ್</a>
+      <a href="../library/">ಗ್ರಂಥಾಲಯ</a>
+      <a href="../search/">ಹುಡುಕಿ</a>
+      <a href="../tags/">ವಿಷಯಗಳು</a>
+      <a href="../account/">ನನ್ನ ಖಾತೆ</a>
+    </nav>
+  </div></div>
+
+  <header class="bar">
+    <div class="bar-top">
+      <a class="brand" href="../home/" aria-label="ಮುಖಪುಟ">
+        <img class="brand-logo brand-logo-light mh-su" src="img/masthead-su-light.png" alt="ಸುಧಾ" />
+        <img class="brand-logo brand-logo-dark mh-su" src="img/masthead-su-dark.png" alt="" aria-hidden="true" />
+        <img class="brand-logo brand-logo-light mh-my" src="img/masthead-my-light.png" alt="ಮಯೂರ" />
+        <img class="brand-logo brand-logo-dark mh-my" src="img/masthead-my-dark.png" alt="" aria-hidden="true" />
+        <span class="brand-tag"><span class="pv pv-su">ಕನ್ನಡದ ಸಾಪ್ತಾಹಿಕ</span><span class="pv pv-my">ಕನ್ನಡದ ಮಾಸಪತ್ರಿಕೆ</span></span>
+      </a>
+    </div>
+  </header>
+
+  <main class="rc">
+    <div class="rc-back"><a href="../account/">← ನನ್ನ ಖಾತೆ</a></div>
+    <h1 class="rc-h1">ರಸೀದಿಗಳು</h1>
+
+    <!-- Subscriber with a purchase history (the account is ONE identity across
+         both titles, so every receipt shows regardless of the Title toggle). -->
+    <div class="rc-full">
+      <div class="rc-list">
+        <a class="rc-row" href="../receipt/">
+          <span class="rc-row-main">
+            <span class="rc-row-title">ಸುಧಾ · ವಾರ್ಷಿಕ ಚಂದಾ</span>
+            <span class="rc-row-meta">ಸೆಪ್ಟೆಂಬರ್ 1, 2026 · UPI</span>
+          </span>
+          <span class="rc-row-side">
+            <span class="rc-row-amt">₹599</span>
+            <span class="rc-row-go">ರಸೀದಿ →</span>
+          </span>
+        </a>
+        <a class="rc-row" href="../receipt/">
+          <span class="rc-row-main">
+            <span class="rc-row-title">ಮಯೂರ · ಒಂದು ಸಂಚಿಕೆ</span>
+            <span class="rc-row-meta">ಜುಲೈ 14, 2026 · UPI</span>
+          </span>
+          <span class="rc-row-side">
+            <span class="rc-row-amt">₹45</span>
+            <span class="rc-row-go">ರಸೀದಿ →</span>
+          </span>
+        </a>
+        <a class="rc-row" href="../receipt/">
+          <span class="rc-row-main">
+            <span class="rc-row-title">ಸುಧಾ · ಒಂದು ಸಂಚಿಕೆ</span>
+            <span class="rc-row-meta">ಜೂನ್ 12, 2026 · ಕಾರ್ಡ್</span>
+          </span>
+          <span class="rc-row-side">
+            <span class="rc-row-amt">₹25</span>
+            <span class="rc-row-go">ರಸೀದಿ →</span>
+          </span>
+        </a>
+      </div>
+      <p class="rc-note">ರಸೀದಿ SMS ಮೂಲಕವೂ ಕಳುಹಿಸಲಾಗಿದೆ. ಇಮೇಲ್ ಇಲ್ಲದಿರಬಹುದು.</p>
+    </div>
+
+    <!-- Empty state (a signed-in reader who has not bought anything yet). -->
+    <div class="rc-empty">
+      <p>ಇನ್ನೂ ಯಾವುದೇ ಖರೀದಿ ಇಲ್ಲ.</p>
+      <a class="rc-empty-cta" href="../subscribe-sumy/">ಚಂದಾ ನೋಡಿ</a>
+    </div>
+
+    <!-- Signed-out gate — receipts are account-private, so a guest sees sign-in. -->
+    <div class="rc-gate">
+      <span class="rc-gate-ico" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>
+      </span>
+      <p>ನಿಮ್ಮ ರಸೀದಿಗಳು ಖಾಸಗಿ. ನೋಡಲು ಪ್ರವೇಶಿಸಿ.</p>
+      <a class="rc-empty-cta" href="../signin/">ಪ್ರವೇಶಿಸಿ</a>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-main">
+      <div class="foot-brand">
+        <a class="foot-logo-link" href="../home/" aria-label="ಮುಖಪುಟ">
+          <img class="foot-logo mh-su" src="img/logo-su.png" alt="ಸುಧಾ" />
+          <img class="foot-logo mh-my" src="img/logo-my.png" alt="ಮಯೂರ" />
+        </a>
+        <p class="foot-blurb">ದ ಪ್ರಿಂಟರ್ಸ್ (ಮೈಸೂರು) ಪ್ರೈವೇಟ್ ಲಿಮಿಟೆಡ್ — ಕನ್ನಡದ ನಿಯತಕಾಲಿಕೆಗಳು, ಪ್ರತಿ ವಾರ ಮತ್ತು ಪ್ರತಿ ತಿಂಗಳು.</p>
+      </div>
+      <nav class="foot-col" aria-label="ಖಾತೆ">
+        <h2 class="foot-h">ಖಾತೆ</h2>
+        <a class="foot-link" href="../account/">ನನ್ನ ಖಾತೆ</a>
+        <a class="foot-link" href="../receipts/">ರಸೀದಿಗಳು</a>
+        <a class="foot-link" href="../privacy/">ಗೌಪ್ಯತೆ</a>
+      </nav>
+      <nav class="foot-col" aria-label="ಇ-ಮ್ಯಾಗಜಿನ್">
+        <h2 class="foot-h">ಇ-ಮ್ಯಾಗಜಿನ್</h2>
+        <a class="foot-link" href="../flipbook-reader/">ಪ್ರಸ್ತುತ ಸಂಚಿಕೆ</a>
+        <a class="foot-link" href="../library/">ಗ್ರಂಥಾಲಯ</a>
+        <a class="foot-link" href="../subscribe-sumy/">ಚಂದಾ</a>
+      </nav>
+      <nav class="foot-col" aria-label="ಸಹೋದರ ಪ್ರಕಟಣೆಗಳು">
+        <h2 class="foot-h">ಸಹೋದರ ಪ್ರಕಟಣೆಗಳು</h2>
+        <a class="foot-link" href="../home/">ಸುಧಾ</a>
+        <a class="foot-link" href="#">ಮಯೂರ</a>
+        <a class="foot-link" href="#">ಪ್ರಜಾವಾಣಿ</a>
+      </nav>
+    </div>
+    <div class="foot-legal"><div class="foot-legal-in">
+      <span class="foot-copy">© 2026 ದ ಪ್ರಿಂಟರ್ಸ್ (ಮೈಸೂರು) ಪ್ರೈವೇಟ್ ಲಿಮಿಟೆಡ್</span>
+      <span class="foot-sisters"><a href="../home/">ಸುಧಾ</a> · <a href="#">ಮಯೂರ</a> · <a href="#">ಪ್ರಜಾವಾಣಿ</a> · <a class="foot-back" href="../../index.html">← All mocks</a></span>
+    </div></div>
+  </footer>
+
+  <script>
+    function setPub(pub) {
+      document.querySelectorAll('.mockbar [data-pub]').forEach((b) => b.classList.toggle('on', b.dataset.pub === pub));
+      document.documentElement.setAttribute('data-pub', pub);
+    }
+    function setState(state) {
+      document.querySelectorAll('.mockbar [data-state]').forEach((b) => b.classList.toggle('on', b.dataset.state === state));
+      document.body.setAttribute('data-state', state);
+    }
+    function setTheme(mode) {
+      document.querySelectorAll('.mockbar [data-theme]').forEach((b) => b.classList.toggle('on', b.dataset.theme === mode));
+      const root = document.documentElement;
+      if (mode === 'system') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', mode);
+    }
+  </script>
+  <script src="../../mobile-chrome.js" defer></script>
+</body>
+</html>

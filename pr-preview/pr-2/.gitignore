@@ -1,0 +1,17 @@
+# Dependencies (none required to run; present only if someone installs a server)
+node_modules/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# Local static-server / build scratch
+.cache/
+dist/
+
+# Internal review artifacts — keep local, do not publish to Pages
+audit-coverage.html
+AUDIT-mock-vs-live.md
