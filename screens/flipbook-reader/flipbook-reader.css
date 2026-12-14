@@ -1624,8 +1624,9 @@ body .mtop {
    would otherwise span the full viewport. Confine it to the column (prod uses the
    real narrow viewport, where fixed inset:0 is correct). */
 #root[data-vp="mobile"] .emag-issues-backdrop { position: absolute; padding: 16px; }
-/* On mobile the deck is a single page, not a two-up spread. */
-#root[data-vp="mobile"] #spreadFree .leaf + .leaf { display: none; }
+/* On mobile the paged deck is a single page, not a two-up spread — but scroll mode
+   keeps both leaves so its vertical reel reads as a run of pages. */
+#root[data-vp="mobile"] #deck:not([data-mode="scroll"]) #spreadFree .leaf + .leaf { display: none; }
 
 /* The production Viewer fits the spread to the frame with measured pixel sizes
    (JS). A static mock has no measurer, so bound the two-up representative spread
@@ -1718,3 +1719,9 @@ body .mtop {
    page; auto inline margins centre it without disturbing the vertical flow/scroll. */
 .gate-variant > .pw-stack,
 .gate-variant > .pg-card { margin-inline: auto; }
+
+/* Mobile overflow-sheet reading-mode rows — the active mode carries the ✓. */
+.su-sheet__row .su-sheet__check { display: none; margin-left: auto; font-size: 15px; }
+.su-sheet__row.su-sheet__mode.is-active .su-sheet__check { display: inline; }
+.su-sheet__row.su-sheet__mode.is-active .su-sheet__label { color: var(--accent); }
+.su-sheet__row.su-sheet__mode.is-active .su-sheet__ico { color: var(--accent); }

@@ -95,6 +95,7 @@
   var deck      = document.getElementById("deck");
   var modeBtns  = [].slice.call(document.querySelectorAll(".topbar .mode-btn"));
   var modeMock  = [].slice.call(document.querySelectorAll(".mockbar [data-setmode]"));
+  var sheetModes = [].slice.call(document.querySelectorAll(".su-sheet__mode"));
   function setMode(mode) {
     if (deck) deck.setAttribute("data-mode", mode);
     modeBtns.forEach(function (b) {
@@ -102,9 +103,18 @@
       b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on));
     });
     modeMock.forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-setmode") === mode); });
+    // Mobile sheet offers single + scroll; a paged mode (single/double) reads as ಒಂದು.
+    sheetModes.forEach(function (b) {
+      var sm = b.getAttribute("data-sheetmode");
+      var active = sm === "scroll" ? mode === "scroll" : mode !== "scroll";
+      b.classList.toggle("is-active", active);
+    });
   }
   modeBtns.forEach(function (b) { b.addEventListener("click", function () { setMode(b.getAttribute("data-mode")); }); });
   modeMock.forEach(function (b) { b.addEventListener("click", function () { setMode(b.getAttribute("data-setmode")); }); });
+  sheetModes.forEach(function (b) {
+    b.addEventListener("click", function () { setMode(b.getAttribute("data-sheetmode")); toggleSheet(false); });
+  });
 
   // ── ಸಂಚಿಕೆಗಳು issue picker (centred modal) — toolbar button, mock switcher,
   //    close button + backdrop/Esc dismiss. ──
@@ -115,6 +125,8 @@
     var show = typeof force === "boolean" ? force : issuesBackdrop.hidden;
     issuesBackdrop.hidden = !show;
     if (issuesBtn) issuesBtn.classList.toggle("on", show);
+    // Opened from the overflow sheet (ಸಂಚಿಕೆ ಬದಲಿಸಿ) — close that first so it doesn't sit over the modal.
+    if (show) toggleSheet(false);
   }
   if (issuesBtn) issuesBtn.addEventListener("click", function () { toggleIssues(); });
   [].slice.call(document.querySelectorAll('[data-issues="toggle"]')).forEach(function (b) {

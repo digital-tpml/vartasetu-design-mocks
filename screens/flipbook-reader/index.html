@@ -405,11 +405,21 @@
       <div class="su-sheet-backdrop" id="sheetBackdrop" hidden>
         <div class="su-sheet" role="dialog" aria-modal="true" aria-label="ಇನ್ನಷ್ಟು">
           <div class="su-sheet__grab" aria-hidden="true"><span></span></div>
-          <button class="su-sheet__row" type="button">
-            <span class="su-sheet__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="16" rx="1"/><rect x="13" y="4" width="7" height="16" rx="1"/></svg></span>
-            <span class="su-sheet__label">ಎರಡು ಪುಟ</span>
+          <!-- Reading mode (mobile) — ಒಂದು ಪುಟ / ಸ್ಕ್ರಾಲ್, the phone-appropriate modes
+               (two-up spread is a desktop affordance). Wired to setMode; the active
+               mode carries the ✓. -->
+          <button class="su-sheet__row su-sheet__mode is-active" type="button" data-sheetmode="single">
+            <span class="su-sheet__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="3" width="12" height="18" rx="1.5"/></svg></span>
+            <span class="su-sheet__label">ಒಂದು ಪುಟ</span>
+            <span class="su-sheet__check" aria-hidden="true">✓</span>
           </button>
-          <button class="su-sheet__row" type="button">
+          <button class="su-sheet__row su-sheet__mode" type="button" data-sheetmode="scroll">
+            <span class="su-sheet__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M7 14l5 5 5-5"/></svg></span>
+            <span class="su-sheet__label">ಸ್ಕ್ರಾಲ್</span>
+            <span class="su-sheet__check" aria-hidden="true">✓</span>
+          </button>
+          <div class="su-sheet__sep" aria-hidden="true"></div>
+          <button class="su-sheet__row" type="button" data-issues="toggle">
             <span class="su-sheet__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
             <span class="su-sheet__label">ಸಂಚಿಕೆ ಬದಲಿಸಿ</span>
           </button>
