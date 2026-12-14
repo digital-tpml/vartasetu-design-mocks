@@ -32,11 +32,12 @@ mock.css                ← mock-harness styling only (state switcher) — not p
 DESIGN-STANDARDS.md     ← the rules to share with the product team
 shared/                 ← shared header/footer (added as screens need them)
 screens/
-  flipbook-reader/      ← ✅ flipbook reader + paywall (3 tiers)
+  flipbook-reader/      ← one screen's folder (every screen follows this shape)
     index.html          ·  the screen (same markup/classes as production)
     flipbook-reader.css ·  this screen's component styles (consumes tokens.css)
     mock.js             ·  mock-only state switching
     assets/             ·  placeholder page art
+  …22 more screen folders (see CATALOG.md)
 ```
 
 Every screen links, in order: `tokens.css` → `base.css` → `<screen>.css` →
@@ -47,17 +48,25 @@ Every screen links, in order: `tokens.css` → `base.css` → `<screen>.css` →
 ## Screen catalogue
 
 The full, authoritative list — every screen × its states × what it maps to —
-lives in [`CATALOG.md`](CATALOG.md). **19 screens** (1 built) + 12 cross-cutting
-behaviours + 5 shared components, covering reading + commerce + account +
-static/marketing. Admin is out of scope.
+lives in [`CATALOG.md`](CATALOG.md). **25 screens** (24 built · 1 planned) +
+12 cross-cutting behaviours + 5 shared components, covering reading + commerce +
+account + static/marketing. Admin is out of scope.
 
-Status so far:
+Status: the build-out is essentially complete — 24 of 25 screens are built and
+live on GitHub Pages.
 
-| Screen | Status |
+| Group | Built |
 |---|---|
-| F1 flipbook-reader | ✅ built |
-| C1 subscribe-sumy (combined) | ✅ built |
-| everything else | ◻ planned — see `CATALOG.md` |
+| A. Reading (R1–R11) | ✅ all 11 |
+| B. Flipbook (F1–F4) | ✅ all 4 |
+| C. Commerce (C1–C2) | ✅ both |
+| D. Account (D1–D5) | ✅ all 5 |
+| E. Static (S2–S3) | ✅ both |
+
+The one screen not yet built is **S1** (root / marketing landing, bare domain).
+Two built screens — **F4** HD deep-zoom and **D4** Privacy centre — are published
+but not linked from the gallery `index.html`; the full listing is preserved as
+`index-detailed.html`.
 
 > The subscription page is **one** combined screen (`C1`, `/magazine/sumy`), not
 > per-title — both brand walls route there. See DESIGN-STANDARDS § 5.

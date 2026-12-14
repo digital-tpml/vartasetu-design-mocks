@@ -22,15 +22,22 @@ commerce + account core**, plus the static/marketing pages. Admin, `/lab/*`,
 
 ## A. Reading surfaces — `web-edition`
 
-| ID | Screen | States | Brand | Status | Maps to |
+| ID | Screen | States | Brand | Status | Maps to → mock |
 |----|--------|--------|-------|--------|---------|
-| R1 | **Home** | guest · signed-in · subscriber | su, my | ◻ | `/[pub]/index.astro`, `Row.astro`, cover/section rows |
-| R2 | **Issue contents** ("In this issue" / TOC) | guest · subscriber | su, my | ◻ | `/[pub]/[date]/index.astro` |
+| R1 | **Home** | guest · signed-in · subscriber | su, my | ✅ | `/[pub]/index.astro`, `Row.astro`, cover/section rows → `screens/home/` |
+| R2 | **Issue contents** ("In this issue" / TOC) | guest · subscriber | su, my | ✅ | `/[pub]/[date]/index.astro` → `screens/edition/` |
 | R3 | **Article + paywall** (text reader) | RSM (all 5) + scroll-cadence (below) | su (mock) | ✅ | `/[pub]/[date]/[slug].astro`, `Paywall.tsx`, `InfiniteReader.tsx`, `ArticleTools.tsx` → `screens/article-paywall/` |
-| R4 | **Section landing** | guest · subscriber (locked badges) | su, my | ◻ | `/[pub]/section/[key].astro` |
-| R5 | **Author hub** (cross-edition) | — | su, my | ◻ | `/[pub]/author/[slug].astro` |
-| R6 | **Tag hub** | — | su, my | ◻ | `/[pub]/tag/[slug].astro` |
-| R7 | **Library / past editions** | guest · subscriber | su, my | ◻ | `/[pub]/issues.astro` |
+| R4 | **Section landing** | guest · subscriber (locked badges) | su, my | ✅ | `/[pub]/section/[key].astro` → `screens/section/` |
+| R5 | **Author hub** (cross-edition) | — | su, my | ✅ | `/[pub]/author/[slug].astro` → `screens/author/` |
+| R6 | **Tag hub** | — | su, my | ✅ | `/[pub]/tag/[slug].astro` → `screens/tag/` |
+| R7 | **Library / past editions** | guest · subscriber | su, my | ✅ | `/[pub]/issues.astro` → `screens/library/` |
+| R8 | **Archive search** | landing · results · filtered · no-results | su, my | ✅ | `/[pub]/search` — type-ahead + ವಿಷಯ/ವಿಭಾಗ facets, `noindex` → `screens/search/` |
+| R9 | **Topics index** | — | su, my | ✅ | `/[pub]/tags` → `screens/tags/` |
+| R10 | **Sections index** | — | su, my | ✅ | `/[pub]/sections` → `screens/sections/` |
+| R11 | **Authors index** | — | su, my | ✅ | `/[pub]/authors` → `screens/authors/` |
+
+> R8–R11 were added after the original catalogue was drafted — index/discovery
+> surfaces that thread the archive by query, topic, section and author.
 
 **R3 scroll-reader paywall cadence** (a rhythm, not one card — design each):
 `AppendedWall` (every 3rd gated) · `EndFreeCard` · `EndOfIssueCard` ·
@@ -42,13 +49,14 @@ earlier-in-issue back-link · subscriber = infinite scroll vs guest = finite end
 
 | ID | Screen | States | Brand | Status | Maps to |
 |----|--------|--------|-------|--------|---------|
-| F1 | **Flipbook reader + paywall** | free · subscriber · register · metering | su, my | ✅ | `App.tsx` / `Viewer.tsx` / `PageGate.tsx` |
-| F2 | **Flipbook landing** (cover + issue picker) | guest · subscriber | su, my | ◻ | `Home.tsx`, `ArchiveGrid.tsx`, `Calendar.tsx` |
-| F3 | **All-pages grid** (thumbnails) | — | su, my | ◻ | `Grid.tsx` |
-| F4 | **HD deep-zoom view** ("look closer") | — | su, my | ◻ | `ZoomViewer.tsx` / `PageView.tsx` |
+| F1 | **Flipbook reader + paywall** | free · subscriber · register · metering | su, my | ✅ | `App.tsx` / `Viewer.tsx` / `PageGate.tsx` → `screens/flipbook-reader/` |
+| F2 | **Flipbook landing** (cover + issue picker) | guest · subscriber | su, my | ✅ | `Home.tsx`, `ArchiveGrid.tsx`, `Calendar.tsx` → `screens/flipbook-landing/` |
+| F3 | **All-pages grid** (thumbnails) | — | su, my | ✅ | `Grid.tsx` → `screens/flipbook-grid/` |
+| F4 | **HD deep-zoom view** ("look closer") | — | su, my | ✅ | `ZoomViewer.tsx` / `PageView.tsx` → `screens/flipbook-zoom/` — built; not on the gallery index (reached from the reader's zoom control) |
 
-**F1 reading modes & behaviours** (model as toggles): single · spread (ಜೋಡಿ) ·
-vertical-scroll · HD-zoom · immersive chrome auto-hide · swipe hint.
+**F1 reading modes & behaviours** — built as toggles: single · spread (ಜೋಡಿ) ·
+vertical-scroll + the mobile thumbnail drawer / overflow-sheet mode switch.
+HD-zoom is the separate F4 screen.
 
 ---
 
@@ -56,8 +64,8 @@ vertical-scroll · HD-zoom · immersive chrome auto-hide · swipe hint.
 
 | ID | Screen | States | Brand | Status | Maps to |
 |----|--------|--------|-------|--------|---------|
-| C1 | **Subscribe (combined)** | neutral · `?from=su` · `?from=my` | **house** + su + my + bundle cards | ✅ | `/magazine/sumy` *(new; replaces `/[pub]/subscribe.astro`)*, `theme.ts` |
-| C2 | **Checkout** | guest · signed-in | su, my, bundle | ◻ | `/[pub]/checkout.astro`, `Checkout.tsx`, `AccountPay.tsx` |
+| C1 | **Subscribe (combined)** | neutral · `?from=su` · `?from=my` | **house** + su + my + bundle cards | ✅ | `/magazine/sumy` *(new; replaces `/[pub]/subscribe.astro`)*, `theme.ts` → `screens/subscribe-sumy/` |
+| C2 | **Checkout** | guest · signed-in | su, my, bundle | ✅ | `/[pub]/checkout.astro`, `Checkout.tsx`, `AccountPay.tsx` → `screens/checkout/` |
 
 ---
 
@@ -65,11 +73,11 @@ vertical-scroll · HD-zoom · immersive chrome auto-hide · swipe hint.
 
 | ID | Screen | States | Brand | Status | Maps to |
 |----|--------|--------|-------|--------|---------|
-| D1 | **Account dashboard** | active-sub · expired · free/registered | su, my | ◻ | `/[pub]/account.astro` + islands below |
-| D2 | **Receipts list** | — | su, my | ◻ | `/[pub]/account/receipts.astro` |
-| D3 | **Receipt detail** | — | su, my | ◻ | `/[pub]/account/receipts/[id].astro` |
-| D4 | **Privacy centre** | — | su, my | ◻ | `/[pub]/account/privacy.astro`, `/[pub]/privacy.astro`, `PrivacyCenter.tsx` |
-| D5 | **Sign-in** | phone-OTP · email-OTP · google | house | ◻ | `/[pub]/login.astro`, `/auth/login` — surrounds the `<tpml-auth>` component (its **internals are off-limits**) |
+| D1 | **Account dashboard** | active-sub · expired · free/registered | su, my | ✅ | `/[pub]/account.astro` + islands below → `screens/account/` |
+| D2 | **Receipts list** | — | su, my | ✅ | `/[pub]/account/receipts.astro` → `screens/receipts/` |
+| D3 | **Receipt detail** | — | su, my | ✅ | `/[pub]/account/receipts/[id].astro` → `screens/receipt/` |
+| D4 | **Privacy centre** | — | su, my | ✅ | `/[pub]/account/privacy.astro`, `/[pub]/privacy.astro`, `PrivacyCenter.tsx` → `screens/privacy/` — built; not on the gallery index |
+| D5 | **Sign-in** | phone-OTP · email-OTP · google | house | ✅ | `/[pub]/login.astro`, `/auth/login` — surrounds the `<tpml-auth>` component (its **internals are off-limits**) → `screens/signin/` |
 
 **D1 account islands** (each a distinct module in the dashboard): `ReadingNow` ·
 `ContinueReading` · `SavedShelf` · `Devices`.
@@ -80,9 +88,9 @@ vertical-scroll · HD-zoom · immersive chrome auto-hide · swipe hint.
 
 | ID | Screen | States | Brand | Status | Maps to |
 |----|--------|--------|-------|--------|---------|
-| S1 | **Root / marketing landing** (bare domain) | — | house | ◻ | `/index.astro`, `/product.astro`, `/subscribe.astro` |
-| S2 | **About** | — | su, my | ◻ | `/[pub]/about.astro` |
-| S3 | **Advertise** | — | su, my | ◻ | `/[pub]/advertise.astro` |
+| S1 | **Root / marketing landing** (bare domain) | — | house | ◻ | `/index.astro`, `/product.astro`, `/subscribe.astro` — *only screen not yet built* |
+| S2 | **About** | — | su, my | ✅ | `/[pub]/about.astro` → `screens/about/` |
+| S3 | **Advertise** | — | su, my | ✅ | `/[pub]/advertise.astro` → `screens/advertise/` |
 
 ---
 
@@ -125,10 +133,15 @@ SRI-pinned — design *around* it, not inside it).
 
 ---
 
-## Build order (proposed)
-**Phase 1 (core value):** C1 Subscribe · R3 Article+paywall · R1 Home
-**Phase 2:** R2 Contents · D1 Account · C2 Checkout · F2 Flipbook landing
-**Phase 3:** R4 Section · R5 Author · R6 Tag · R7 Library · F3 Grid · F4 HD-zoom
-**Phase 4:** D2–D5 receipts/privacy/sign-in · S1–S3 static/marketing
+## Status
 
-Count: **19 screens** (1 built) + 12 cross-cutting behaviours + 5 shared components.
+The build-out is essentially complete. The one remaining ◻ is **S1** (root /
+marketing landing, bare domain). All of A (R1–R11), B (F1–F4), C, D, and S2–S3
+are built and live on GitHub Pages.
+
+Count: **25 screens** (24 built · 1 planned) + 12 cross-cutting behaviours +
+5 shared components.
+
+> Two built screens — **F4** HD deep-zoom and **D4** Privacy centre — are not
+> surfaced on the gallery `index.html` (the detailed listing is kept as
+> `index-detailed.html`). The screens themselves remain published and reachable.
