@@ -1,0 +1,155 @@
+/* ============================================================================
+   signin.css — D5 Sign-in. FRESH port from current production source.
+   The real sign-in is now an IN-PAGE DRAWER: the Shell mounts EmbeddedAuth, which
+   (on /[pub]/login via `requireAuth`, and on the combined subscribe page via
+   authOnly) auto-opens the web-auth drawer instead of bouncing to the hosted SSO.
+   Inside the drawer, ComponentAuth draws its own chrome (grip + back + secure cue)
+   around the remote <tpml-auth> web component (pinned 1.5.0).
+
+   <tpml-auth> is OFF-LIMITS to restyle (shared, SRI-pinned), so this reproduces its
+   RENDERED form as a faithful stand-in — the drawer + component are HOST-THEMED:
+   embedded-auth.css maps the Shell's own (3-state light/dark) tokens into the
+   component's --tpml-auth-* props, so the card follows the site theme. We mirror
+   that mapping onto the --_ta-* aliases (1.3.0 namespacing) and consume tokens
+   throughout — no hardcoded palette.
+
+   Captured states: methods picker (1.5.0 `methods=`: full email·mobile·WhatsApp·
+   Google vs phone-OTP only) → OTP entry → wrong-code error/retry; plus simulated
+   Google One Tap (once per session) and the 1.4.4 version tag.
+   ============================================================================ */
+
+body { margin: 0; min-height: 100vh; font-family: var(--sans); background: var(--surround); }
+
+/* brand name toggle (mockbar sets data-pub on <html>) */
+.pv { display: none; }
+[data-pub="su"] .pv-su, [data-pub="my"] .pv-my, [data-pub="sumy"] .pv-sumy { display: inline; }
+
+/* ── faint page behind the drawer (themed) ─────────────────────────────────── */
+.behind { position: fixed; inset: 0; background:
+  linear-gradient(180deg, color-mix(in srgb, var(--accent) 8%, var(--surface)), var(--surface));
+  display: flex; flex-direction: column; }
+.behind-bar { height: 56px; border-bottom: 1px solid var(--line); display: flex; align-items: center; padding: 0 22px; gap: 14px; background: var(--surface-2); }
+.behind-mast { font-family: var(--headline); font-weight: 800; font-size: 20px; color: var(--ink); }
+.behind-ph { max-width: 760px; margin: 40px auto; width: 100%; padding: 0 22px; display: flex; flex-direction: column; gap: 14px; opacity: .5; }
+.behind-ph span { height: 14px; border-radius: 6px; background: var(--line); }
+.behind-ph span:nth-child(1) { width: 60%; height: 30px; }
+.behind-ph span:nth-child(3) { width: 90%; }
+.behind-ph span:nth-child(4) { width: 80%; }
+.behind-ph span:nth-child(5) { width: 86%; }
+
+/* ── site-wide embedded-auth drawer (EmbeddedAuth / .authdrawer-backdrop) ──────
+   Centred modal ≥560px; a bottom sheet (grip + top radius) on phones. */
+.scrim { position: fixed; inset: 0; z-index: 10; background: rgba(23,18,15,.55); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.drawer { width: 100%; max-width: 460px; max-height: 88vh; overflow-y: auto; background: var(--surface); color: var(--ink); border-radius: 14px; box-shadow: 0 30px 80px rgba(16,20,34,.34); padding: 12px 18px 22px; font-family: var(--sans); }
+.drawer-grip { display: none; width: 38px; height: 4px; border-radius: 999px; background: var(--line); margin: 2px auto 10px; }
+
+/* ComponentAuth's own chrome: back + secure cue (ia-top) */
+.drawer-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 10px; margin-bottom: 4px; border-bottom: 1px solid var(--line); }
+.drawer-back { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; cursor: pointer; font-family: var(--sans); font-size: 13.5px; font-weight: 600; color: var(--accent); min-height: 44px; }
+.drawer-secure { display: inline-flex; align-items: center; gap: 6px; min-width: 0; font-family: var(--sans); font-size: 12px; color: var(--muted); }
+.drawer-secure svg { flex: none; }
+
+@media (max-width: 559px) {
+  .scrim { align-items: flex-end; padding: 0; }
+  .drawer { max-width: none; border-radius: 16px 16px 0 0; max-height: 92vh; }
+  .drawer-grip { display: block; }
+}
+
+/* ── <tpml-auth> component (reproduced stand-in, host-themed via --_ta-* ) ──────
+   Mirrors embedded-auth.css's Shell-token → component-prop mapping, so the card
+   themes light/dark with the site (no hardcoded palette). */
+.ta { --_ta-surface: var(--surface-2); --_ta-ink: var(--ink); --_ta-muted: var(--muted);
+  --_ta-line: var(--line); --_ta-field: var(--line); --_ta-accent: var(--accent);
+  --_ta-fill: var(--fill); --_ta-on: var(--on-fill); --_ta-r: 14px;
+  position: relative; padding: 20px 6px 8px; display: flex; flex-direction: column; gap: 16px; }
+.ta-head { display: flex; align-items: center; gap: 10px; }
+.ta-mark { width: 40px; height: 40px; border-radius: var(--mark-r, 999px); background: var(--_ta-fill); color: var(--_ta-on); display: flex; align-items: center; justify-content: center; font-family: var(--display); font-size: 18px; font-weight: 700; }
+[data-pub="my"] .ta-mark { border-radius: 10px; }
+.ta-name { font-family: var(--display); font-weight: 700; font-size: 16px; color: var(--_ta-ink); }
+.ta-prompt { font-family: var(--sans); font-size: 15px; font-weight: 600; color: var(--_ta-ink); margin: 2px 0 0; }
+
+.ta-field { display: flex; flex-direction: column; gap: 6px; }
+.ta-label { font-size: 12.5px; font-weight: 600; color: var(--_ta-muted); }
+.ta-input { height: 52px; padding: 0 16px; border: 1px solid var(--_ta-field); border-radius: calc(var(--_ta-r) - 2px); font-family: var(--sans); font-size: 16px; color: var(--_ta-muted); background: var(--surface); outline: none; display: flex; align-items: center; }
+.ta-input--icon { gap: 10px; }
+.ta-ic { flex: none; color: color-mix(in srgb, var(--_ta-muted) 85%, transparent); }
+.ta-ph { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ta-input.is-focus { border-color: var(--_ta-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--_ta-accent) 18%, transparent); }
+.ta-hint { font-size: 12px; color: var(--_ta-muted); }
+
+.ta-btn { height: 52px; border: 0; border-radius: calc(var(--_ta-r) - 2px); background: var(--_ta-fill); color: var(--_ta-on); font-family: var(--sans); font-weight: 700; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.ta-btn:hover { filter: brightness(1.05); }
+
+.ta-dv { display: flex; align-items: center; gap: 12px; color: var(--_ta-muted); font-size: 12px; }
+.ta-dv::before, .ta-dv::after { content: ""; flex: 1; height: 1px; background: var(--_ta-line); }
+
+/* Google sign-in (GSI / FedCM). Two renders, chosen by data-google:
+   returning → the personalised "continue as" account chip; new → plain button. */
+.ta-gbtn { height: 52px; border: 1px solid var(--_ta-field); border-radius: calc(var(--_ta-r) - 2px); background: var(--surface); cursor: pointer; display: flex; align-items: center; }
+.ta-gbtn:hover { background: var(--surface-2); }
+/* plain "continue with Google" (no Google session) */
+.ta-gbtn--plain { justify-content: center; gap: 10px; color: var(--_ta-ink); font-family: var(--sans); font-weight: 600; font-size: 15px; }
+/* personalised account chip (a live Google session) */
+.ta-gbtn--acct { gap: 12px; padding: 0 14px; text-align: left; }
+.ta-gav { flex: none; width: 32px; height: 32px; border-radius: 999px; background: linear-gradient(135deg, #4285F4, #34A853); color: #fff; display: flex; align-items: center; justify-content: center; font-family: var(--sans); font-size: 14px; font-weight: 700; }
+.ta-gtxt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.ta-gl1 { font-family: var(--sans); font-size: 14px; font-weight: 600; color: var(--_ta-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ta-gl2 { display: flex; align-items: center; gap: 4px; min-width: 0; color: var(--_ta-muted); }
+.ta-gem { font-family: var(--sans); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ta-gl2 svg { flex: none; }
+.ta-glogo { flex: none; display: flex; align-items: center; }
+/* state swap */
+body[data-google="returning"] .g-new { display: none; }
+body[data-google="new"]       .g-ret { display: none; }
+
+.ta-foot { display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 11.5px; color: var(--_ta-muted); padding-top: 2px; }
+
+/* ── OTP step ──────────────────────────────────────────────────────────────── */
+.ta-sent { font-size: 13px; color: var(--_ta-muted); }
+.ta-sent b { color: var(--_ta-ink); }
+.ta-sent a { color: var(--_ta-accent); font-weight: 600; margin-left: 6px; cursor: pointer; }
+.ta-otp { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.ta-otp span { height: 54px; border: 1.5px solid var(--_ta-field); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: var(--display); font-size: 22px; font-weight: 700; color: var(--_ta-ink); background: var(--surface); }
+.ta-otp span.on { border-color: var(--_ta-accent); }
+.ta-otp span.cursor { border-color: var(--_ta-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--_ta-accent) 18%, transparent); }
+.ta-err { font-family: var(--sans); font-size: 13px; font-weight: 600; color: #b3261e; margin: 0; }
+.ta-resend { text-align: center; font-size: 12.5px; color: var(--_ta-muted); }
+.ta-resend a { color: var(--_ta-accent); font-weight: 600; cursor: pointer; }
+
+/* ── Google One Tap (simulated — NOT live GSI; once per session) ──────────────
+   Google's own ambient prompt, additive to the drawer. */
+.onetap { display: none; position: fixed; top: 16px; right: 16px; z-index: 20; width: 320px; max-width: calc(100vw - 32px); background: #fff; color: #1f1f1f; border: 1px solid #dadce0; border-radius: 10px; box-shadow: 0 6px 24px rgba(0,0,0,.22); font-family: var(--sans); overflow: hidden; }
+body[data-onetap="on"] .onetap { display: block; }
+.onetap-top { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px 6px; }
+.onetap-brand { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #5f6368; }
+.onetap-x { border: 0; background: none; color: #5f6368; font-size: 16px; cursor: pointer; line-height: 1; }
+.onetap-title { padding: 0 14px; font-size: 15px; font-weight: 600; color: #202124; }
+.onetap-acct { display: flex; align-items: center; gap: 12px; padding: 12px 14px; }
+.onetap-av { flex: none; width: 36px; height: 36px; border-radius: 999px; background: #e8eaed; display: grid; place-items: center; color: #9aa0a6; font-size: 16px; }
+.onetap-av--initial { background: linear-gradient(135deg, #4285F4, #34A853); color: #fff; font-family: var(--sans); font-weight: 700; font-size: 15px; }
+.onetap-who { display: flex; flex-direction: column; min-width: 0; }
+.onetap-nm { font-size: 13.5px; font-weight: 600; color: #202124; }
+.onetap-em { font-size: 12px; color: #5f6368; }
+.onetap-cta { margin: 0 14px 12px; }
+.onetap-btn { width: 100%; min-height: 40px; border: 0; border-radius: 999px; background: #1a73e8; color: #fff; font-family: var(--sans); font-size: 14px; font-weight: 600; cursor: pointer; }
+.onetap-note { padding: 0 14px 12px; font-size: 11.5px; color: #80868b; }
+
+/* ── mock step / method visibility ───────────────────────────────────────────
+   data-step: identify | otp | error ; data-methods: full | phone */
+.ta-identify, .ta-verify { display: flex; flex-direction: column; gap: 16px; }
+[data-step="identify"] .ta-verify { display: none; }
+[data-step="otp"] .ta-identify, [data-step="error"] .ta-identify { display: none; }
+
+/* OTP entry vs wrong-code error share .ta-verify: swap the filled row for a
+   cleared (red) row and reveal the error line. */
+.ta-otp-empty { display: none; }
+.ta-err-wrap { display: none; }
+[data-step="error"] .ta-otp-filled { display: none; }
+[data-step="error"] .ta-otp-empty { display: grid; }
+[data-step="error"] .ta-otp-empty span { border-color: #b3261e; }
+[data-step="error"] .ta-err-wrap { display: block; }
+
+[data-methods="phone"] .only-full { display: none; }
+[data-methods="phone"] .ta-label-full { display: none; }
+[data-methods="phone"] .ta-label-phone { display: block; }
+.ta-label-phone { display: none; }

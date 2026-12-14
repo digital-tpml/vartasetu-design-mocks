@@ -1,0 +1,68 @@
+/* ============================================================================
+   base.css — shared primitives every screen gets, built ON TOP of tokens.css.
+   ----------------------------------------------------------------------------
+   Reset, document defaults, Kannada typography rules, focus, and a few shared
+   primitives (buttons, pills). Component-specific styling lives in each screen's
+   own CSS — not here. Load order on every page: tokens.css → base.css → screen.
+   ============================================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: var(--surface); color: var(--ink); color-scheme: light dark; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  background: var(--surface);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  line-height: var(--lh-prose);   /* Kannada reads open — 1.7–1.8 */
+  overflow-x: clip;               /* full-bleed bands never cause side-scroll */
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* ── Kannada typography rules (apply to ALL screens) ───────────────────────
+   1) 11.5px FLOOR. No Kannada text smaller than --fs-min. The web-edition CI
+      ("Render assertions", rule 6) rejects anything below it, so a design that
+      goes smaller will NOT merge. Latin-only UI (numerals, %, mono) is exempt.
+   2) Headlines use --headline (serif); labels / kickers / prices / chrome use
+      --display (Anek) so the serif-vs-display contrast reads.
+   3) Prose line-height stays open (var(--lh-prose)). */
+h1, h2, h3, .headline { font-family: var(--headline); line-height: var(--lh-tight); text-wrap: balance; }
+.kicker, .label, .price, .ui-label {
+  font-family: var(--display);
+  font-size: var(--fs-min);
+  letter-spacing: .04em;
+}
+.prose, .bodytext { font-family: var(--serif); font-size: var(--fs-md); line-height: var(--lh-prose); }
+
+/* ── Accessibility ─────────────────────────────────────────────────────────
+   Visible keyboard focus (WCAG 2.4.7); links carry no underline. */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+.bar :focus-visible, .foot :focus-visible { outline-color: var(--bar-ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
+
+/* ── Shared primitives ─────────────────────────────────────────────────────
+   Minimal, token-driven. Reuse these class names in screens where they fit;
+   screen CSS can extend them but should not redefine the tokens. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2);
+  font-family: var(--sans); font-weight: 600; font-size: var(--fs-base); line-height: var(--lh-ui);
+  padding: 0 var(--sp-4); min-height: 44px;              /* 44px tap target */
+  border-radius: var(--r-sm); border: 0; cursor: pointer;
+  background: var(--fill); color: var(--on-fill);
+}
+.btn:hover { filter: brightness(1.05); }
+.btn--ghost { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
+.btn--ghost:hover { background: var(--accent-soft); filter: none; }
+
+.pill {
+  display: inline-flex; align-items: center; gap: var(--sp-2);
+  border-radius: var(--r-pill); padding: 6px 14px;
+  font-family: var(--sans); font-weight: 600; font-size: var(--fs-sm);
+  background: var(--surface-2); color: var(--ink); border: 1px solid var(--line);
+}
