@@ -1,0 +1,36 @@
+name: Deploy site (production)
+
+# Publishes the master branch to the gh-pages branch root, so GitHub Pages can
+# serve production AND per-PR previews from one branch (previews live in
+# pr-preview/pr-<N>/ — see pr-preview.yml). The public site URL is unchanged.
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch: {}
+
+# The job pushes a commit to gh-pages, so it needs write access to contents.
+permissions:
+  contents: write
+
+concurrency:
+  group: pages-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Publish master to gh-pages root
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          branch: gh-pages
+          folder: .
+          # Wipe the old production files on each deploy, but KEEP any active
+          # PR previews so merging one PR never deletes another's preview.
+          clean: true
+          clean-exclude: |
+            pr-preview/

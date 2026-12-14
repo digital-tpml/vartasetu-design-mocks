@@ -77,11 +77,22 @@ but not linked from the gallery `index.html`; the full listing is preserved as
 
 1. Product team prompts changes against a screen (tokens for look, screen CSS for
    component detail), commits on a branch, opens a PR here.
-2. Engineering reviews the diff and stitches it into the real app per
+2. **A per-PR preview appears automatically** — a GitHub Action publishes a full
+   rendered copy of the site and posts the link as a comment on the PR (see
+   below), so anyone can click and review the actual screen without cloning.
+3. Engineering reviews the diff and stitches it into the real app per
    DESIGN-STANDARDS § 8 (a token change → `theme.ts` + flipbook `:root`; a screen
    CSS change → that component's CSS).
-3. The web-edition **Render-assertions CI** catches Kannada-layout breakage
+4. The web-edition **Render-assertions CI** catches Kannada-layout breakage
    (e.g. the 11.5px floor) before anything ships.
+
+### PR previews
+Every pull request gets its own live URL:
+`https://digital-tpml.github.io/vartasetu-design-mocks/pr-preview/pr-<N>/`
+— posted as a sticky comment on the PR, refreshed on each push, and removed when
+the PR closes. Production (the site root) and previews are both served from the
+`gh-pages` branch; `master` stays the clean source. Workflows:
+`.github/workflows/deploy.yml` (production) + `pr-preview.yml` (previews).
 
 ## Mock-only files — do not port back
 `mock.css`, every `mock.js`, and `assets/` exist only to drive the static

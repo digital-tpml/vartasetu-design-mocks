@@ -1,0 +1,33 @@
+name: PR preview
+
+# On every pull request, publishes a full rendered copy of the site to
+#   https://digital-tpml.github.io/vartasetu-design-mocks/pr-preview/pr-<N>/
+# and posts the link as a sticky comment on the PR. Updates on each push and
+# is removed automatically when the PR closes. Needs Pages serving gh-pages.
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+
+# Push the preview to gh-pages (contents) and post/update the PR comment.
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: pr-preview-${{ github.event.number }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Deploy / update / remove preview
+        uses: rossjrw/pr-preview-action@v1
+        with:
+          source-dir: .
+          preview-branch: gh-pages
+          umbrella-dir: pr-preview
