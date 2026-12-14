@@ -1725,3 +1725,34 @@ body .mtop {
 .su-sheet__row.su-sheet__mode.is-active .su-sheet__check { display: inline; }
 .su-sheet__row.su-sheet__mode.is-active .su-sheet__label { color: var(--accent); }
 .su-sheet__row.su-sheet__mode.is-active .su-sheet__ico { color: var(--accent); }
+
+/* ── Mobile thumbnail drawer ───────────────────────────────────────────────
+   The phone counterpart to the desktop filmstrip page-drawer. A bottom sheet
+   that rises from the page chip, holding a horizontal reel of page thumbnails
+   cloned from #filmstripList. Column-confined (position:absolute) like the other
+   mobile popups; desktop never shows it (the real filmstrip serves there). */
+.mthumbs-backdrop { display: none; }
+#root[data-vp="mobile"] .mthumbs-backdrop {
+  position: absolute; inset: 0; z-index: 58;
+  display: flex; align-items: flex-end; justify-content: center;
+  background: rgba(var(--accent-rgb), .20);
+}
+#root[data-vp="mobile"] .mthumbs-backdrop[hidden] { display: none; }
+.mthumbs {
+  width: 100%; background: var(--bar-deep); color: var(--bar-ink);
+  border-top-left-radius: 14px; border-top-right-radius: 14px;
+  border-top: 1px solid rgba(var(--bar-ink-rgb), .16);
+  box-shadow: 0 -10px 30px rgba(0,0,0,.30);
+  padding: 7px 0 10px;
+}
+.mthumbs__grab { width: 36px; height: 4px; border-radius: 2px; background: rgba(var(--bar-ink-rgb), .32); margin: 0 auto 8px; }
+.mthumbs__head { display: flex; align-items: center; justify-content: space-between; padding: 0 16px 9px; }
+.mthumbs__ttl { font-size: 12.5px; color: rgba(var(--bar-ink-rgb), .88); letter-spacing: .01em; }
+.mthumbs__ttl b { font-weight: 700; color: var(--bar-ink); }
+.mthumbs__x { background: none; border: 0; color: var(--bar-ink); cursor: pointer; padding: 4px; margin: -4px -4px -4px 0; display: inline-flex; border-radius: 6px; }
+.mthumbs__x:hover { background: rgba(var(--bar-ink-rgb), .12); }
+.mthumbs__reel {
+  display: flex; gap: 9px; overflow-x: auto; overflow-y: hidden;
+  padding: 2px 16px 4px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch;
+}
+.mthumbs__reel .filmstrip-cell { scroll-snap-align: center; }

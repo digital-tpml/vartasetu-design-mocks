@@ -393,11 +393,28 @@
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5h16v2M9 19h6M12 5v14"/></svg>
           <span>ಪಠ್ಯ</span>
         </button>
-        <button class="mbar-chip" aria-label="ಪುಟ 8 / 64 — ಪುಟ ಆಯ್ಕೆ" onclick="location.href='../flipbook-grid/'">
+        <button class="mbar-chip" aria-label="ಪುಟ 8 / 64 — ಪುಟ ಆಯ್ಕೆ" data-mthumbs="toggle" aria-haspopup="dialog">
           <span class="mbar-chip-n" translate="no">8 / 64</span>
           <span class="mbar-chip-l">ಪುಟ</span>
         </button>
       </nav>
+
+      <!-- ░░ MOBILE thumbnail drawer — the phone counterpart to the desktop filmstrip.
+           Rises from the page chip; a horizontal reel of page thumbnails, cloned from
+           the desktop strip so there is one source of truth. Column-confined. The
+           ಪುಟಗಳು bottom-bar button still opens the full all-pages grid. ░░ -->
+      <div class="mthumbs-backdrop" id="mthumbsBackdrop" hidden>
+        <div class="mthumbs" role="dialog" aria-label="ಪುಟಗಳು" aria-modal="true">
+          <div class="mthumbs__grab" aria-hidden="true"></div>
+          <div class="mthumbs__head">
+            <span class="mthumbs__ttl">ಪುಟ <b translate="no">18 / 64</b></span>
+            <button class="mthumbs__x" id="mthumbsClose" type="button" aria-label="ಮುಚ್ಚಿ">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+          </div>
+          <div class="mthumbs__reel" id="mthumbsReel"><!-- cloned filmstrip cells on first open --></div>
+        </div>
+      </div>
 
       <!-- ░░ MOBILE overflow drawer (Sudha bottom sheet, Sheet.tsx / .su-sheet).
            Rises from ⋯. A deduped list (never a grid), 48px rows, 18px icon +

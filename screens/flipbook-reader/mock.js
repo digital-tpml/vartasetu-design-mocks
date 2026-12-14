@@ -154,10 +154,41 @@
     b.addEventListener("click", function () { toggleFilm(); });
   });
 
+  // ── Mobile thumbnail drawer — the phone counterpart to the filmstrip. Rises from
+  //    the page chip; its reel is cloned from #filmstripList (one source of truth),
+  //    scrolled to the current page on open. Close via ✕, backdrop or Esc. ──
+  var mthumbsBackdrop = document.getElementById("mthumbsBackdrop");
+  var mthumbsReel     = document.getElementById("mthumbsReel");
+  var mthumbsClose    = document.getElementById("mthumbsClose");
+  var mthumbsFilled   = false;
+  function fillMthumbs() {
+    if (mthumbsFilled || !mthumbsReel || !filmList) return;
+    [].slice.call(filmList.querySelectorAll(".filmstrip-cell")).forEach(function (c) {
+      mthumbsReel.appendChild(c.cloneNode(true));
+    });
+    mthumbsFilled = true;
+  }
+  function toggleMthumbs(force) {
+    if (!mthumbsBackdrop) return;
+    var show = typeof force === "boolean" ? force : mthumbsBackdrop.hidden;
+    if (show) fillMthumbs();
+    mthumbsBackdrop.hidden = !show;
+    if (show) {
+      var cur = mthumbsReel.querySelector(".filmstrip-cell.is-current");
+      if (cur) mthumbsReel.scrollLeft = cur.offsetLeft - (mthumbsReel.clientWidth / 2) + (cur.offsetWidth / 2);
+    }
+  }
+  [].slice.call(document.querySelectorAll('[data-mthumbs="toggle"]')).forEach(function (b) {
+    b.addEventListener("click", function () { toggleMthumbs(); });
+  });
+  if (mthumbsClose) mthumbsClose.addEventListener("click", function () { toggleMthumbs(false); });
+  if (mthumbsBackdrop) mthumbsBackdrop.addEventListener("click", function (e) { if (e.target === mthumbsBackdrop) toggleMthumbs(false); });
+
   // Esc closes whichever overlay is open.
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
-    if (!issuesBackdrop.hidden) toggleIssues(false);
+    if (mthumbsBackdrop && !mthumbsBackdrop.hidden) toggleMthumbs(false);
+    else if (!issuesBackdrop.hidden) toggleIssues(false);
     else if (!sheetBackdrop.hidden) toggleSheet(false);
     else if (!contentsBackdrop.hidden) toggleContents(false);
     else if (filmList && !filmList.hidden) toggleFilm(false);
