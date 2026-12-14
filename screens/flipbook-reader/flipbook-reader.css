@@ -1620,6 +1620,10 @@ body .mtop {
 #root[data-vp="mobile"] .mobile-bar { position: sticky; bottom: 0; left: auto; right: auto; margin-top: auto; transform: none; }
 #root[data-vp="mobile"] .su-sheet-backdrop,
 #root[data-vp="mobile"] .emag-contents-backdrop { position: absolute; }
+/* The issue picker is a fixed centred modal; in the mock's 420px mobile column it
+   would otherwise span the full viewport. Confine it to the column (prod uses the
+   real narrow viewport, where fixed inset:0 is correct). */
+#root[data-vp="mobile"] .emag-issues-backdrop { position: absolute; padding: 16px; }
 /* On mobile the deck is a single page, not a two-up spread. */
 #root[data-vp="mobile"] #spreadFree .leaf + .leaf { display: none; }
 
